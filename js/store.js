@@ -1,5 +1,4 @@
-// Dripdripooray Store Catalog — Final Aligned Edition
-// Matched to your Printful links, storefront pricing, and mockup gallery.
+// Dripdripooray Store Catalog — Updated Mockups & Printful Links Edition
 
 const PRODUCTS = [
   {
@@ -15,8 +14,8 @@ const PRODUCTS = [
       "Direct-to-garment archival print via Printful"
     ],
     mockups: [
-      "assets/mockups/tarot-black.webp",
-      "assets/mockups/tarot-white.webp"
+      "assets/mockups/enochian-christmas-tarot-boxy-tee-black-male.webp",
+      "assets/mockups/enochian-christmas-tarot-boxy-tee-white-female.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/enochian-christmas-tarot-boxy-tee"
@@ -34,8 +33,8 @@ const PRODUCTS = [
       "Direct-to-garment archival print via Printful"
     ],
     mockups: [
-      "assets/mockups/seraphim-black.webp",
-      "assets/mockups/seraphim-white.webp"
+      "assets/mockups/hark-the-herald-seraphim-boxy-tee-black-female.webp",
+      "assets/mockups/hark-the-herald-seraphim-boxy-tee-white-male.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/hark-the-herald-seraphim-boxy-tee"
@@ -53,7 +52,8 @@ const PRODUCTS = [
       "Direct-to-garment print via Printful"
     ],
     mockups: [
-      "assets/mockups/king-pina-tee.webp"
+      "assets/mockups/king-pina-halfdead-bred-boxy-tee-male.webp",
+      "assets/mockups/king-pina-tee-female.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/unisex-crew-neck-boxy-t-shirt-6b087b067e59c"
@@ -71,7 +71,8 @@ const PRODUCTS = [
       "Direct-to-garment print via Printful"
     ],
     mockups: [
-      "assets/mockups/ribcage-lit-male.webp"
+      "assets/mockups/ribcage-lit-christmas-punk-boxy-tee-male.webp",
+      "assets/mockups/black-ribcage-lit-christmas-punk-boxy-tee-female.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/unisex-crew-neck-boxy-t-shirt"
@@ -89,7 +90,8 @@ const PRODUCTS = [
       "Direct-to-garment print via Printful"
     ],
     mockups: [
-      "assets/mockups/candy-cane-portrait.webp"
+      "assets/mockups/candy-cane-crossbones-portrait-boxy-tee-male.webp",
+      "assets/mockups/candy-cane-crossbones-portrait-boxy-tee-female.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger2-6afc9af99b49e"
@@ -107,12 +109,32 @@ const PRODUCTS = [
       "Direct-to-garment print via Printful"
     ],
     mockups: [
-      "assets/mockups/ribcage-panel-male.webp",
-      "assets/mockups/ribcage-ornament-female.webp",
-      "assets/mockups/ribcage-ornament-male.webp"
+      "assets/mockups/black-gilded-bone-damask-boxy-tee-female.webp",
+      "assets/mockups/black-gilded-bone-damask-boxy-tee-male.webp",
+      "assets/mockups/white-gilded-bone-damask-boxy-tee-male.webp",
+      "assets/mockups/white-gilded-bone-damask-boxy-tee-female.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger3-6afc9af7f3121"
+  },
+  {
+    id: "tactical-tinsel-camo-boxy-tee",
+    title: "Tactical Tinsel Camo — Christmas Punk Boxy Tee",
+    collection: "Holly Jolly Roger",
+    category: "holly-jolly",
+    price: "From $11.05",
+    description: "Holiday camouflage patterned with festive skulls, crossed bones, and ornaments for utility-ready street styling.",
+    specs: [
+      "Unisex Crew Neck Boxy T-Shirt",
+      "Holiday Camo Graphic Print",
+      "Direct-to-garment print via Printful"
+    ],
+    mockups: [
+      "assets/mockups/tactical-tinsel-camo-boxy-tee-male.webp",
+      "assets/mockups/white-tactical-tinsel-camo-boxy-tee-female.webp"
+    ],
+    videoUrl: "",
+    buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger4-6afc9af11bacb"
   },
   {
     id: "old-school-sleigh-flash-boxy-tee",
@@ -127,29 +149,10 @@ const PRODUCTS = [
       "Direct-to-garment print via Printful"
     ],
     mockups: [
-      "assets/mockups/pirate-banner-female.webp"
+      "assets/mockups/old-school-sleigh-flash-boxy-tee-male.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger5-6afc9af65252b"
-  },
-  {
-    id: "naughty-list-fair-isle-boxy-tee",
-    title: "Naughty List Fair Isle — Christmas Punk Boxy Tee",
-    collection: "Holly Jolly Roger",
-    category: "holly-jolly",
-    price: "From $14.00",
-    description: "Traditional red, forest green, and cream Nordic knit bands subverted with Santa-hat pirate skulls, reindeer silhouettes, and candy cane borders.",
-    specs: [
-      "Unisex Crew Neck Boxy T-Shirt",
-      "Nordic Knit Graphic Print",
-      "Direct-to-garment print via Printful"
-    ],
-    mockups: [
-      "assets/mockups/fair-isle-male.webp",
-      "assets/mockups/fair-isle-female.webp"
-    ],
-    videoUrl: "",
-    buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger"
   },
   {
     id: "midnight-wreath-rebellion-boxy-tee",
@@ -164,8 +167,7 @@ const PRODUCTS = [
       "Direct-to-garment print via Printful"
     ],
     mockups: [
-      "assets/mockups/camo-male.webp",
-      "assets/mockups/camo-female.webp"
+      "assets/mockups/white-midnight-wreath-rebellion-boxy-tee-male.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger6-6afc9af2cbd72"
@@ -190,19 +192,77 @@ const PRODUCTS = [
     buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger7-6afc9aef97593"
   },
   {
+    id: "deck-the-skulls-1-boxy-tee",
+    title: "Deck the Skulls (Edition 1) — Christmas Punk Boxy Tee",
+    collection: "Holly Jolly Roger",
+    category: "holly-jolly",
+    price: "From $11.05",
+    description: "Festive skull and crossbones repeat graphic built for heavyweight street rotation.",
+    specs: [
+      "Unisex Crew Neck Boxy T-Shirt",
+      "Holiday Skull Repeat Print",
+      "Direct-to-garment print via Printful"
+    ],
+    mockups: [
+      "assets/mockups/deck-the-skulls-1-boxy-tee-female.webp",
+      "assets/mockups/deck-the-skulls-1-boxy-tee-male.webp"
+    ],
+    videoUrl: "",
+    buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger7-6afc9ad625d09"
+  },
+  {
+    id: "deck-the-skulls-2-boxy-tee",
+    title: "Deck the Skulls (Edition 2) — Christmas Punk Boxy Tee",
+    collection: "Holly Jolly Roger",
+    category: "holly-jolly",
+    price: "From $11.05",
+    description: "Alternative colorway edition of the festive skull and crossbones repeat print.",
+    specs: [
+      "Unisex Crew Neck Boxy T-Shirt",
+      "Holiday Skull Repeat Print",
+      "Direct-to-garment print via Printful"
+    ],
+    mockups: [
+      "assets/mockups/deck-the-skulls-2-boxy-tee-male.webp",
+      "assets/mockups/deck-the-skulls-2-boxy-tee-female.webp"
+    ],
+    videoUrl: "",
+    buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger7"
+  },
+  {
+    id: "naughty-list-fair-isle-boxy-tee",
+    title: "Naughty List Fair Isle — Christmas Punk Boxy Tee",
+    collection: "Holly Jolly Roger",
+    category: "holly-jolly",
+    price: "From $14.00",
+    description: "Traditional red, forest green, and cream Nordic knit bands subverted with Santa-hat pirate skulls, reindeer silhouettes, and candy cane borders.",
+    specs: [
+      "Unisex Crew Neck Boxy T-Shirt",
+      "Nordic Knit Graphic Print",
+      "Direct-to-garment print via Printful"
+    ],
+    mockups: [
+      "assets/mockups/naughty-list-fair-isle-boxy-tee-male.webp",
+      "assets/mockups/naughty-list-fair-isle-boxy-tee-female.webp"
+    ],
+    videoUrl: "",
+    buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-roger"
+  },
+  {
     id: "8-bit-krampus-knit-boxy-tee",
     title: "8-Bit Krampus Knit — Christmas Punk Boxy Tee",
     collection: "Holly Jolly Roger",
     category: "holly-jolly",
     price: "From $11.00",
-    description: "Retro arcade pixel-art meets ugly-sweater rebellion: rows of 8-bit Santa skulls, reindeer, and holly woven into a crisp street-ready graphic.",
+    description: "Retro arcade pixel-art meets ugly-sweater rebellion—built for the single '8-Bit Krampus Knit'.",
     specs: [
       "Unisex Crew Neck Boxy T-Shirt",
       "Inspired by the single '8-Bit Krampus Knit'",
       "Direct-to-garment print via Printful"
     ],
     mockups: [
-      "assets/mockups/fair-isle-female.webp"
+      "assets/mockups/8-bit-krampus-knit-boxy-tee-male.webp",
+      "assets/mockups/8-bit-krampus-knit-boxy-tee-female.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-rogerv"
