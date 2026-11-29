@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store &amp; Lookbook — Dripdripooray Media &amp; Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand-logo">Dripdripooray<span>.</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="store.html" class="active">Store</a>
+      <a href="music.html">Music</a>
+      <a href="media.html">Series</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="eyebrow">Apparel &amp; Capsule Drops</div>
+    <h1>The Lookbook Store</h1>
+    <p>Select any piece to inspect studio mockups and check out directly via Printful.</p>
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">All Releases</button>
+      <button class="filter-btn" data-filter="apocalypse">Apocalypse of Christmas</button>
+      <button class="filter-btn" data-filter="holly-jolly">Holly Jolly Roger</button>
+      <button class="filter-btn" data-filter="series">Series Merch</button>
+    </div>
+  </header>
+
+  <main class="store-grid" id="productGrid"></main>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-stage">
+        <div class="stage-viewer" id="stageViewer"></div>
+        <div class="stage-thumbs" id="stageThumbs"></div>
+      </div>
+      <div class="modal-details">
+        <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+        <div>
+          <div class="eyebrow" id="modalCollection"></div>
+          <h2 id="modalTitle"></h2>
+          <div class="modal-price" id="modalPrice"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <ul class="modal-specs" id="modalSpecs"></ul>
+        </div>
+        <div>
+          <a href="#" target="_blank" rel="noopener" class="btn-primary" id="modalBuyBtn" style="width: 100%;">Buy on Printful</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand-logo">Dripdripooray<span>.</span></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="music.html">Music</a>
+        <a href="media.html">Series</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="muted">&copy; 2026 Dripdripooray Media &amp; Fashion. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+</body>
+</html>
