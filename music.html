@@ -3,130 +3,320 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music &amp; Shorts — Dripdripooray Records</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>Music | Drip Drip Ooray</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #14161e;
+      --surface-alt: #1b1e29;
+      --border: #272b3a;
+      --text: #f2f4f8;
+      --muted: #9aa3b8;
+      --accent: #ff4d4d;
+      --accent-2: #00e5a8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 12, 16, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav a:hover, nav a.active { color: var(--text); }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, #171324 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 0.65rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+
+    .section-head span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .part-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .card-link {
+      color: var(--accent-2);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-2);
+    }
+  </style>
 </head>
 <body>
-  <nav class="navbar">
-    <a href="index.html" class="brand-logo">Dripdripooray<span>.</span></a>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="store.html">Store</a>
-      <a href="music.html" class="active">Music</a>
-      <a href="media.html">Series</a>
-      <a href="about.html">About</a>
-    </div>
-  </nav>
-
-  <header class="page-header">
-    <div class="eyebrow">Dripdripooray Records</div>
-    <h1>Singles, Shorts &amp; Streams</h1>
-    <p>Stream official releases across all platforms via DistroKid or watch vertical visualizers straight from our YouTube Shorts feed.</p>
-  </header>
-
-  <!-- Official Streaming Releases -->
-  <section class="container" style="padding-top: 1.5rem;">
-    <div class="section-header">
-      <div>
-        <div class="eyebrow">All Platforms</div>
-        <h2>Official Releases</h2>
-      </div>
-    </div>
-
-    <div class="track-list">
-      <div class="track-row">
-        <div>
-          <div class="eyebrow" style="margin-bottom: 0.2rem;">Single &bull; Holiday Trap</div>
-          <strong>Midnight Wreath Rebellion</strong>
-        </div>
-        <div class="stream-links">
-          <a href="https://distrokid.com/hyperfollow/YOUR-LINK-1" target="_blank" rel="noopener" class="stream-pill hyperfollow">DistroKid / All Links</a>
-          <a href="#" target="_blank" rel="noopener" class="stream-pill">Spotify</a>
-          <a href="#" target="_blank" rel="noopener" class="stream-pill">Apple Music</a>
-        </div>
-      </div>
-
-      <div class="track-row">
-        <div>
-          <div class="eyebrow" style="margin-bottom: 0.2rem;">Single &bull; 8-Bit Chiptune Trap</div>
-          <strong>8-Bit Krampus Knit</strong>
-        </div>
-        <div class="stream-links">
-          <a href="https://distrokid.com/hyperfollow/YOUR-LINK-2" target="_blank" rel="noopener" class="stream-pill hyperfollow">DistroKid / All Links</a>
-          <a href="#" target="_blank" rel="noopener" class="stream-pill">Spotify</a>
-          <a href="#" target="_blank" rel="noopener" class="stream-pill">Apple Music</a>
-        </div>
-      </div>
-
-      <div class="track-row">
-        <div>
-          <div class="eyebrow" style="margin-bottom: 0.2rem;">Single &bull; Southern Gospel Trap</div>
-          <strong>What Do We Need by Christmas?</strong>
-        </div>
-        <div class="stream-links">
-          <a href="https://distrokid.com/hyperfollow/YOUR-LINK-3" target="_blank" rel="noopener" class="stream-pill hyperfollow">DistroKid / All Links</a>
-          <a href="#" target="_blank" rel="noopener" class="stream-pill">Spotify</a>
-          <a href="#" target="_blank" rel="noopener" class="stream-pill">Apple Music</a>
-        </div>
-      </div>
-
-      <div class="track-row">
-        <div>
-          <div class="eyebrow" style="margin-bottom: 0.2rem;">Single &bull; Late-Night Anthem</div>
-          <strong>Leftover Possibilities (1:40 AM Anthem)</strong>
-        </div>
-        <div class="stream-links">
-          <a href="https://distrokid.com/hyperfollow/YOUR-LINK-4" target="_blank" rel="noopener" class="stream-pill hyperfollow">DistroKid / All Links</a>
-          <a href="#" target="_blank" rel="noopener" class="stream-pill">Spotify</a>
-          <a href="#" target="_blank" rel="noopener" class="stream-pill">Apple Music</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Vertical 9:16 YouTube Shorts Visualizers -->
-  <section class="container" style="padding-top: 1rem;">
-    <div class="section-header">
-      <div>
-        <div class="eyebrow">9:16 Visualizers</div>
-        <h2>YouTube Shorts</h2>
-      </div>
-    </div>
-    <div class="shorts-grid">
-      <article class="short-card">
-        <div class="short-frame">
-          <!-- Replace SHORTS_ID_1 with your YouTube Shorts video ID -->
-          <iframe src="https://www.youtube.com/embed/SHORTS_ID_1" title="Dripdripooray Short 1" allowfullscreen></iframe>
-        </div>
-      </article>
-      <article class="short-card">
-        <div class="short-frame">
-          <!-- Replace SHORTS_ID_2 with your YouTube Shorts video ID -->
-          <iframe src="https://www.youtube.com/embed/SHORTS_ID_2" title="Dripdripooray Short 2" allowfullscreen></iframe>
-        </div>
-      </article>
-      <article class="short-card">
-        <div class="short-frame">
-          <!-- Replace SHORTS_ID_3 with your YouTube Shorts video ID -->
-          <iframe src="https://www.youtube.com/embed/SHORTS_ID_3" title="Dripdripooray Short 3" allowfullscreen></iframe>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="brand-logo">Dripdripooray<span>.</span></div>
-      <div class="footer-links">
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Drip Drip <span>Ooray</span></a>
+      <nav>
         <a href="index.html">Home</a>
         <a href="store.html">Store</a>
-        <a href="media.html">Series</a>
+        <a href="music.html" class="active">Music</a>
+        <a href="media.html">Media</a>
+        <a href="podcast.html">Podcast</a>
         <a href="about.html">About</a>
-      </div>
-      <div class="muted">&copy; 2026 Dripdripooray Media &amp; Fashion. All rights reserved.</div>
+      </nav>
     </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Drip Drip Ooray &bull; Sound &amp; Lore Anthems</span>
+      <h1>Original Tracks &amp; Capsule Soundtracks</h1>
+      <p>
+        Genre-bending soundtracks tied directly to Drip Drip Ooray collections, late-night sessions, and series lore.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">Listen on YouTube (@dripdripooray)</a>
+        <a class="btn" href="store.html">Shop Matching Drops</a>
+        <a class="btn" href="media.html">Watch Visuals &amp; Shorts</a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Featured Releases</h2>
+      <span>Soundtracks &amp; Collection Singles</span>
+    </div>
+    <section class="tracks-grid">
+      <article class="card">
+        <span class="part-badge">Holly Jolly Roger &bull; Hyperpop / Chiptune Trap</span>
+        <h3>8-Bit Krampus Knit</h3>
+        <p>
+          152 BPM retro arcade arpeggios, punchy sub-bass drops, and crisp sleigh bell percussion built for the 8-Bit Krampus Knit boxy tee.
+        </p>
+        <div class="card-actions">
+          <a class="card-link" href="store.html">View Tee in Store &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="part-badge">Holly Jolly Roger &bull; Witch House / Dark Electronic</span>
+        <h3>Midnight Wreath Rebellion</h3>
+        <p>
+          125 BPM deep pulsing bassline, eerie winter synth pads, and nocturnal vocals inspired by the Midnight Wreath Rebellion drop.
+        </p>
+        <div class="card-actions">
+          <a class="card-link" href="store.html">View Tee in Store &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="part-badge">Holly Jolly Roger &bull; Gothic Phonk / Dark Trap</span>
+        <h3>Candy Cane Crossbones</h3>
+        <p>
+          136 BPM distorted cowbell melody, booming 808s, and gritty winter attitude paired with the Candy Cane Crossbones Portrait tee.
+        </p>
+        <div class="card-actions">
+          <a class="card-link" href="store.html">View Tee in Store &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="part-badge">Seasonal &amp; Late-Night Sessions</span>
+        <h3>What Do We Need by Christmas? &amp; Leftover Possibilities</h3>
+        <p>
+          Original seasonal anthems and late-night studio cuts from the Drip Drip Ooray universe.
+        </p>
+        <div class="card-actions">
+          <a class="card-link" href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube Channel &rarr;</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube (@dripdripooray)</a>
+      <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener">The Wat Hut (@thewathut)</a>
+      <a href="https://www.tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok (@errolwaine)</a>
+      <a href="https://www.instagram.com/dripooray" target="_blank" rel="noopener">Instagram (@dripooray)</a>
+    </div>
+    <p>&copy; Drip Drip Ooray &bull; The W.A.T.H.U.T. Podcast (What Are These Humans Up To)</p>
   </footer>
 </body>
 </html>
