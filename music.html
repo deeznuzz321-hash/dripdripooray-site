@@ -77,7 +77,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 2.25rem 1.75rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
     }
 
     .eyebrow {
@@ -99,67 +99,20 @@
     .hero p {
       color: var(--muted);
       max-width: 68ch;
-      margin-bottom: 1.35rem;
     }
 
-    .cta-row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.15rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent-2);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.15rem;
-      flex-wrap: wrap;
-    }
-
-    .section-head h2 {
+    .section-heading {
+      margin: 2rem 0 1rem;
       font-size: 1.35rem;
-      letter-spacing: 0.02em;
     }
 
-    .section-head span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .tracks-grid {
+    .track-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.25rem;
-      margin-bottom: 3rem;
     }
 
-    .card {
+    .track-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -169,7 +122,7 @@
       gap: 0.55rem;
     }
 
-    .part-badge {
+    .track-tag {
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.09em;
@@ -177,28 +130,66 @@
       color: var(--accent-2);
     }
 
-    .card h3 {
-      font-size: 1.08rem;
-      line-height: 1.35;
+    .track-title {
+      font-size: 1.05rem;
     }
 
-    .card p {
-      font-size: 0.89rem;
+    .track-notes {
+      font-size: 0.88rem;
       color: var(--muted);
       flex: 1;
     }
 
-    .card-actions {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 0.4rem;
-      font-size: 0.85rem;
-      font-weight: 600;
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.35rem;
     }
 
-    .card-link {
+    .short-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .short-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      background: #0d0f16;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .short-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .short-meta {
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .short-title {
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .watch-link {
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--accent-2);
+    }
+
+    .watch-link:hover {
+      text-decoration: underline;
     }
 
     footer {
@@ -246,64 +237,68 @@
 
   <main>
     <section class="hero">
-      <span class="eyebrow">Drip Drip Ooray &bull; Sound &amp; Lore Anthems</span>
-      <h1>Original Tracks &amp; Capsule Soundtracks</h1>
+      <span class="eyebrow">Drip Drip Ooray &bull; Sound &amp; Visuals</span>
+      <h1>Tracks, Skits &amp; Music Shorts</h1>
       <p>
-        Genre-bending soundtracks tied directly to Drip Drip Ooray collections, late-night sessions, and series lore.
+        Original tracks, comedic bars, and short-form music clips from the Drip Drip Ooray universe—built with Suno, BandLab, and DistroKid alongside slice-of-life visuals.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">Listen on YouTube (@dripdripooray)</a>
-        <a class="btn" href="store.html">Shop Matching Drops</a>
-        <a class="btn" href="media.html">Watch Visuals &amp; Shorts</a>
-      </div>
     </section>
 
-    <div class="section-head">
-      <h2>Featured Releases</h2>
-      <span>Soundtracks &amp; Collection Singles</span>
-    </div>
-    <section class="tracks-grid">
-      <article class="card">
-        <span class="part-badge">Holly Jolly Roger &bull; Hyperpop / Chiptune Trap</span>
-        <h3>8-Bit Krampus Knit</h3>
-        <p>
-          152 BPM retro arcade arpeggios, punchy sub-bass drops, and crisp sleigh bell percussion built for the 8-Bit Krampus Knit boxy tee.
-        </p>
-        <div class="card-actions">
-          <a class="card-link" href="store.html">View Tee in Store &rarr;</a>
+    <h2 class="section-heading">Featured Catalog &amp; Singles</h2>
+    <section class="track-grid">
+      <article class="track-card">
+        <span class="track-tag">Holiday &bull; Punk &amp; Rebellion</span>
+        <h3 class="track-title">Midnight Wreath Rebellion</h3>
+        <p class="track-notes">Nocturnal evergreen energy paired with the Holly Jolly Roger streetwear drop.</p>
+      </article>
+      <article class="track-card">
+        <span class="track-tag">Holiday &bull; Retro Arcade</span>
+        <h3 class="track-title">8-Bit Krampus Knit</h3>
+        <p class="track-notes">Chiptune trap and ugly-sweater rebellion made for seasonal video skits.</p>
+      </article>
+      <article class="track-card">
+        <span class="track-tag">Holiday &bull; Countdown</span>
+        <h3 class="track-title">What Do We Need by Christmas?</h3>
+        <p class="track-notes">Seasonal comedy and rhythm built for short-form clips and music rotations.</p>
+      </article>
+      <article class="track-card">
+        <span class="track-tag">Late Night &bull; Anthem</span>
+        <h3 class="track-title">Leftover Possibilities (1:40 AM Anthem)</h3>
+        <p class="track-notes">After-hours bars and midnight kitchen energy ready for audio and visual edits.</p>
+      </article>
+    </section>
+
+    <h2 class="section-heading">Music YouTube Shorts</h2>
+    <section class="shorts-grid">
+      <article class="short-card">
+        <div class="short-frame">
+          <iframe
+            src="https://www.youtube.com/embed/ry74nP6t60M"
+            title="#HIGHLANDERGRAMMAR — #Myvibeisimmortal"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="short-meta">
+          <h3 class="short-title">#HIGHLANDERGRAMMAR — #Myvibeisimmortal</h3>
+          <a class="watch-link" href="https://youtube.com/shorts/ry74nP6t60M?si=YJCS5PNuw_k_V9km" target="_blank" rel="noopener">Watch on YouTube Shorts &rarr;</a>
         </div>
       </article>
 
-      <article class="card">
-        <span class="part-badge">Holly Jolly Roger &bull; Witch House / Dark Electronic</span>
-        <h3>Midnight Wreath Rebellion</h3>
-        <p>
-          125 BPM deep pulsing bassline, eerie winter synth pads, and nocturnal vocals inspired by the Midnight Wreath Rebellion drop.
-        </p>
-        <div class="card-actions">
-          <a class="card-link" href="store.html">View Tee in Store &rarr;</a>
+      <article class="short-card">
+        <div class="short-frame">
+          <iframe
+            src="https://www.youtube.com/embed/wD0I_aR65jI"
+            title="New Shirt, Socks and music .... Highlander Grammar"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
         </div>
-      </article>
-
-      <article class="card">
-        <span class="part-badge">Holly Jolly Roger &bull; Gothic Phonk / Dark Trap</span>
-        <h3>Candy Cane Crossbones</h3>
-        <p>
-          136 BPM distorted cowbell melody, booming 808s, and gritty winter attitude paired with the Candy Cane Crossbones Portrait tee.
-        </p>
-        <div class="card-actions">
-          <a class="card-link" href="store.html">View Tee in Store &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <span class="part-badge">Seasonal &amp; Late-Night Sessions</span>
-        <h3>What Do We Need by Christmas? &amp; Leftover Possibilities</h3>
-        <p>
-          Original seasonal anthems and late-night studio cuts from the Drip Drip Ooray universe.
-        </p>
-        <div class="card-actions">
-          <a class="card-link" href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube Channel &rarr;</a>
+        <div class="short-meta">
+          <h3 class="short-title">New Shirt, Socks and music .... Highlander Grammar</h3>
+          <a class="watch-link" href="https://youtube.com/shorts/wD0I_aR65jI?si=4bRTqulj0EHECcu4" target="_blank" rel="noopener">Watch on YouTube Shorts &rarr;</a>
         </div>
       </article>
     </section>
