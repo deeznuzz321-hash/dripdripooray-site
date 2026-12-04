@@ -99,6 +99,44 @@
     .hero p {
       color: var(--muted);
       max-width: 68ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .store-banner-cta {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
     }
 
     .filter-bar {
@@ -239,7 +277,6 @@
       color: #fff;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -379,6 +416,7 @@
       <nav>
         <a href="index.html">Home</a>
         <a href="store.html" class="active">Store</a>
+        <a href="deeznuzz.html">DeezNuzz</a>
         <a href="music.html">Music</a>
         <a href="media.html">Media</a>
         <a href="podcast.html">Podcast</a>
@@ -392,8 +430,12 @@
       <span class="eyebrow">Drip Drip Ooray &bull; Official Drops</span>
       <h1>Wearable Lore &amp; Boxy Streetwear</h1>
       <p>
-        Explore full product stories, toggle between Black and White solo garment mockups right on the page, and check every angle before ordering through Printful.
+        Explore full product stories, toggle between available Black and White street mockups right on the page, and check every angle before ordering through Printful.
       </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://dripdripooray.printful.me/" target="_blank" rel="noopener">View All Products &rarr;</a>
+        <a class="btn" href="deeznuzz.html">DeezNuzz Teez</a>
+      </div>
     </section>
 
     <div id="filterBar" class="filter-bar">
@@ -403,7 +445,17 @@
       <button type="button" class="filter-btn" data-filter="series">Half Dead Bred</button>
     </div>
 
-    <section id="productGrid" class="product-grid"></section>
+    <section id="productGridTop" class="product-grid"></section>
+
+    <div class="store-banner-cta">
+      <a class="btn btn-primary" href="https://dripdripooray.printful.me/" target="_blank" rel="noopener">View All Products on Printful &rarr;</a>
+    </div>
+
+    <section id="productGridBottom" class="product-grid"></section>
+
+    <div class="store-banner-cta">
+      <a class="btn btn-primary" href="https://dripdripooray.printful.me/" target="_blank" rel="noopener">View All Products on Printful &rarr;</a>
+    </div>
   </main>
 
   <div id="productModal" class="modal-backdrop" aria-hidden="true">
@@ -412,7 +464,7 @@
 
       <div>
         <div id="stageViewer" class="stage-viewer"></div>
-        <div id="modalColorBar" style="display:flex;gap:8px;margin-bottom:10px;"></div>
+        <div id="modalColorBar" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;"></div>
         <div id="stageThumbs" class="stage-thumbs"></div>
       </div>
 

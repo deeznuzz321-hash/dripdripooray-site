@@ -1,4 +1,4 @@
-// Dripdripooray Store Catalog — Fresh Start Edition
+// Dripdripooray Store Catalog — Clean Model Mockups Edition
 
 const PRODUCTS = [
   {
@@ -15,12 +15,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/enochian-christmas-tarot-boxy-tee-black-male.webp",
-        "assets/mockups/enochian-christmas-tarot-boxy-tee-black-solo.webp"
+        "assets/mockups/enochian-christmas-tarot-boxy-tee-black-male.webp"
       ],
       white: [
-        "assets/mockups/enochian-christmas-tarot-boxy-tee-white-female.webp",
-        "assets/mockups/enochian-christmas-tarot-boxy-tee-white-solo.webp"
+        "assets/mockups/enochian-christmas-tarot-boxy-tee-white-female.webp"
       ]
     },
     mockups: [
@@ -44,12 +42,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/hark-the-herald-seraphim-boxy-tee-black-female.webp",
-        "assets/mockups/hark-the-herald-seraphim-boxy-tee-black-solo.webp"
+        "assets/mockups/hark-the-herald-seraphim-boxy-tee-black-female.webp"
       ],
       white: [
-        "assets/mockups/hark-the-herald-seraphim-boxy-tee-white-male.webp",
-        "assets/mockups/hark-the-herald-seraphim-boxy-tee-white-solo.webp"
+        "assets/mockups/hark-the-herald-seraphim-boxy-tee-white-male.webp"
       ]
     },
     mockups: [
@@ -73,12 +69,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/king-pina-halfdead-bred-boxy-tee-male.webp",
-        "assets/mockups/king-pina-halfdead-bred-boxy-tee-black-solo.webp"
+        "assets/mockups/king-pina-halfdead-bred-boxy-tee-male.webp"
       ],
       white: [
-        "assets/mockups/king-pina-tee-female.webp",
-        "assets/mockups/king-pina-halfdead-bred-boxy-tee-white-solo.webp"
+        "assets/mockups/king-pina-tee-female.webp"
       ]
     },
     mockups: [
@@ -102,12 +96,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/black-ribcage-lit-christmas-punk-boxy-tee-female.webp",
-        "assets/mockups/ribcage-lit-christmas-punk-boxy-tee-black-solo.webp"
+        "assets/mockups/black-ribcage-lit-christmas-punk-boxy-tee-female.webp"
       ],
       white: [
-        "assets/mockups/ribcage-lit-christmas-punk-boxy-tee-male.webp",
-        "assets/mockups/ribcage-lit-christmas-punk-boxy-tee-white-solo.webp"
+        "assets/mockups/ribcage-lit-christmas-punk-boxy-tee-male.webp"
       ]
     },
     mockups: [
@@ -131,12 +123,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/candy-cane-crossbones-portrait-boxy-tee-male.webp",
-        "assets/mockups/candy-cane-crossbones-portrait-boxy-tee-black-solo.webp"
+        "assets/mockups/candy-cane-crossbones-portrait-boxy-tee-male.webp"
       ],
       white: [
-        "assets/mockups/candy-cane-crossbones-portrait-boxy-tee-female.webp",
-        "assets/mockups/candy-cane-crossbones-portrait-boxy-tee-white-solo.webp"
+        "assets/mockups/candy-cane-crossbones-portrait-boxy-tee-female.webp"
       ]
     },
     mockups: [
@@ -161,13 +151,11 @@ const PRODUCTS = [
     colorways: {
       black: [
         "assets/mockups/black-gilded-bone-damask-boxy-tee-female.webp",
-        "assets/mockups/black-gilded-bone-damask-boxy-tee-male.webp",
-        "assets/mockups/gilded-bone-damask-boxy-tee-black-solo.webp"
+        "assets/mockups/black-gilded-bone-damask-boxy-tee-male.webp"
       ],
       white: [
         "assets/mockups/white-gilded-bone-damask-boxy-tee-male.webp",
-        "assets/mockups/white-gilded-bone-damask-boxy-tee-female.webp",
-        "assets/mockups/gilded-bone-damask-boxy-tee-white-solo.webp"
+        "assets/mockups/white-gilded-bone-damask-boxy-tee-female.webp"
       ]
     },
     mockups: [
@@ -193,12 +181,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/tactical-tinsel-camo-boxy-tee-male.webp",
-        "assets/mockups/tactical-tinsel-camo-boxy-tee-black-solo.webp"
+        "assets/mockups/tactical-tinsel-camo-boxy-tee-male.webp"
       ],
       white: [
-        "assets/mockups/white-tactical-tinsel-camo-boxy-tee-female.webp",
-        "assets/mockups/tactical-tinsel-camo-boxy-tee-white-solo.webp"
+        "assets/mockups/white-tactical-tinsel-camo-boxy-tee-female.webp"
       ]
     },
     mockups: [
@@ -222,11 +208,7 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/old-school-sleigh-flash-boxy-tee-male.webp",
-        "assets/mockups/old-school-sleigh-flash-boxy-tee-black-solo.webp"
-      ],
-      white: [
-        "assets/mockups/old-school-sleigh-flash-boxy-tee-white-solo.webp"
+        "assets/mockups/old-school-sleigh-flash-boxy-tee-male.webp"
       ]
     },
     mockups: [
@@ -248,12 +230,8 @@ const PRODUCTS = [
       "Direct-to-garment print via Printful"
     ],
     colorways: {
-      black: [
-        "assets/mockups/midnight-wreath-rebellion-boxy-tee-black-solo.webp"
-      ],
       white: [
-        "assets/mockups/white-midnight-wreath-rebellion-boxy-tee-male.webp",
-        "assets/mockups/midnight-wreath-rebellion-boxy-tee-white-solo.webp"
+        "assets/mockups/white-midnight-wreath-rebellion-boxy-tee-male.webp"
       ]
     },
     mockups: [
@@ -276,12 +254,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/peppermint-mutiny-male.webp",
-        "assets/mockups/peppermint-mutiny-black-solo.webp"
+        "assets/mockups/peppermint-mutiny-male.webp"
       ],
       white: [
-        "assets/mockups/peppermint-mutiny-female.webp",
-        "assets/mockups/peppermint-mutiny-white-solo.webp"
+        "assets/mockups/peppermint-mutiny-female.webp"
       ]
     },
     mockups: [
@@ -305,12 +281,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/deck-the-skulls-1-boxy-tee-female.webp",
-        "assets/mockups/deck-the-skulls-1-boxy-tee-black-solo.webp"
+        "assets/mockups/deck-the-skulls-1-boxy-tee-female.webp"
       ],
       white: [
-        "assets/mockups/deck-the-skulls-1-boxy-tee-male.webp",
-        "assets/mockups/deck-the-skulls-1-boxy-tee-white-solo.webp"
+        "assets/mockups/deck-the-skulls-1-boxy-tee-male.webp"
       ]
     },
     mockups: [
@@ -334,12 +308,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/deck-the-skulls-2-boxy-tee-male.webp",
-        "assets/mockups/deck-the-skulls-2-boxy-tee-black-solo.webp"
+        "assets/mockups/deck-the-skulls-2-boxy-tee-male.webp"
       ],
       white: [
-        "assets/mockups/deck-the-skulls-2-boxy-tee-female.webp",
-        "assets/mockups/deck-the-skulls-2-boxy-tee-white-solo.webp"
+        "assets/mockups/deck-the-skulls-2-boxy-tee-female.webp"
       ]
     },
     mockups: [
@@ -363,12 +335,10 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/naughty-list-fair-isle-boxy-tee-male.webp",
-        "assets/mockups/naughty-list-fair-isle-boxy-tee-black-solo.webp"
+        "assets/mockups/naughty-list-fair-isle-boxy-tee-male.webp"
       ],
       white: [
-        "assets/mockups/naughty-list-fair-isle-boxy-tee-female.webp",
-        "assets/mockups/naughty-list-fair-isle-boxy-tee-white-solo.webp"
+        "assets/mockups/naughty-list-fair-isle-boxy-tee-female.webp"
       ]
     },
     mockups: [
@@ -392,70 +362,86 @@ const PRODUCTS = [
     ],
     colorways: {
       black: [
-        "assets/mockups/8-bit-krampus-knit-boxy-tee-male.webp",
-        "assets/mockups/8-bit-krampus-knit-boxy-tee-black-solo.webp"
-      ],
-      white: [
-        "assets/mockups/8-bit-krampus-knit-boxy-tee-female.webp",
-        "assets/mockups/8-bit-krampus-knit-boxy-tee-white-solo.webp"
+        "assets/mockups/8-bit-krampus-knit-boxy-tee-male.webp"
       ]
     },
     mockups: [
-      "assets/mockups/8-bit-krampus-knit-boxy-tee-male.webp",
-      "assets/mockups/8-bit-krampus-knit-boxy-tee-female.webp"
+      "assets/mockups/8-bit-krampus-knit-boxy-tee-male.webp"
     ],
     videoUrl: "",
     buyUrl: "https://dripdripooray.printful.me/product/holly-jolly-rogerv"
   }
 ];
 
-const gridEl = document.getElementById("productGrid");
+const gridTopEl = document.getElementById("productGridTop");
+const gridBottomEl = document.getElementById("productGridBottom");
 const modalEl = document.getElementById("productModal");
 const stageViewer = document.getElementById("stageViewer");
 const stageThumbs = document.getElementById("stageThumbs");
 
+function getAvailableColors(product) {
+  if (!product.colorways) return [];
+  return Object.keys(product.colorways).filter(
+    c => Array.isArray(product.colorways[c]) && product.colorways[c].length > 0
+  );
+}
+
 function getProductImages(product, color = "all") {
-  if (product.colorways && color !== "all" && product.colorways[color]) {
+  const colors = getAvailableColors(product);
+  if (color !== "all" && product.colorways && product.colorways[color]) {
     return product.colorways[color];
   }
-  if (product.colorways) {
-    return [...(product.colorways.black || []), ...(product.colorways.white || [])];
+  if (colors.length > 0) {
+    return colors.flatMap(c => product.colorways[c]);
   }
   return product.mockups || [];
 }
 
+function buildProductCardHTML(product) {
+  const colors = getAvailableColors(product);
+  const initialColor = colors[0] || "black";
+  const initialPreview = (product.colorways && product.colorways[initialColor] && product.colorways[initialColor][0]) || product.mockups[0];
+
+  const pillsHTML = colors.map((c, idx) => {
+    const label = c.charAt(0).toUpperCase() + c.slice(1);
+    const src = product.colorways[c][0];
+    return `<button type="button" class="swatch-btn ${idx === 0 ? "active" : ""}" data-color="${c}" data-src="${src}" aria-label="Show ${label} tee mockup">${label}</button>`;
+  }).join("");
+
+  return `
+    <article class="product-card" data-id="${product.id}">
+      <div class="card-media">
+        <img src="${initialPreview}" alt="${product.title}" loading="lazy" data-preview-img />
+        <div class="card-color-pills" style="display:flex;gap:6px;margin-top:8px;">
+          ${pillsHTML}
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-collection">${product.collection}</div>
+        <h3 class="card-title">${product.title}</h3>
+        <p class="card-desc">${product.description}</p>
+        <div class="card-price">${product.price}</div>
+        <div class="card-actions" style="display:flex;gap:10px;margin-top:10px;">
+          <button type="button" class="details-btn" data-open-modal="${product.id}">View Mockups &amp; Specs</button>
+          <a class="buy-btn" href="${product.buyUrl}" target="_blank" rel="noopener">Buy on Printful &rarr;</a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
 function renderProducts(filter = "all") {
-  if (!gridEl) return;
+  if (!gridTopEl || !gridBottomEl) return;
   const items = filter === "all"
     ? PRODUCTS
     : PRODUCTS.filter(p => p.category === filter);
 
-  gridEl.innerHTML = items.map(product => {
-    const blackPreview = (product.colorways && product.colorways.black && product.colorways.black[0]) || product.mockups[0];
-    const whitePreview = (product.colorways && product.colorways.white && product.colorways.white[0]) || product.mockups[1] || blackPreview;
+  const midpoint = Math.ceil(items.length / 2);
+  const topItems = items.slice(0, midpoint);
+  const bottomItems = items.slice(midpoint);
 
-    return `
-      <article class="product-card" data-id="${product.id}">
-        <div class="card-media">
-          <img src="${blackPreview}" alt="${product.title}" loading="lazy" data-preview-img />
-          <div class="card-color-pills" style="display:flex;gap:6px;margin-top:8px;">
-            <button type="button" class="swatch-btn active" data-color="black" data-src="${blackPreview}" aria-label="Show Black tee mockup">Black</button>
-            <button type="button" class="swatch-btn" data-color="white" data-src="${whitePreview}" aria-label="Show White tee mockup">White</button>
-          </div>
-        </div>
-        <div class="card-info">
-          <div class="card-collection">${product.collection}</div>
-          <h3 class="card-title">${product.title}</h3>
-          <p class="card-desc">${product.description}</p>
-          <div class="card-price">${product.price}</div>
-          <div class="card-actions" style="display:flex;gap:10px;margin-top:10px;">
-            <button type="button" class="details-btn" data-open-modal="${product.id}">View Mockups &amp; Specs</button>
-            <a class="buy-btn" href="${product.buyUrl}" target="_blank" rel="noopener">Buy on Printful &rarr;</a>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+  gridTopEl.innerHTML = topItems.map(buildProductCardHTML).join("");
+  gridBottomEl.innerHTML = bottomItems.map(buildProductCardHTML).join("");
 }
 
 function setStageMedia(src, altText = "") {
@@ -478,27 +464,38 @@ function openProductModal(productId, initialColor = "all") {
   const product = PRODUCTS.find(p => p.id === productId);
   if (!product) return;
 
+  const colors = getAvailableColors(product);
+  const activeColor = (initialColor === "all" || colors.includes(initialColor))
+    ? initialColor
+    : (colors[0] || "all");
+
   document.getElementById("modalCollection").textContent = product.collection;
   document.getElementById("modalTitle").textContent = product.title;
   document.getElementById("modalPrice").textContent = product.price;
   document.getElementById("modalDesc").textContent = product.description;
   document.getElementById("modalBuyBtn").href = product.buyUrl;
 
-  const specsList = [
-    ...product.specs,
-    "Includes Black & White solo garment mockups on Drip Drip Ooray"
-  ];
-  document.getElementById("modalSpecs").innerHTML = specsList
+  document.getElementById("modalSpecs").innerHTML = product.specs
     .map(spec => `<li>&bull; ${spec}</li>`)
     .join("");
 
   const colorBar = document.getElementById("modalColorBar");
   if (colorBar) {
-    colorBar.innerHTML = `
-      <button type="button" class="modal-color-btn ${initialColor === "all" ? "active" : ""}" data-color="all">All Views</button>
-      <button type="button" class="modal-color-btn ${initialColor === "black" ? "active" : ""}" data-color="black">Black</button>
-      <button type="button" class="modal-color-btn ${initialColor === "white" ? "active" : ""}" data-color="white">White</button>
-    `;
+    if (colors.length > 1) {
+      colorBar.innerHTML = `
+        <button type="button" class="modal-color-btn ${activeColor === "all" ? "active" : ""}" data-color="all">All Views</button>
+        ${colors.map(c => {
+          const label = c.charAt(0).toUpperCase() + c.slice(1);
+          return `<button type="button" class="modal-color-btn ${activeColor === c ? "active" : ""}" data-color="${c}">${label}</button>`;
+        }).join("")}
+      `;
+    } else if (colors.length === 1) {
+      const label = colors[0].charAt(0).toUpperCase() + colors[0].slice(1);
+      colorBar.innerHTML = `<button type="button" class="modal-color-btn active" data-color="${colors[0]}">${label}</button>`;
+    } else {
+      colorBar.innerHTML = "";
+    }
+
     colorBar.onclick = (e) => {
       const btn = e.target.closest(".modal-color-btn");
       if (!btn) return;
@@ -508,7 +505,7 @@ function openProductModal(productId, initialColor = "all") {
     };
   }
 
-  renderModalGallery(product, initialColor);
+  renderModalGallery(product, activeColor);
 
   modalEl.classList.add("open");
   modalEl.setAttribute("aria-hidden", "false");
@@ -520,31 +517,32 @@ function closeProductModal() {
   stageViewer.innerHTML = "";
 }
 
-if (gridEl) {
-  gridEl.addEventListener("click", (e) => {
-    const swatchBtn = e.target.closest(".swatch-btn");
-    if (swatchBtn) {
-      e.stopPropagation();
-      const card = swatchBtn.closest(".product-card");
-      const img = card.querySelector("[data-preview-img]");
-      card.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("active"));
-      swatchBtn.classList.add("active");
-      if (img && swatchBtn.dataset.src) {
-        img.src = swatchBtn.dataset.src;
-      }
-      return;
+function handleGridClick(e) {
+  const swatchBtn = e.target.closest(".swatch-btn");
+  if (swatchBtn) {
+    e.stopPropagation();
+    const card = swatchBtn.closest(".product-card");
+    const img = card.querySelector("[data-preview-img]");
+    card.querySelectorAll(".swatch-btn").forEach(b => b.classList.remove("active"));
+    swatchBtn.classList.add("active");
+    if (img && swatchBtn.dataset.src) {
+      img.src = swatchBtn.dataset.src;
     }
+    return;
+  }
 
-    if (e.target.closest(".buy-btn")) return;
+  if (e.target.closest(".buy-btn")) return;
 
-    const card = e.target.closest(".product-card");
-    if (card) {
-      const activeSwatch = card.querySelector(".swatch-btn.active");
-      const color = activeSwatch ? activeSwatch.dataset.color : "all";
-      openProductModal(card.dataset.id, color);
-    }
-  });
+  const card = e.target.closest(".product-card");
+  if (card) {
+    const activeSwatch = card.querySelector(".swatch-btn.active");
+    const color = activeSwatch ? activeSwatch.dataset.color : "all";
+    openProductModal(card.dataset.id, color);
+  }
 }
+
+if (gridTopEl) gridTopEl.addEventListener("click", handleGridClick);
+if (gridBottomEl) gridBottomEl.addEventListener("click", handleGridClick);
 
 if (stageThumbs) {
   stageThumbs.addEventListener("click", (e) => {
