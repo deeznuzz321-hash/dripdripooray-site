@@ -5,196 +5,285 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DeezNuzz Teez by DDO | Drip Drip Ooray</title>
   <meta name="description" content="Official DeezNuzz Teez by DDO — Urban Camouflage & Crowned Squirrel Acorn Graphic Tees, Collections, and Shorts." />
-  <link rel="stylesheet" href="style.css" />
   <style>
-    /* DeezNuzz Page Layout Enhancements */
-    .dn-hero {
-      max-width: 1100px;
-      margin: 2rem auto;
-      padding: 2.5rem 1.5rem;
-      background: #141414;
-      border: 1px solid #2a2a2a;
-      border-radius: 14px;
-      text-align: center;
-      color: #f5f5f5;
+    :root {
+      --bg: #0b0c10;
+      --surface: #14161e;
+      --surface-alt: #1b1e29;
+      --border: #272b3a;
+      --text: #f2f4f8;
+      --muted: #9aa3b8;
+      --accent: #ff4d4d;
+      --accent-2: #00e5a8;
     }
-    .dn-badge {
-      display: inline-block;
-      background: #d97706;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
-    }
-    .dn-hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin: 0.25rem 0 0.75rem;
-      letter-spacing: 0.02em;
-    }
-    .dn-hero p {
-      max-width: 680px;
-      margin: 0 auto 1.5rem;
-      color: #cccccc;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
     }
-    .dn-cta-row {
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 12, 16, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      justify-content: center;
-      margin-top: 1.25rem;
     }
-    .dn-btn {
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav a:hover, nav a.active { color: var(--text); }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, #171324 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 1.75rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .eyebrow {
       display: inline-block;
-      padding: 0.8rem 1.4rem;
-      border-radius: 8px;
+      font-size: 0.78rem;
       font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 0.65rem;
     }
-    .dn-btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.92;
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
     }
-    .dn-btn-primary {
-      background: #e11d48;
-      color: #ffffff;
+
+    .hero p {
+      color: var(--muted);
+      max-width: 68ch;
+      margin-bottom: 1.35rem;
     }
-    .dn-btn-secondary {
-      background: #262626;
-      color: #ffffff;
-      border: 1px solid #404040;
+
+    .cta-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
     .dn-section {
-      max-width: 1100px;
-      margin: 3rem auto;
-      padding: 0 1.25rem;
+      margin-bottom: 3rem;
     }
+
     .dn-section-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      border-bottom: 1px solid #2a2a2a;
+      border-bottom: 1px solid var(--border);
       padding-bottom: 0.65rem;
       margin-bottom: 1.5rem;
       gap: 0.5rem;
     }
+
     .dn-section-header h2 {
-      margin: 0;
-      font-size: 1.6rem;
+      font-size: 1.45rem;
     }
+
+    .dn-section-header a {
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
     .dn-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 1.25rem;
     }
+
     .dn-card {
-      background: #161616;
-      border: 1px solid #2a2a2a;
-      border-radius: 12px;
-      padding: 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      color: #f5f5f5;
     }
+
     .dn-tag {
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #fbbf24;
+      letter-spacing: 0.1em;
+      color: var(--accent-2);
       font-weight: 700;
       margin-bottom: 0.4rem;
     }
+
     .dn-card h3 {
       font-size: 1.05rem;
-      margin: 0 0 0.5rem;
       line-height: 1.35;
+      margin-bottom: 0.5rem;
     }
+
     .dn-price {
       font-size: 1.15rem;
       font-weight: 800;
-      color: #4ade80;
+      color: var(--text);
       margin: 0.5rem 0 1rem;
     }
-    .dn-card a {
-      display: block;
-      text-align: center;
-      background: #27272a;
-      color: #fff;
-      text-decoration: none;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      font-weight: 600;
-      border: 1px solid #3f3f46;
+
+    .dn-card a.btn {
+      width: 100%;
+      justify-content: center;
     }
-    .dn-card a:hover {
-      background: #e11d48;
-      border-color: #e11d48;
-    }
+
     .dn-shorts-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 1.25rem;
     }
-    .dn-short-wrap {
+
+    .video-frame.short {
       position: relative;
       width: 100%;
       aspect-ratio: 9 / 16;
-      background: #0d0d0d;
+      background: #000;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #2a2a2a;
+      border: 1px solid var(--border);
     }
-    .dn-short-wrap iframe {
+
+    .video-frame iframe {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
     }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-2);
+    }
   </style>
 </head>
 <body>
-  <!-- Main Site Navigation -->
   <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">Drip Drip Ooray</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="store.html">Store</a></li>
-        <li><a href="deeznuzz.html" class="active">DeezNuzz</a></li>
-        <li><a href="music.html">Music</a></li>
-        <li><a href="media.html">Media</a></li>
-        <li><a href="podcast.html">Podcast</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
-    </nav>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Drip Drip <span>Ooray</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="store.html">Store</a>
+        <a href="deeznuzz.html" class="active">DeezNuzz</a>
+        <a href="music.html">Music</a>
+        <a href="media.html">Media</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- Hero Banner -->
-    <section class="dn-hero">
-      <span class="dn-badge">DeezNuzz Teez by DDO</span>
+    <section class="hero">
+      <span class="eyebrow">DeezNuzz Teez by DDO &bull; Printify Drop</span>
       <h1>DeezNuzz Streetwear &amp; Camo Teez</h1>
       <p>
         Bold urban camouflage squares and crowned squirrel acorn graphics—official DeezNuzz apparel fulfilled direct through our Printify storefront.
       </p>
-      <!-- Optional: Swap src below with your uploaded group banner image path in your repo (e.g. images/deeznuzz-banner.jpg) -->
-      <!-- <img src="images/deeznuzz-banner.jpg" alt="DeezNuzz Teez Streetwear Lineup" style="width:100%; max-height:460px; object-fit:cover; border-radius:10px; margin-bottom:1rem;" /> -->
-      <div class="dn-cta-row">
-        <a href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener" class="dn-btn dn-btn-primary">Shop Full Storefront</a>
-        <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener" class="dn-btn dn-btn-secondary">Camo Teez Collection</a>
-        <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener" class="dn-btn dn-btn-secondary">Squirrel &amp; Acorn Teez</a>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener">Shop Full Storefront</a>
+        <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Camo Teez Collection</a>
+        <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Squirrel &amp; Acorn Teez</a>
       </div>
     </section>
 
-    <!-- Collection 1: DeezNuzz Camo Teez -->
     <section class="dn-section">
       <div class="dn-section-header">
         <h2>DeezNuzz Camo Teez ($13.18)</h2>
@@ -208,7 +297,7 @@
           </div>
           <div>
             <div class="dn-price">$13.18</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -219,7 +308,7 @@
           </div>
           <div>
             <div class="dn-price">$13.18</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -230,7 +319,7 @@
           </div>
           <div>
             <div class="dn-price">$13.18</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -241,7 +330,7 @@
           </div>
           <div>
             <div class="dn-price">$13.18</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -252,7 +341,7 @@
           </div>
           <div>
             <div class="dn-price">$13.18</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -263,7 +352,7 @@
           </div>
           <div>
             <div class="dn-price">$13.18</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -274,7 +363,7 @@
           </div>
           <div>
             <div class="dn-price">$13.18</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -285,13 +374,12 @@
           </div>
           <div>
             <div class="dn-price">$13.18</div>
-            <a href="https://dripdripooray-deeznuzz.printify.me/products" target="_blank" rel="noopener">Shop All Products</a>
+            <a class="btn" href="https://dripdripooray-deeznuzz.printify.me/products" target="_blank" rel="noopener">Shop All Products</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Collection 2: Squirrel & Acorn Graphic Teez -->
     <section class="dn-section">
       <div class="dn-section-header">
         <h2>Squirrel &amp; Acorn Graphic Teez ($13.77)</h2>
@@ -305,7 +393,7 @@
           </div>
           <div>
             <div class="dn-price">$13.77</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -316,7 +404,7 @@
           </div>
           <div>
             <div class="dn-price">$13.77</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -327,7 +415,7 @@
           </div>
           <div>
             <div class="dn-price">$13.77</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
 
@@ -338,52 +426,51 @@
           </div>
           <div>
             <div class="dn-price">$13.77</div>
-            <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
+            <a class="btn" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- DeezNuzz YouTube Shorts -->
     <section class="dn-section">
       <div class="dn-section-header">
         <h2>DeezNuzz Shorts</h2>
-        <a href="https://www.youtube.com/@dripdripooray" target="_blank" rel="noopener">@dripdripooray on YouTube &rarr;</a>
+        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">@dripdripooray on YouTube &rarr;</a>
       </div>
       <div class="dn-shorts-grid">
-        <div class="dn-short-wrap">
-          <iframe src="https://www.youtube.com/embed/pZvJJJUuXqc" title="DeezNuzz Short 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <div class="video-frame short">
+          <iframe src="https://www.youtube.com/embed/pZvJJJUuXqc" title="DeezNuzz Short 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="dn-short-wrap">
-          <iframe src="https://www.youtube.com/embed/xNLOENr5jGg" title="DeezNuzz Short 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <div class="video-frame short">
+          <iframe src="https://www.youtube.com/embed/xNLOENr5jGg" title="DeezNuzz Short 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="dn-short-wrap">
-          <iframe src="https://www.youtube.com/embed/MK9OZyxfJrg" title="DeezNuzz Short 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <div class="video-frame short">
+          <iframe src="https://www.youtube.com/embed/MK9OZyxfJrg" title="DeezNuzz Short 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="dn-short-wrap">
-          <iframe src="https://www.youtube.com/embed/2SoT2qE1lo4" title="DeezNuzz Short 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <div class="video-frame short">
+          <iframe src="https://www.youtube.com/embed/2SoT2qE1lo4" title="DeezNuzz Short 4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="dn-short-wrap">
-          <iframe src="https://www.youtube.com/embed/6EN65e3UYWI" title="DeezNuzz Short 5" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <div class="video-frame short">
+          <iframe src="https://www.youtube.com/embed/6EN65e3UYWI" title="DeezNuzz Short 5" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="dn-short-wrap">
-          <iframe src="https://www.youtube.com/embed/eYEGfa5iRbE" title="DeezNuzz Short 6" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <div class="video-frame short">
+          <iframe src="https://www.youtube.com/embed/eYEGfa5iRbE" title="DeezNuzz Short 6" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="dn-short-wrap">
-          <iframe src="https://www.youtube.com/embed/WNE7iLqmDpw" title="DeezNuzz Short 7" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <div class="video-frame short">
+          <iframe src="https://www.youtube.com/embed/WNE7iLqmDpw" title="DeezNuzz Short 7" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Site Footer -->
   <footer>
-    <p>&copy; 2026 Drip Drip Ooray &bull; DeezNuzz Teez by DDO</p>
-    <div class="social-links">
-      <a href="https://www.youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.instagram.com/dripooray" target="_blank" rel="noopener">Instagram</a>
+    <div class="footer-links">
+      <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube (@dripdripooray)</a>
+      <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener">The Wat Hut (@thewathut)</a>
+      <a href="https://www.tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok (@errolwaine)</a>
+      <a href="https://www.instagram.com/dripooray" target="_blank" rel="noopener">Instagram (@dripooray)</a>
     </div>
+    <p>&copy; Drip Drip Ooray &bull; The W.A.T.H.U.T. Podcast (What Are These Humans Up To)</p>
   </footer>
 </body>
 </html>
