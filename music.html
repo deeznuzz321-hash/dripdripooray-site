@@ -3,15 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Music | Drip Drip Ooray Original Sound</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Music | Drip Drip Ooray</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .music-shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .short-card {
+      background: var(--navy-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-wet);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .short-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 212, 0, 0.65);
+    }
+
+    .short-card .short-frame {
+      border-radius: 0;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 212, 0, 0.16);
+      box-shadow: none;
+    }
+
+    .short-meta {
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .short-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .watch-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--yellow-drip);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .watch-link:hover {
+      text-decoration: underline;
+      color: var(--yellow-bright);
+    }
+  </style>
 </head>
 <body>
 
+  <!-- Shared Wet-Glass Header -->
   <header class="site-header">
     <div class="nav-container">
       <a href="index.html" class="brand-mark">DRIP DRIP <span>OORAY</span></a>
@@ -27,16 +93,21 @@
     </div>
   </header>
 
+  <!-- Wet Navy & Liquid Gold Compact Hero -->
   <section class="hero-editorial compact-hero">
     <div class="hero-inner">
       <div>
-        <span class="micro-label">ORIGINAL DISCOGRAPHY // SOUNDCLOUD, BANDLAB &amp; DISTROKID</span>
-        <h1 class="hero-title">Late-Night <em>Anthems</em> &amp; Sonic Experiments.</h1>
+        <span class="micro-label">DRIP DRIP OORAY // SOUND &amp; VISUALS</span>
+        <h1 class="hero-title">Tracks, Skits &amp; <em>Music</em> Shorts.</h1>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-drip">YouTube (@dripdripooray) &rarr;</a>
+          <a href="https://soundcloud.com" target="_blank" rel="noopener" class="btn-wet-outline">SoundCloud</a>
+        </div>
       </div>
       <div class="hero-sub-card">
-        <span class="micro-label" style="margin-bottom:0.4rem;">GENRE-BENDING CATALOG</span>
+        <span class="micro-label" style="margin-bottom:0.4rem;">SUNO, BANDLAB &amp; DISTROKID</span>
         <p style="margin:0; color:var(--text-main); font-size:0.95rem;">
-          Hip-hop, electronic R&amp;B, witch house, hyperpop, and gospel-trap bounce—written, produced, and released independently.
+          Original tracks, comedic bars, and short-form music clips from the Drip Drip Ooray universe—built alongside slice-of-life visuals.
         </p>
       </div>
     </div>
@@ -59,92 +130,121 @@
     </svg>
   </div>
 
-  <!-- Featured Tracks -->
-  <section class="section-wrap">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
+  <!-- Music YouTube Shorts (Only linked shorts — unlinked title cards removed) -->
+  <main class="section-wrap" style="padding-top:2.5rem;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
       <div>
-        <span class="micro-label">FEATURED RELEASES</span>
-        <h2 class="section-heading" style="margin-bottom:0;">Tracks in Rotation</h2>
+        <span class="micro-label">ON ROTATION</span>
+        <h2 class="section-heading" style="margin-bottom:0;">Music YouTube Shorts</h2>
       </div>
-      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="https://soundcloud.com" target="_blank" rel="noopener" class="btn-drip">Stream on SoundCloud</a>
-        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">YouTube Music Videos</a>
-      </div>
+      <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">Subscribe on YouTube &rarr;</a>
     </div>
 
-    <div class="product-grid">
-      <article class="wet-card">
-        <div>
-          <span class="micro-label">HOLIDAY // COMEDIC HIP-HOP</span>
-          <h3 class="product-title" style="margin-top:0.5rem;">What Do We Need by Christmas?</h3>
-          <p class="product-desc">Sharp seasonal commentary wrapped in bouncy low-end percussion and late-night wit.</p>
-        </div>
-        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">Listen &amp; Watch</a>
-      </article>
-
-      <article class="wet-card">
-        <div>
-          <span class="micro-label">AFTER-HOURS // ELECTRONIC R&amp;B</span>
-          <h3 class="product-title" style="margin-top:0.5rem;">Leftover Possibilities (1:40 AM Anthem)</h3>
-          <p class="product-desc">An ode to midnight kitchen runs, quiet reflection, and turning scraps into gold.</p>
-        </div>
-        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">Listen &amp; Watch</a>
-      </article>
-
-      <article class="wet-card">
-        <div>
-          <span class="micro-label">WITCH HOUSE // WINTER SHADOW</span>
-          <h3 class="product-title" style="margin-top:0.5rem;">Midnight Wreath Rebellion</h3>
-          <p class="product-desc">Dark synth textures and distorted winter bells for the ones awake when the city sleeps.</p>
-        </div>
-        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">Listen &amp; Watch</a>
-      </article>
-
-      <article class="wet-card">
-        <div>
-          <span class="micro-label">HYPERPOP // RETRO GLITCH</span>
-          <h3 class="product-title" style="margin-top:0.5rem;">8-Bit Krampus Knit</h3>
-          <p class="product-desc">Chiptune chaos collides with heavy 808s and folklore mischief.</p>
-        </div>
-        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">Listen &amp; Watch</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- Golden Sanctuary Video Visualizers -->
-  <section class="golden-sanctuary-band">
-    <div style="max-width:1240px; margin:0 auto;">
-      <div style="text-align:center; max-width:680px; margin:0 auto;">
-        <span class="micro-label" style="color:var(--navy-abyss); background:rgba(255,255,255,0.45); padding:0.3rem 0.85rem; border-radius:999px;">VISUALIZERS &amp; SHORTS</span>
-        <h2 class="section-heading" style="margin-top:0.85rem; text-shadow:0 6px 24px rgba(3,7,17,0.65);">
-          See the sound in motion.
-        </h2>
-      </div>
-
-      <div class="shorts-grid" style="max-width:960px; margin-left:auto; margin-right:auto;">
+    <section class="music-shorts-grid">
+      <!-- Original Short 1 -->
+      <article class="short-card">
         <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/6EN65e3UYWI" title="DDO Music Visual 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <iframe
+            src="https://www.youtube.com/embed/ry74nP6t60M"
+            title="#HIGHLANDERGRAMMAR — #Myvibeisimmortal"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
         </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/DIsywtQYRf8" title="DDO Music Visual 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        <div class="short-meta">
+          <h3 class="short-title">#HIGHLANDERGRAMMAR — #Myvibeisimmortal</h3>
+          <a class="watch-link" href="https://youtube.com/shorts/ry74nP6t60M?si=YJCS5PNuw_k_V9km" target="_blank" rel="noopener">Watch on YouTube Shorts &rarr;</a>
         </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/2SoT2qE1Io4" title="DDO Music Visual 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
+      <!-- Original Short 2 -->
+      <article class="short-card">
+        <div class="short-frame">
+          <iframe
+            src="https://www.youtube.com/embed/wD0I_aR65jI"
+            title="New Shirt, Socks and music .... Highlander Grammar"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="short-meta">
+          <h3 class="short-title">New Shirt, Socks and music .... Highlander Grammar</h3>
+          <a class="watch-link" href="https://youtube.com/shorts/wD0I_aR65jI?si=4bRTqulj0EHECcu4" target="_blank" rel="noopener">Watch on YouTube Shorts &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Added Short 3 -->
+      <article class="short-card">
+        <div class="short-frame">
+          <iframe
+            src="https://www.youtube.com/embed/2jUGn4T8nIc"
+            title="Drip Drip Ooray Music Short 3"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="short-meta">
+          <h3 class="short-title">Drip Drip Ooray Music Short</h3>
+          <a class="watch-link" href="https://youtube.com/shorts/2jUGn4T8nIc?si=pEshmPm26JjlEu7K" target="_blank" rel="noopener">Watch on YouTube Shorts &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Added Short 4 -->
+      <article class="short-card">
+        <div class="short-frame">
+          <iframe
+            src="https://www.youtube.com/embed/baeEeu8KJZ0"
+            title="Drip Drip Ooray Music Short 4"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="short-meta">
+          <h3 class="short-title">Drip Drip Ooray Music Short</h3>
+          <a class="watch-link" href="https://youtube.com/shorts/baeEeu8KJZ0?si=DBiidhfrE4J8zk74" target="_blank" rel="noopener">Watch on YouTube Shorts &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Added Short 5 -->
+      <article class="short-card">
+        <div class="short-frame">
+          <iframe
+            src="https://www.youtube.com/embed/jNVFbwqaVVM"
+            title="Drip Drip Ooray Music Short 5"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="short-meta">
+          <h3 class="short-title">Drip Drip Ooray Music Short</h3>
+          <a class="watch-link" href="https://youtube.com/shorts/jNVFbwqaVVM?si=ezW_xi4WEfC1vHdE" target="_blank" rel="noopener">Watch on YouTube Shorts &rarr;</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Shared Wet-Glass Footer -->
   <footer class="site-footer">
     <a href="index.html" class="brand-mark" style="justify-content:center;">DRIP DRIP <span>OORAY</span></a>
     <div class="social-row">
       <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener">The Wat Hut</a>
       <a href="https://tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok</a>
       <a href="https://instagram.com/dripooray" target="_blank" rel="noopener">Instagram</a>
       <a href="https://threads.net/@dripooray" target="_blank" rel="noopener">Threads</a>
       <a href="https://soundcloud.com" target="_blank" rel="noopener">SoundCloud</a>
     </div>
-    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray Media &amp; Fashion. All rights reserved.</p>
+    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray &bull; The W.A.T.H.U.T. Podcast (What Are These Humans Up To). All rights reserved.</p>
   </footer>
 
 </body>
