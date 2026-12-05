@@ -22,7 +22,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -76,7 +76,7 @@
       background: linear-gradient(135deg, var(--surface) 0%, #171324 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 2.25rem 1.75rem;
+      padding: 2.35rem 1.85rem;
       margin-bottom: 2.5rem;
     }
 
@@ -93,13 +93,21 @@
     .hero h1 {
       font-size: clamp(1.85rem, 4vw, 2.75rem);
       line-height: 1.15;
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
     }
 
-    .hero p {
-      color: var(--muted);
+    .hero-manifesto {
+      color: var(--text);
+      font-size: 1.03rem;
       max-width: 68ch;
-      margin-bottom: 1.35rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 68ch;
+      margin-bottom: 1.5rem;
     }
 
     .cta-row {
@@ -131,6 +139,12 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+    }
+
+    .spotlights-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
     }
 
     .home-feature {
@@ -219,10 +233,13 @@
 
   <main>
     <section class="hero">
-      <span class="eyebrow">Drip Drip Ooray &bull; Independent Universe</span>
-      <h1>Holiday Streetwear, Sound &amp; Weird Lore</h1>
-      <p>
-        Explore boxy graphic drops in the store, tune into original music and trailers, and catch The W.A.T.H.U.T. podcast.
+      <span class="eyebrow">Drip Drip Ooray &bull; Sanctuary for the Unfiltered</span>
+      <h1>For the Misfits, the Myth-Makers &amp; the Gloriously Weird</h1>
+      <p class="hero-manifesto">
+        Welcome to Drip Drip Ooray&mdash;a digital clubhouse built for the outsiders, the overthinkers, the midnight stargazers, and anyone who never quite fit inside the lines on the coloring book. If you have ever been called &ldquo;too much,&rdquo; &ldquo;too strange,&rdquo; or caught talking to the universe at 2:00 AM, pull up a chair: you just found your tribe.
+      </p>
+      <p class="hero-sub">
+        Here, folklore collides with punchlines, heavy beats ride beside cosmic mysteries, and every boxy thread tells a story worth wearing. Dare to be different, laugh at the chaos, and hit follow &amp; subscribe on our social channels linked below so you never miss the next transmission.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="store.html">Shop the Store</a>
@@ -232,28 +249,53 @@
       </div>
     </section>
 
-    <section class="home-feature">
-      <div class="video-frame short">
-        <iframe
-          src="https://www.youtube.com/embed/IS5vPw74Y4U"
-          title="Dripdripooray Christmas Punk Boxy Tees"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-      </div>
-      <div class="feature-copy">
-        <span class="eyebrow">Featured Short &bull; Home Spotlight</span>
-        <h2>Christmas Punk Boxy Tees</h2>
-        <p>
-          Streetwear lookbook spotlight featuring Christmas Punk boxy t-shirt designs and seasonal holiday drops.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="store.html">Browse Boxy Tees</a>
-          <a class="btn" href="https://youtube.com/shorts/IS5vPw74Y4U" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+    <div class="spotlights-stack">
+      <section class="home-feature">
+        <div class="video-frame short">
+          <iframe
+            src="https://www.youtube.com/embed/IS5vPw74Y4U"
+            title="Dripdripooray Christmas Punk Boxy Tees"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
         </div>
-      </div>
-    </section>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Short &bull; Home Spotlight 01</span>
+          <h2>Christmas Punk Boxy Tees</h2>
+          <p>
+            Streetwear lookbook spotlight featuring Christmas Punk boxy t-shirt designs and seasonal holiday drops.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="store.html">Browse Boxy Tees</a>
+            <a class="btn" href="https://youtube.com/shorts/IS5vPw74Y4U" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-feature">
+        <div class="video-frame short">
+          <iframe
+            src="https://www.youtube.com/embed/6EN65e3UYWI"
+            title="Drip Drip Ooray & DeezNuzz Spotlight"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Short &bull; Home Spotlight 02</span>
+          <h2>DeezNuzz &amp; Streetwear Dispatch</h2>
+          <p>
+            Fresh visuals from the Drip Drip Ooray &amp; DeezNuzz universe&mdash;subscribe on YouTube and follow along across all socials below.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="deeznuzz.html">Explore DeezNuzz</a>
+            <a class="btn" href="https://youtube.com/shorts/6EN65e3UYWI?si=DmU4LbM8xxDe2leV" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
