@@ -3,15 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About | Drip Drip Ooray &amp; Errol Tucker</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>About | Drip Drip Ooray</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .about-card {
+      background: var(--navy-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-wet);
+      border-radius: 22px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 212, 0, 0.65);
+    }
+
+    .about-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .about-card p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .poetic-manifesto {
+      background: radial-gradient(circle at 50% 0%, rgba(255, 212, 0, 0.18) 0%, var(--navy-glass) 68%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 212, 0, 0.38);
+      border-radius: 24px;
+      padding: 2.25rem;
+      margin: 2.5rem 0;
+      text-align: center;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .poetic-verse {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--text-main);
+      max-width: 760px;
+      margin: 1rem auto 1.25rem;
+    }
+
+    .hashtag-pill {
+      display: inline-block;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 212, 0, 0.14);
+      border: 1px solid rgba(255, 212, 0, 0.45);
+      color: var(--yellow-bright);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+  </style>
 </head>
 <body>
 
+  <!-- Shared Wet-Glass Header -->
   <header class="site-header">
     <div class="nav-container">
       <a href="index.html" class="brand-mark">DRIP DRIP <span>OORAY</span></a>
@@ -27,16 +104,21 @@
     </div>
   </header>
 
+  <!-- Wet Navy & Liquid Gold Compact Hero -->
   <section class="hero-editorial compact-hero">
     <div class="hero-inner">
       <div>
-        <span class="micro-label">THE CREATOR &amp; THE HOUSE</span>
-        <h1 class="hero-title">Built From Scratch <em>After</em> Hours.</h1>
+        <span class="micro-label">THE STORY BEHIND THE DRIP // #NOWISNEVERFOREVER</span>
+        <h1 class="hero-title">Now Is <em>Never</em> Forever.</h1>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a href="store.html" class="btn-drip">Explore the Drops &rarr;</a>
+          <a href="podcast.html" class="btn-wet-outline">Enter The Wat Hut</a>
+        </div>
       </div>
       <div class="hero-sub-card">
-        <span class="micro-label" style="margin-bottom:0.4rem;">ERROL TUCKER // LAKELAND, FL</span>
+        <span class="micro-label" style="margin-bottom:0.4rem;">OUTSIDE LOOKING IN</span>
         <p style="margin:0; color:var(--text-main); font-size:0.95rem;">
-          Independent artist, songwriter, storyteller, web builder, and streetwear designer behind Drip Drip Ooray, Deeznuzz, and CamoToes.
+          Born at 1:40 AM between late-night kitchen philosophies, supernatural detective notes, crowned squirrels, and beats built from scratch—Drip Drip Ooray is proof that whatever season you're standing in, it's only a scene, not the whole movie.
         </p>
       </div>
     </div>
@@ -53,51 +135,73 @@
         </linearGradient>
       </defs>
       <path d="M0,0 L1440,0 L1440,18 L0,18 Z" fill="url(#liquidGoldAbout)"/>
-      <path class="drip-drop-slow" d="M220,16 C220,16 234,92 214,92 C194,92 204,16 204,16 Z" fill="url(#liquidGoldAbout)"/>
-      <path class="drip-drop-delayed" d="M740,16 C740,16 756,106 732,106 C708,106 724,16 724,16 Z" fill="url(#liquidGoldAbout)"/>
-      <path class="drip-drop-slow" d="M1230,16 C1230,16 1246,84 1224,84 C1202,84 1214,16 1214,16 Z" fill="url(#liquidGoldAbout)"/>
+      <path class="drip-drop-slow" d="M220,16 C220,16 234,94 214,94 C194,94 204,16 204,16 Z" fill="url(#liquidGoldAbout)"/>
+      <path class="drip-drop-delayed" d="M720,16 C720,16 736,110 712,110 C688,110 704,16 704,16 Z" fill="url(#liquidGoldAbout)"/>
+      <path class="drip-drop-slow" d="M1200,16 C1200,16 1216,88 1194,88 C1172,88 1184,16 1184,16 Z" fill="url(#liquidGoldAbout)"/>
     </svg>
   </div>
 
-  <section class="section-wrap">
-    <div class="editorial-split">
-      <div>
-        <span class="micro-label">THE PHILOSOPHY</span>
-        <h2 class="section-heading">No hard sell. Just real worlds you can step inside.</h2>
-        <p style="color:var(--text-muted); font-size:1.05rem;">
-          Drip Drip Ooray started with a simple rule: create things worth watching, listening to, and wearing—without ever sounding like a walking commercial. Whether it's a late-night comedic track, a supernatural detective tale in New Orleans, or a boxy tee worn naturally in a scene, everything connects back to authentic storytelling.
-        </p>
-        <div style="margin-top:1.75rem; display:flex; gap:1rem; flex-wrap:wrap;">
-          <a href="store.html" class="btn-drip">Explore the Store</a>
-          <a href="media.html" class="btn-wet-outline">Watch Original Series</a>
-        </div>
-      </div>
+  <main class="section-wrap" style="padding-top:2rem;">
+    <!-- Poetic & Inspirational Centerpiece -->
+    <section class="poetic-manifesto">
+      <span class="micro-label">THE MANIFESTO</span>
+      <p class="poetic-verse">
+        &ldquo;The clock is a bluff, the storm is a guest,<br />
+        Even midnight has to clock out and get some rest.<br />
+        You can fold up the map, you can laugh at the rain,<br />
+        Turn a heavy-shift Tuesday to gold in your brain&mdash;<br />
+        Because nothing stays frozen, no dark holds the lever:<br />
+        Breathe deep, make your art&mdash;<strong>now is never forever.</strong>&rdquo;
+      </p>
+      <span class="hashtag-pill">#NowIsNeverForever</span>
+    </section>
 
-      <div class="wet-card" style="padding:2rem;">
-        <span class="micro-label" style="margin-bottom:0.75rem;">THE ECOSYSTEM</span>
-        <p style="margin:0 0 1rem; color:var(--text-main);">
-          <strong style="color:var(--yellow-drip);">Drip Drip Ooray (dripdripooray.com):</strong> Flagship media house, music catalog, and 300 DPI DTG streetwear.
+    <!-- Funny, Poetic & Inspirational Pillars -->
+    <section class="about-grid">
+      <article class="about-card">
+        <span class="micro-label">01 // THE ORIGIN STORY</span>
+        <h3>Built From Scratch &amp; Midnight Ink</h3>
+        <p>
+          Nobody handed us a Hollywood studio or a velvet-rope budget. Drip Drip Ooray started with a pen, a notepad, a stubborn refusal to stay stuck in one lane, and the realization that if you wait for the "perfect time" to create, you'll be waiting until the aliens finally return our library books.
         </p>
-        <p style="margin:0 0 1rem; color:var(--text-main);">
-          <strong style="color:var(--yellow-drip);">Deeznuzz Teez by DDO (deeznuzz.com):</strong> Unfiltered street humor, graphic tees, and visual skits.
+      </article>
+
+      <article class="about-card">
+        <span class="micro-label">02 // THE UNIVERSE</span>
+        <h3>Tarot, UFOs &amp; Crowned Squirrels</h3>
+        <p>
+          Where else do Enochian Christmas tarot cards, New Orleans supernatural detectives, Montauk time-folding theories, and crowned squirrels on boxy tees share the same roof? We don't preach the drip—we just live the story and let the threads speak for themselves.
         </p>
-        <p style="margin:0; color:var(--text-main);">
-          <strong style="color:var(--yellow-drip);">CamoToes:</strong> Signature camouflage socks and apparel essentials.
+      </article>
+
+      <article class="about-card">
+        <span class="micro-label">03 // THE PROMISE</span>
+        <h3>Why &ldquo;Now Is Never Forever&rdquo;</h3>
+        <p>
+          Whether you're grinding through a tough chapter, laughing at how bizarre humans act on a Tuesday, or chasing a wild idea everyone else called impossible—keep moving. Every heavy moment has an expiration date, and your next breakthrough is already warming up backstage.
         </p>
-      </div>
+      </article>
+    </section>
+
+    <div class="cta-center-row" style="margin-top:3rem;">
+      <a href="store.html" class="btn-drip">Shop Drip Drip Ooray</a>
+      <a href="deeznuzz.html" class="btn-wet-outline">DeezNuzz Teez</a>
+      <a href="music.html" class="btn-wet-outline">Hear the Music</a>
     </div>
-  </section>
+  </main>
 
+  <!-- Shared Wet-Glass Footer -->
   <footer class="site-footer">
     <a href="index.html" class="brand-mark" style="justify-content:center;">DRIP DRIP <span>OORAY</span></a>
     <div class="social-row">
       <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener">The Wat Hut</a>
       <a href="https://tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok</a>
       <a href="https://instagram.com/dripooray" target="_blank" rel="noopener">Instagram</a>
       <a href="https://threads.net/@dripooray" target="_blank" rel="noopener">Threads</a>
       <a href="https://soundcloud.com" target="_blank" rel="noopener">SoundCloud</a>
     </div>
-    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray Media &amp; Fashion. All rights reserved.</p>
+    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray &bull; The W.A.T.H.U.T. Podcast (What Are These Humans Up To). All rights reserved.</p>
   </footer>
 
 </body>
