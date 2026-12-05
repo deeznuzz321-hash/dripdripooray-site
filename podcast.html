@@ -243,6 +243,57 @@
     .ext-link:hover {
       color: var(--yellow-drip);
     }
+      .pod-ad-interstitial {
+      background: radial-gradient(circle at 15% 50%, rgba(255, 212, 0, 0.2) 0%, var(--navy-glass) 72%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 212, 0, 0.42);
+      border-radius: 22px;
+      padding: 1.45rem 1.6rem;
+      margin: 2rem 0;
+      display: grid;
+      grid-template-columns: 1.35fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    @media (max-width: 780px) {
+      .pod-ad-interstitial {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pod-ad-tags {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--yellow-bright);
+      margin: 0 0 0.45rem;
+    }
+
+    .pod-ad-copy {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .pod-ad-media {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .pod-ad-thumb {
+      width: 128px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 212, 0, 0.35);
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -365,6 +416,18 @@
       </article>
     </section>
 
+    <aside class="pod-ad-interstitial" aria-label="Fun Bonus Clip 1">
+      <div>
+        <span class="micro-label">BONUS HUT TRANSMISSION // UNSCRIPTED</span>
+        <p class="pod-ad-tags">#realdeal #notaiassisted #baddjuu #akabadjuju</p>
+        <p class="pod-ad-copy">Raw, unfiltered, and straight from the hut—no synthetic shortcuts, just pure juice and real deal energy.</p>
+      </div>
+      <div class="pod-ad-media">
+        <img class="pod-ad-thumb" src="https://i.ytimg.com/vi/DZzxbRqlhDM/hqdefault.jpg" alt="Real Deal Bad Juju Short preview" loading="lazy" />
+        <a class="btn-drip" href="https://youtube.com/shorts/DZzxbRqlhDM?si=M54xbbNAryvuB0y4" target="_blank" rel="noopener">Watch Short &rarr;</a>
+      </div>
+    </aside>
+
     <div class="section-head">
       <h2>The Montauk Project Series (Parts 1&ndash;6)</h2>
       <span>Tap any episode to switch the player</span>
@@ -425,6 +488,18 @@
         </div>
       </article>
 
+      <aside class="pod-ad-interstitial" style="grid-column: 1 / -1;" aria-label="Fun Bonus Clip 2">
+        <div>
+          <span class="micro-label">MID-SERIES JUJU BREAK // #BADJUU</span>
+          <p class="pod-ad-tags">#realdeal #notaiassisted #baddjuu #akabadjuju</p>
+          <p class="pod-ad-copy">Taking a quick breather from the Montauk lab—pure human energy, zero artificial autopilot, and heavy ju-ju.</p>
+        </div>
+        <div class="pod-ad-media">
+          <img class="pod-ad-thumb" src="https://i.ytimg.com/vi/P2D-pItMPMA/hqdefault.jpg" alt="Bad Juju clip preview" loading="lazy" />
+          <a class="btn-wet-outline" href="https://youtu.be/P2D-pItMPMA?si=JKybPvoZQmPlKMl3" target="_blank" rel="noopener">Watch Clip &rarr;</a>
+        </div>
+      </aside>
+
       <article class="pod-card" data-video-id="JBN__yOSOE8" data-is-short="false" data-url="https://youtu.be/JBN__yOSOE8" data-title="Part 4/6: The Empathy Weapon and The Genetic WiFi Blocker" data-desc="TNRC18 on Chromosome 7, firing the frontal-lobe bouncer, Hemi-Sync, and Stargate remote viewers.">
         <button type="button" class="thumb-btn" aria-label="Play Part 4 of 6">
           <img src="https://i.ytimg.com/vi/JBN__yOSOE8/hqdefault.jpg" alt="Part 4/6 thumbnail" loading="lazy" />
@@ -472,6 +547,18 @@
           </div>
         </div>
       </article>
+      <aside class="pod-ad-interstitial" style="grid-column: 1 / -1;" aria-label="Fun Bonus Clip 3">
+        <div>
+          <span class="micro-label">CLOSING SIGNAL // AKA BAD JUJU</span>
+          <p class="pod-ad-tags">#realdeal #notaiassisted #baddjuu #akabadjuju</p>
+          <p class="pod-ad-copy">Same signal, fresh angle—#realdeal, #notaiassisted, #baddjuu, #akabadjuju keeping the weirdness alive.</p>
+        </div>
+        <div class="pod-ad-media">
+          <img class="pod-ad-thumb" src="https://i.ytimg.com/vi/P2D-pItMPMA/hqdefault.jpg" alt="AKA Bad Juju clip preview" loading="lazy" />
+          <a class="btn-drip" href="https://youtu.be/P2D-pItMPMA?si=W1267fTb2C1Ei0iR" target="_blank" rel="noopener">Watch Clip &rarr;</a>
+        </div>
+      </aside>
+
     </section>
   </main>
 
