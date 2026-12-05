@@ -3,171 +3,434 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drip Drip Ooray | Media, Sound &amp; Streetwear</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="shortcut icon" href="favicon.ico" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css" />
+  <title>Drip Drip Ooray | Music, Media, Podcast &amp; Streetwear</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #14161e;
+      --surface-alt: #1b1e29;
+      --border: #272b3a;
+      --text: #f2f4f8;
+      --muted: #9aa3b8;
+      --accent: #ff4d4d;
+      --accent-2: #00e5a8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 12, 16, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav a:hover, nav a.active { color: var(--text); }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, #171324 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.35rem 1.85rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 0.65rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-manifesto {
+      color: var(--text);
+      font-size: 1.03rem;
+      max-width: 68ch;
+      margin-bottom: 0.95rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 68ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-2);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .spotlights-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .home-feature {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .video-frame.short {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .video-frame.wide {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .feature-copy h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-copy p {
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-2);
+    }
+  </style>
 </head>
 <body>
-
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="index.html" class="brand-mark">DRIP DRIP <span>OORAY</span></a>
-      <nav class="nav-links">
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">Drip Drip <span>Ooray</span></a>
+      <nav>
         <a href="index.html" class="active">Home</a>
         <a href="store.html">Store</a>
+        <a href="deeznuzz.html">DeezNuzz</a>
         <a href="music.html">Music</a>
         <a href="media.html">Media</a>
         <a href="podcast.html">Podcast</a>
         <a href="about.html">About</a>
-        <a href="deeznuzz.html" class="nav-deeznuzz-pill">Deeznuzz</a>
       </nav>
     </div>
   </header>
 
-  <!-- Tip: Add style="--hero-img: url('assets/hero-wet-gold.jpg');" once your hero image is uploaded -->
-  <section class="hero-editorial" style="--hero-img: url('hero.jpg');">
-    <div class="hero-inner">
-      <div>
-        <span class="micro-label">01 • 04 // INDEPENDENT CREATIVE HOUSE</span>
-        <h1 class="hero-title">A quiet refuge<br>in a <em>dripping</em> world.</h1>
-        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.75rem;">
-          <a href="#watch-shorts" class="btn-drip">Watch the Latest</a>
-          <a href="store.html" class="btn-wet-outline">Explore the Drop</a>
-        </div>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Drip Drip Ooray &bull; Sanctuary for the Unfiltered</span>
+      <h1>For the Misfits, the Myth-Makers &amp; the Gloriously Weird</h1>
+      <p class="hero-manifesto">
+        Welcome to Drip Drip Ooray&mdash;a digital clubhouse built for the outsiders, the overthinkers, the midnight stargazers, and anyone who never quite fit inside the lines on the coloring book. If you have ever been called &ldquo;too much,&rdquo; &ldquo;too strange,&rdquo; or caught talking to the universe at 2:00 AM, pull up a chair: you just found your tribe.
+      </p>
+      <p class="hero-sub">
+        Here, folklore collides with punchlines, heavy beats ride beside cosmic mysteries, and every boxy thread tells a story worth wearing. Dare to be different, laugh at the chaos, and hit follow &amp; subscribe on our social channels linked below so you never miss the next transmission.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="store.html">Shop the Store</a>
+        <a class="btn" href="deeznuzz.html">DeezNuzz Teez</a>
+        <a class="btn" href="media.html">Watch Media &amp; Trailers</a>
+        <a class="btn" href="podcast.html">The W.A.T.H.U.T. Podcast</a>
       </div>
+    </section>
 
-      <div class="hero-sub-card">
-        <span class="micro-label" style="margin-bottom:0.5rem;">FOR THE OUTSIDERS</span>
-        <p style="margin:0; color:var(--text-main); font-size:0.98rem;">
-          Built for the ones who never fit the algorithm's neat little box—where late-night sound, paranormal storytelling, and heavy streetwear collide on wet midnight pavement.
-        </p>
-      </div>
+    <div class="spotlights-stack">
+      <section class="home-feature">
+        <div class="video-frame short">
+          <iframe
+            src="https://www.youtube.com/embed/IS5vPw74Y4U"
+            title="Dripdripooray Christmas Punk Boxy Tees"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Short &bull; Home Spotlight 01</span>
+          <h2>Christmas Punk Boxy Tees</h2>
+          <p>
+            Streetwear lookbook spotlight featuring Christmas Punk boxy t-shirt designs and seasonal holiday drops.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="store.html">Browse Boxy Tees</a>
+            <a class="btn" href="https://youtube.com/shorts/IS5vPw74Y4U" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-feature">
+        <div class="video-frame short">
+          <iframe
+            src="https://www.youtube.com/embed/6EN65e3UYWI"
+            title="Drip Drip Ooray & DeezNuzz Spotlight"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Short &bull; Home Spotlight 02</span>
+          <h2>DeezNuzz &amp; Streetwear Dispatch</h2>
+          <p>
+            Fresh visuals from the Drip Drip Ooray &amp; DeezNuzz universe&mdash;subscribe on YouTube and follow along across all socials below.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="deeznuzz.html">Explore DeezNuzz</a>
+            <a class="btn" href="https://youtube.com/shorts/6EN65e3UYWI?si=DmU4LbM8xxDe2leV" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-feature">
+        <div class="video-frame short">
+          <iframe
+            src="https://www.youtube.com/embed/DIsywtQYRf8"
+            title="Warfare Prime — HalfD3adBr3d Original Fiction"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Short &bull; Home Spotlight 03 &bull; @HalfD3adBr3d</span>
+          <h2>Warfare Prime</h2>
+          <p>
+            A fictional military-legal thriller following JAG Lieutenant Alex Ford and Second Lieutenant Eugene Slaughter as oaths, politics, and survival collide.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="media.html">Explore Media &amp; Series</a>
+            <a class="btn" href="https://youtube.com/shorts/DIsywtQYRf8?si=rPK2hP3wTJVwWFxB" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-feature">
+        <div class="video-frame wide">
+          <iframe
+            src="https://www.youtube.com/embed/JBN__yOSOE8"
+            title="The Wat Hut — The Empathy Weapon & The Genetic WiFi Blocker"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Episode &bull; Home Spotlight 04 &bull; @TheWatHut</span>
+          <h2>The Empathy Weapon &amp; The Genetic WiFi Blocker</h2>
+          <p>
+            From Chromosome 7&rsquo;s TNRC18 gene to the CIA&rsquo;s Stargate remote viewers and the Gateway Process&mdash;why humans traded instant telepathy for clumsy speech.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="podcast.html">More from The Wat Hut</a>
+            <a class="btn" href="https://youtu.be/JBN__yOSOE8?si=CmvcZul1SxTguOJL" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-feature">
+        <div class="video-frame short">
+          <iframe
+            src="https://www.youtube.com/embed/2SoT2qE1Io4"
+            title="Just another Tue — HalfD3adBr3d"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Short &bull; Home Spotlight 05 &bull; @HalfD3adBr3d</span>
+          <h2>Just another Tue</h2>
+          <p>
+            Facing the storm head-on&mdash;high-voltage action, original sound, and &ldquo;blend in, stand out&rdquo; energy when chaos hits at full speed.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="deeznuzz.html">Shop DeezNuzz</a>
+            <a class="btn" href="https://youtube.com/shorts/2SoT2qE1Io4?si=ohRBnFJ1zQWv-o-1" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-feature">
+        <div class="video-frame short">
+          <iframe
+            src="https://www.youtube.com/embed/cbPFW69hyWY"
+            title="Main character energy only — HalfD3adBr3d"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Short &bull; Home Spotlight 06 &bull; @HalfD3adBr3d</span>
+          <h2>Main character energy only</h2>
+          <p>
+            A satirical sci-fi PSA from the Human Humane Society: why buy from off-world breeders when you can adopt a misunderstood human today?
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="deeznuzz.html">Explore DeezNuzz Teez</a>
+            <a class="btn" href="https://youtube.com/shorts/cbPFW69hyWY?si=ujYVj55KhV6mfzcc" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-feature">
+        <div class="video-frame short">
+          <iframe
+            src="https://www.youtube.com/embed/kehx_se4aIg"
+            title="Polk County Alternative Ending — HalfD3adBr3d"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="feature-copy">
+          <span class="eyebrow">Featured Short &bull; Home Spotlight 07 &bull; @HalfD3adBr3d</span>
+          <h2>Polk County Alternative Ending</h2>
+          <p>
+            When reality needs a plot twist: a Polk County roadside chase takes an Olympic swan-dive straight into the sunset, set to &ldquo;You&rsquo;re the Best.&rdquo;
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="deeznuzz.html">Explore DeezNuzz</a>
+            <a class="btn" href="https://youtube.com/shorts/kehx_se4aIg?si=slE2ZEyfP5IH_Gzc" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
+  </main>
 
-  <!-- Animated Liquid Yellow Drip Divider -->
-  <div class="drip-divider-wrap" aria-hidden="true">
-    <svg class="drip-svg" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="liquidGold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFE853"/>
-          <stop offset="65%" stop-color="#FFD400"/>
-          <stop offset="100%" stop-color="#E09F00"/>
-        </linearGradient>
-      </defs>
-      <path d="M0,0 L1440,0 L1440,18 L0,18 Z" fill="url(#liquidGold)"/>
-      <path class="drip-drop-slow" d="M120,16 C120,16 132,88 112,88 C92,88 104,16 104,16 Z" fill="url(#liquidGold)"/>
-      <path class="drip-drop-delayed" d="M460,16 C460,16 476,104 452,104 C428,104 444,16 444,16 Z" fill="url(#liquidGold)"/>
-      <path class="drip-drop-slow" d="M890,16 C890,16 908,112 882,112 C856,112 874,16 874,16 Z" fill="url(#liquidGold)"/>
-      <path class="drip-drop-delayed" d="M1265,16 C1265,16 1280,84 1258,84 C1236,84 1250,16 1250,16 Z" fill="url(#liquidGold)"/>
-    </svg>
-  </div>
-
-  <section class="section-wrap">
-    <div class="editorial-split">
-      <div>
-        <span class="micro-label">02 • 04 // THE FREQUENCY</span>
-        <h2 class="section-heading">A digital sanctuary for the misfit, the night owl, and the curious.</h2>
-        <p style="color:var(--text-muted); font-size:1.05rem;">
-          Pull up a chair past midnight. If the timeline feels too loud, too polished, or too fake, you just found your corner of the web. Here, beats hit heavier, stories bend into the unexplained, and the art speaks before anyone says a word.
-        </p>
-        <div style="margin-top:1.75rem; display:flex; gap:1rem; flex-wrap:wrap;">
-          <a href="music.html" class="btn-wet-outline">Listen to Original Tracks</a>
-          <a href="podcast.html" class="btn-wet-outline">Enter The W.A.T.H.U.T.</a>
-        </div>
-      </div>
-
-      <div class="wet-card" style="padding:2rem;">
-        <span class="micro-label" style="margin-bottom:0.75rem;">MANIFESTO // NO HYPE, JUST DRIP</span>
-        <blockquote style="margin:0; font-family:'Cormorant Garamond', serif; font-size:1.75rem; line-height:1.3; font-style:italic; color:var(--yellow-bright);">
-          “We don’t beg for the spotlight—we leave puddles of gold in the dark and let the real ones follow the trail.”
-        </blockquote>
-        <p style="margin:1.25rem 0 0; color:var(--text-muted); font-size:0.92rem;">
-          Original series, comedic anthems, tarot-infused visuals, and heavyweight boxy tees—crafted independently by Errol Tucker.
-        </p>
-      </div>
+  <footer>
+    <div class="footer-links">
+      <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube (@dripdripooray)</a>
+      <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener">The Wat Hut (@thewathut)</a>
+      <a href="https://www.tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok (@errolwaine)</a>
+      <a href="https://www.instagram.com/dripooray" target="_blank" rel="noopener">Instagram (@dripooray)</a>
     </div>
-  </section>
-
-  <section id="watch-shorts" class="golden-sanctuary-band">
-    <div style="max-width:1240px; margin:0 auto;">
-      <div style="text-align:center; max-width:680px; margin:0 auto;">
-        <span class="micro-label" style="color:var(--navy-abyss); background:rgba(255,255,255,0.45); padding:0.3rem 0.85rem; border-radius:999px;">03 • 04 // ON SCREEN NOW</span>
-        <h2 class="section-heading" style="margin-top:0.85rem; text-shadow:0 6px 24px rgba(3,7,17,0.65);">
-          Stories, sketches &amp; late-night transmissions.
-        </h2>
-        <p style="color:var(--text-main); font-size:1rem;">
-          Stream the latest shorts straight from <strong>@dripdripooray</strong>.
-        </p>
-      </div>
-
-      <div class="shorts-grid">
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/6EN65e3UYWI" title="Drip Drip Ooray Short 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/DIsywtQYRf8" title="Drip Drip Ooray Short 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/JBN__yOSOE8" title="Drip Drip Ooray Short 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/2SoT2qE1Io4" title="Drip Drip Ooray Short 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/cbPFW69hyWY" title="Drip Drip Ooray Short 5" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-wrap">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.5rem; margin-bottom:2.25rem;">
-      <div>
-        <span class="micro-label">04 • 04 // THE COLLECTIONS</span>
-        <h2 class="section-heading" style="margin-bottom:0;">Wearable art &amp; sister drops.</h2>
-      </div>
-      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="store.html" class="btn-drip">View All Products</a>
-        <a href="deeznuzz.html" class="btn-wet-outline">Visit Deeznuzz</a>
-      </div>
-    </div>
-
-    <div class="editorial-split">
-      <div class="wet-card">
-        <span class="micro-label">FLAGSHIP // DRIP DRIP OORAY</span>
-        <h3 style="font-size:2rem; margin:0.5rem 0 0.75rem;">Heavy Boxy Tees &amp; Arcana Prints</h3>
-        <p style="color:var(--text-muted); margin-bottom:1.5rem;">
-          300 DPI direct-to-garment artwork, Enochian Christmas Tarot editions, and street-ready cuts fulfilled via Printful.
-        </p>
-        <a href="store.html" class="btn-drip">Shop Drip Drip Ooray</a>
-      </div>
-
-      <div class="wet-card">
-        <span class="micro-label">SISTER LABEL // DEEZNUZZ &amp; CAMOTOES</span>
-        <h3 style="font-size:2rem; margin:0.5rem 0 0.75rem;">Bold Graphics &amp; Camo Essentials</h3>
-        <p style="color:var(--text-muted); margin-bottom:1.5rem;">
-          Unfiltered street humor, squirrel &amp; camo graphics, and signature socks on Printify.
-        </p>
-        <a href="deeznuzz.html" class="btn-wet-outline">Explore Deeznuzz</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <a href="index.html" class="brand-mark" style="justify-content:center;">DRIP DRIP <span>OORAY</span></a>
-    <div class="social-row">
-      <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://instagram.com/dripooray" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://threads.net/@dripooray" target="_blank" rel="noopener">Threads</a>
-      <a href="https://soundcloud.com" target="_blank" rel="noopener">SoundCloud</a>
-    </div>
-    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray Media &amp; Fashion. All rights reserved.</p>
+    <p>&copy; Drip Drip Ooray &bull; The W.A.T.H.U.T. Podcast (What Are These Humans Up To)</p>
   </footer>
-
 </body>
 </html>
