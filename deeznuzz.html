@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DeezNuzz Teez by DDO | Drip Drip Ooray</title>
-  <meta name="description" content="Official DeezNuzz Teez by DDO — Urban Camouflage & Crowned Squirrel Acorn Graphic Tees, Collections, and Shorts." />
+  <meta name="description" content="Official DeezNuzz Teez by DDO — Urban Camouflage & Crowned Squirrel Acorn Graphic Tees and Shorts." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     .dn-section {
-      margin-bottom: 3.5rem;
+      margin-bottom: 3rem;
     }
 
     .dn-section-header {
@@ -44,64 +44,55 @@
       text-decoration: underline;
     }
 
-    .dn-shorts-grid {
+    /* Mixed rhythm grid blending 9:16 YouTube Shorts and 4:5 WebP Lookbook Mockups */
+    .dn-mixed-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 1.35rem;
+      align-items: stretch;
     }
 
-    .dn-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.45rem;
-    }
-
-    .dn-card {
+    .dn-mockup-card {
       background: var(--navy-glass);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-wet);
-      border-radius: 22px;
-      padding: 1.45rem;
+      border-radius: 20px;
+      padding: 0.75rem;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .dn-card:hover {
+    .dn-mockup-card:hover {
       transform: translateY(-4px);
       border-color: rgba(255, 212, 0, 0.65);
     }
 
-    .dn-tag {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--yellow-drip);
-      font-weight: 700;
-      margin-bottom: 0.45rem;
-    }
-
-    .dn-card h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      line-height: 1.25;
-      margin: 0 0 0.5rem;
-      color: var(--text-main);
-    }
-
-    .dn-price {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--yellow-bright);
-      margin: 0.5rem 0 1rem;
-    }
-
-    .dn-card a.btn-wet-outline {
+    .dn-mockup-card img {
       width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .dn-mixed-grid .short-frame {
+      height: 100%;
+      min-height: 360px;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      border: 1px solid var(--border-wet);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    .dn-cta-banner {
+      display: flex;
+      justify-content: center;
+      margin: 2.25rem 0 2.75rem;
     }
   </style>
 </head>
@@ -127,12 +118,10 @@
   <section class="hero-editorial compact-hero">
     <div class="hero-inner">
       <div>
-        <span class="micro-label">DEEZNUZZ TEEZ BY DDO // PRINTIFY DROP</span>
+        <span class="micro-label">DEEZNUZZ TEEZ BY DDO // LOOKBOOK &amp; DROP</span>
         <h1 class="hero-title">DeezNuzz <em>Streetwear</em> &amp; Camo Teez.</h1>
         <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
-          <a href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener" class="btn-drip">Shop Full Storefront</a>
-          <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener" class="btn-wet-outline">Camo Teez Collection</a>
-          <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener" class="btn-wet-outline">Squirrel &amp; Acorn Teez</a>
+          <a href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener" class="btn-drip">Mockups and purchase &rarr;</a>
         </div>
       </div>
       <div class="hero-sub-card">
@@ -161,192 +150,84 @@
     </svg>
   </div>
 
-  <!-- 1. YouTube Shorts FIRST -->
-  <section class="golden-sanctuary-band">
-    <div style="max-width:1240px; margin:0 auto;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
-        <div>
-          <span class="micro-label" style="color:var(--navy-abyss); background:rgba(255,255,255,0.45); padding:0.3rem 0.85rem; border-radius:999px;">01 • 03 // IN THE WILD</span>
-          <h2 class="section-heading" style="margin:0.65rem 0 0; text-shadow:0 6px 24px rgba(3,7,17,0.65);">DeezNuzz Shorts</h2>
-        </div>
-        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline" style="background:rgba(3,7,17,0.75);">@dripdripooray on YouTube &rarr;</a>
+  <main class="section-wrap" style="padding-top:2.5rem;">
+    <section class="dn-section">
+      <div class="dn-section-header">
+        <h2>DeezNuzz Lookbook, Shorts &amp; Teez</h2>
+        <a href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener">Mockups and purchase &rarr;</a>
       </div>
 
-      <div class="dn-shorts-grid">
+      <!-- Wave 1: Shorts + WebP Lookbook Mix -->
+      <div class="dn-mixed-grid">
         <div class="short-frame">
           <iframe src="https://www.youtube.com/embed/pZvJJJUuXqc" title="DeezNuzz Short 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-streetwear-group-lineup.webp" alt="DeezNuzz Teez Lookbook 1" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-streetwear-pair-pink-green-camo.webp" alt="DeezNuzz Teez Lookbook 2" loading="lazy" /></div>
         <div class="short-frame">
           <iframe src="https://www.youtube.com/embed/MK9OZyxfJrg" title="DeezNuzz Short 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+      </div>
+
+      <div class="dn-cta-banner">
+        <a class="btn-drip" href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener">Mockups and purchase &rarr;</a>
+      </div>
+
+      <!-- Wave 2: WebP Mockups + Short Mix -->
+      <div class="dn-mixed-grid">
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-camo-tee-green-gold.webp" alt="DeezNuzz Teez Lookbook 3" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-acorn-tee-red.webp" alt="DeezNuzz Teez Lookbook 4" loading="lazy" /></div>
         <div class="short-frame">
           <iframe src="https://www.youtube.com/embed/6EN65e3UYWI" title="DeezNuzz Short 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-mannequin-green-gold-camo.webp" alt="DeezNuzz Teez Lookbook 5" loading="lazy" /></div>
+      </div>
+
+      <div class="dn-cta-banner">
+        <a class="btn-drip" href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener">Mockups and purchase &rarr;</a>
+      </div>
+
+      <!-- Wave 3: WebP Mockups + Short Mix -->
+      <div class="dn-mixed-grid">
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-streetwear-pair-purple-olive-acorn.webp" alt="DeezNuzz Teez Lookbook 6" loading="lazy" /></div>
         <div class="short-frame">
           <iframe src="https://www.youtube.com/embed/eYEGfa5iRbE" title="DeezNuzz Short 4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-camo-tee-red.webp" alt="DeezNuzz Teez Lookbook 7" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-acorn-tee-black-red-blue.webp" alt="DeezNuzz Teez Lookbook 8" loading="lazy" /></div>
+      </div>
+
+      <div class="dn-cta-banner">
+        <a class="btn-drip" href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener">Mockups and purchase &rarr;</a>
+      </div>
+
+      <!-- Wave 4: WebP Mockups + Short Mix -->
+      <div class="dn-mixed-grid">
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-mannequin-peach-acorn.webp" alt="DeezNuzz Teez Lookbook 9" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-mannequin-mustard-acorn.webp" alt="DeezNuzz Teez Lookbook 10" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-camo-tee-red-white-blue.webp" alt="DeezNuzz Teez Lookbook 11" loading="lazy" /></div>
         <div class="short-frame">
           <iframe src="https://www.youtube.com/embed/WNE7iLqmDpw" title="DeezNuzz Short 5" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 2. Merchandise SECOND -->
-  <main class="section-wrap">
-    <!-- Camo Teez Section ($13.18) -->
-    <section class="dn-section">
-      <div class="dn-section-header">
-        <h2>DeezNuzz Camo Teez ($13.18)</h2>
-        <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">View All Camo Teez &rarr;</a>
+      <div class="dn-cta-banner">
+        <a class="btn-drip" href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener">Mockups and purchase &rarr;</a>
       </div>
-      <div class="dn-grid">
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">Camo Collection</div>
-            <h3>Camo Square Graphic T-Shirt — Green &amp; Gold Urban Camouflage</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.18</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
 
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">Camo Collection</div>
-            <h3>Red Camo T-Shirt — Bold Urban Camouflage Tee</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.18</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
+      <!-- Wave 5: Remaining 5 WebP Mockups -->
+      <div class="dn-mixed-grid">
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-acorn-tee-orange.webp" alt="DeezNuzz Teez Lookbook 12" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-mannequin-cream-black-acorn.webp" alt="DeezNuzz Teez Lookbook 13" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-acorn-tee-cream.webp" alt="DeezNuzz Teez Lookbook 14" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-acorn-tee-mustard.webp" alt="DeezNuzz Teez Lookbook 15" loading="lazy" /></div>
+        <div class="dn-mockup-card"><img src="assets/mockups/deeznuzz-acorn-tee-peach.webp" alt="DeezNuzz Teez Lookbook 16" loading="lazy" /></div>
+      </div>
 
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">Camo Collection</div>
-            <h3>Blue Camo Graphic T-Shirt</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.18</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">Camo Collection</div>
-            <h3>Red White &amp; Blue Camo T-Shirt</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.18</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">Camo Collection</div>
-            <h3>Rasta Camo Graphic T-Shirt</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.18</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">Camo Collection</div>
-            <h3>Pink Desert Camo T-Shirt</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.18</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">Camo Collection</div>
-            <h3>Camo Square Print T-Shirt (Classic Woodland)</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.18</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-camo-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">Camo Collection</div>
-            <h3>Rust Red &amp; Purple/Gold Urban Camouflage Teez</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.18</div>
-            <a class="btn-wet-outline" href="https://dripdripooray-deeznuzz.printify.me/products" target="_blank" rel="noopener">Shop All Products</a>
-          </div>
-        </article>
+      <div class="dn-cta-banner">
+        <a class="btn-drip" href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener">Mockups and purchase &rarr;</a>
       </div>
     </section>
-
-    <!-- Squirrel & Acorn Graphic Teez Section ($13.77) -->
-    <section class="dn-section">
-      <div class="dn-section-header">
-        <h2>Squirrel &amp; Acorn Graphic Teez ($13.77)</h2>
-        <a href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">View All Squirrel Teez &rarr;</a>
-      </div>
-      <div class="dn-grid">
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">10+ Colorways</div>
-            <h3>DeezNuzz Acorn Graphic Tee — Funny Squirrel Logo Shirt</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.77</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">10+ Colorways</div>
-            <h3>Squirrel Tee — &ldquo;Deez Nuzz&rdquo; Vintage Woodland T-Shirt</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.77</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">15+ Colorways</div>
-            <h3>Deeznuzzz Eggcorn King Squirrel Graphic Tee</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.77</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-
-        <article class="dn-card">
-          <div>
-            <div class="dn-tag">10+ Colorways</div>
-            <h3>Deeznuzzz Acorn Squirrel Tee — Funny Nature Graphic Shirt</h3>
-          </div>
-          <div>
-            <div class="dn-price">$13.77</div>
-            <a class="btn-wet-outline" href="https://deeznuzz-teez-by-ddo.printify.me/collection/deeznuzz-teez" target="_blank" rel="noopener">Shop on Printify</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <div class="cta-center-row">
-      <a href="https://dripdripooray-deeznuzz.printify.me/" target="_blank" rel="noopener" class="btn-drip">Shop Full DeezNuzz Storefront &rarr;</a>
-    </div>
   </main>
 
   <!-- Shared Wet-Glass Footer -->
