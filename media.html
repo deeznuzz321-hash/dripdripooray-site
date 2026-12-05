@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Media | Drip Drip Ooray</title>
+  <title>Media &amp; Originals | Drip Drip Ooray</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -11,12 +11,12 @@
   <style>
     .media-shorts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.35rem;
       margin-top: 2rem;
     }
 
-    .media-card {
+    .media-short-card {
       background: var(--navy-glass);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -29,52 +29,27 @@
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .media-card:hover {
+    .media-short-card:hover {
       transform: translateY(-4px);
       border-color: rgba(255, 212, 0, 0.65);
     }
 
-    .media-card .short-frame {
+    .media-short-card .short-frame {
       border-radius: 0;
       border: 0;
       border-bottom: 1px solid rgba(255, 212, 0, 0.16);
       box-shadow: none;
     }
 
-    .card-body {
-      padding: 1.35rem;
+    .media-short-footer {
+      padding: 1rem 1.25rem;
       display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      flex: 1;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
     }
 
-    .part-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--yellow-drip);
-    }
-
-    .card-body h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--text-main);
-      margin: 0;
-    }
-
-    .card-body p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      flex: 1;
-      margin: 0;
-    }
-
-    .card-link {
-      margin-top: 0.45rem;
+    .watch-link {
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--yellow-drip);
@@ -84,7 +59,7 @@
       gap: 0.35rem;
     }
 
-    .card-link:hover {
+    .watch-link:hover {
       text-decoration: underline;
       color: var(--yellow-bright);
     }
@@ -112,8 +87,8 @@
   <section class="hero-editorial compact-hero">
     <div class="hero-inner">
       <div>
-        <span class="micro-label">DRIP DRIP OORAY &amp; THE WAT HUT // SHORTS</span>
-        <h1 class="hero-title">Series Trailers, <em>Paranormal</em> Skits &amp; Shorts.</h1>
+        <span class="micro-label">ORIGINAL SERIES &amp; SHORT-FORM CINEMA</span>
+        <h1 class="hero-title">Stories From the <em>Unexplained</em> Edge.</h1>
         <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
           <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-drip">YouTube (@dripdripooray)</a>
           <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener" class="btn-wet-outline">The Wat Hut (@thewathut)</a>
@@ -121,9 +96,9 @@
         </div>
       </div>
       <div class="hero-sub-card">
-        <span class="micro-label" style="margin-bottom:0.4rem;">HALFDEADBRED &amp; THE WAT HUT</span>
+        <span class="micro-label" style="margin-bottom:0.4rem;">@DRIPDRIPOORAY // @ERROLWAINE</span>
         <p style="margin:0; color:var(--text-main); font-size:0.95rem;">
-          Watch HalfDeadBred trailers, UFO/moon prison lore, and late-night clips across Drip Drip Ooray and The Wat Hut.
+          Supernatural noir, comedic shorts, modular sci-fi concepts, and late-night folklore captured with a cinematic lens.
         </p>
       </div>
     </div>
@@ -146,90 +121,99 @@
     </svg>
   </div>
 
-  <!-- Featured Shorts (Exact Original 4 Cards + Links) -->
-  <main class="section-wrap" style="padding-top:2.5rem;">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
-      <div>
-        <span class="micro-label">HALFDEADBRED &amp; THE WAT HUT</span>
-        <h2 class="section-heading" style="margin-bottom:0;">Featured Shorts</h2>
+  <!-- Golden Sanctuary YouTube Shorts Stream (No top text cards — only your YouTube Shorts & links) -->
+  <section class="golden-sanctuary-band">
+    <div style="max-width:1240px; margin:0 auto;">
+      <div style="text-align:center; max-width:680px; margin:0 auto;">
+        <span class="micro-label" style="color:var(--navy-abyss); background:rgba(255,255,255,0.45); padding:0.3rem 0.85rem; border-radius:999px;">LATEST DROPS</span>
+        <h2 class="section-heading" style="margin-top:0.85rem; text-shadow:0 6px 24px rgba(3,7,17,0.65);">
+          Short-form reels &amp; sketches.
+        </h2>
       </div>
-      <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">Subscribe on YouTube &rarr;</a>
+
+      <div class="media-shorts-grid">
+        <!-- Added Short 1 -->
+        <article class="media-short-card">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/6eqPhBFmcmk" title="HalfDeadBred 1/3 Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="media-short-footer">
+            <a class="watch-link" href="https://youtube.com/shorts/6eqPhBFmcmk?si=umZN7TBjnWA0NaC-" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Added Short 2 -->
+        <article class="media-short-card">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/kvmvFVxtosw" title="Halfdeadbred 2/3 Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="media-short-footer">
+            <a class="watch-link" href="https://youtube.com/shorts/kvmvFVxtosw?si=ZjDl_2pHkRJj2Wh2" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Added Short 3 -->
+        <article class="media-short-card">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/Ye2qMbg7Zww" title="Drip Drip Ooray Short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="media-short-footer">
+            <a class="watch-link" href="https://youtube.com/shorts/Ye2qMbg7Zww?si=YA3cOl4di0JuotPv" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Existing Short 1 -->
+        <article class="media-short-card">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/6EN65e3UYWI" title="Media Short 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="media-short-footer">
+            <a class="watch-link" href="https://youtube.com/shorts/6EN65e3UYWI" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Existing Short 2 -->
+        <article class="media-short-card">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/DIsywtQYRf8" title="Media Short 5" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="media-short-footer">
+            <a class="watch-link" href="https://youtube.com/shorts/DIsywtQYRf8" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Existing Short 3 -->
+        <article class="media-short-card">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/JBN__yOSOE8" title="Media Short 6" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="media-short-footer">
+            <a class="watch-link" href="https://youtube.com/shorts/JBN__yOSOE8" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Existing Short 4 -->
+        <article class="media-short-card">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/2SoT2qE1Io4" title="Media Short 7" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="media-short-footer">
+            <a class="watch-link" href="https://youtube.com/shorts/2SoT2qE1Io4" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Existing Short 5 -->
+        <article class="media-short-card">
+          <div class="short-frame">
+            <iframe src="https://www.youtube.com/embed/cbPFW69hyWY" title="Media Short 8" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="media-short-footer">
+            <a class="watch-link" href="https://youtube.com/shorts/cbPFW69hyWY" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </div>
+        </article>
+      </div>
     </div>
-
-    <section class="media-shorts-grid">
-      <article class="media-card">
-        <div class="short-frame">
-          <iframe
-            src="https://www.youtube.com/embed/6eqPhBFmcmk"
-            title="HalfDeadBred 1/3 Trailer"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
-        <div class="card-body">
-          <span class="part-badge">Short &bull; HalfDeadBred 1/3</span>
-          <h3>HalfDeadBred 1/3 Trailer</h3>
-          <p>Paranormal sci-fi series teaser with city motorcycle action, tarot readings, and house blessing scenes.</p>
-          <a class="card-link" href="https://youtube.com/shorts/6eqPhBFmcmk" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
-        </div>
-      </article>
-
-      <article class="media-card">
-        <div class="short-frame">
-          <iframe
-            src="https://www.youtube.com/embed/kvmvFVxtosw"
-            title="Halfdeadbred 2/3 Trailer"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
-        <div class="card-body">
-          <span class="part-badge">Short &bull; Halfdeadbred 2/3</span>
-          <h3>Halfdeadbred 2/3 Trailer</h3>
-          <p>Next look into the Halfdeadbred paranormal sci-fi series, tarot visions, and dark shifts.</p>
-          <a class="card-link" href="https://youtube.com/shorts/kvmvFVxtosw" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
-        </div>
-      </article>
-
-      <article class="media-card">
-        <div class="short-frame">
-          <iframe
-            src="https://www.youtube.com/embed/Ye2qMbg7Zww"
-            title="Drip Drip Ooray Short (Dec 1, 2026)"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
-        <div class="card-body">
-          <span class="part-badge">Short &bull; Drip Drip Ooray</span>
-          <h3>Drip Drip Ooray Short</h3>
-          <p>Late-night city and supernatural visual clip from Drip Drip Ooray.</p>
-          <a class="card-link" href="https://youtube.com/shorts/Ye2qMbg7Zww" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
-        </div>
-      </article>
-
-      <article class="media-card">
-        <div class="short-frame">
-          <iframe
-            src="https://www.youtube.com/embed/eYEGfa5iRbE"
-            title="Moon Prison? Do NOT try to shoplift on a UFO."
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
-        </div>
-        <div class="card-body">
-          <span class="part-badge">Short &bull; The Wat Hut</span>
-          <h3>Moon Prison? Do NOT Try to Shoplift on a UFO</h3>
-          <p>Sedona hike gone sideways after trying to swipe a shiny floating pyramid aboard a UFO.</p>
-          <a class="card-link" href="https://youtube.com/shorts/eYEGfa5iRbE" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
-        </div>
-      </article>
-    </section>
-  </main>
+  </section>
 
   <!-- Shared Wet-Glass Footer -->
   <footer class="site-footer">
