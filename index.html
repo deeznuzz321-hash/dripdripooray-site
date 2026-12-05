@@ -3,11 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drip Drip Ooray | Music, Media, Podcast &amp; Streetwear</title>
+  <title>Drip Drip Ooray | Holiday Streetwear, Sound &amp; Weird Lore</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero-banner-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1240px;
+      margin: 1.5rem auto 0;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-wet);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: #030711;
+    }
+
+    .hero-banner-stage img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 540px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .home-shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.35rem;
+      margin-top: 2rem;
+    }
+
+    .home-short-card {
+      background: var(--navy-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-wet);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58);
+    }
+
+    .home-short-card .short-frame {
+      border-radius: 0;
+      border: 0;
+      box-shadow: none;
+    }
+  </style>
 </head>
 <body>
 
@@ -27,142 +71,85 @@
     </div>
   </header>
 
-  <!-- 1. HAVEN-Style Full-Bleed Wet Navy & Liquid Gold Hero -->
-  <section class="hero-editorial" style="--hero-img: url('hero.jpg');">
+  <!-- Wet Navy & Liquid Gold Hero with 5207.jpg Backdrop -->
+  <section class="hero-editorial" style="background: linear-gradient(180deg, rgba(3, 7, 17, 0.72) 0%, rgba(3, 7, 17, 0.92) 100%), url('5207.jpg') center/cover no-repeat;">
     <div class="hero-inner">
       <div>
-        <span class="micro-label">01 • 04 // INDEPENDENT UNIVERSE</span>
+        <span class="micro-label">01 &bull; 04 // INDEPENDENT UNIVERSE</span>
         <h1 class="hero-title">Holiday Streetwear, <em>Sound</em> &amp; Weird Lore.</h1>
-        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.75rem;">
+        <div style="display:flex; gap:0.9rem; flex-wrap:wrap; margin-top:1.5rem;">
           <a href="store.html" class="btn-drip">Shop the Store</a>
           <a href="deeznuzz.html" class="btn-wet-outline">DeezNuzz Teez</a>
           <a href="media.html" class="btn-wet-outline">Watch Media &amp; Trailers</a>
           <a href="podcast.html" class="btn-wet-outline">The W.A.T.H.U.T. Podcast</a>
         </div>
       </div>
-
       <div class="hero-sub-card">
-        <span class="micro-label" style="margin-bottom:0.5rem;">FOR THE OUTSIDERS</span>
-        <p style="margin:0; color:var(--text-main); font-size:0.98rem;">
+        <span class="micro-label" style="margin-bottom:0.4rem;">FOR THE OUTSIDERS</span>
+        <p style="margin:0; color:var(--text-main); font-size:0.95rem;">
           Explore boxy graphic drops in the store, tune into original music and trailers, and catch The W.A.T.H.U.T. podcast—built for the ones who never fit the algorithm's neat little box.
         </p>
       </div>
     </div>
+
+    <!-- Prominent Hero Image Showcase (5207.jpg) -->
+    <div class="hero-banner-stage">
+      <img src="5207.jpg" alt="Drip Drip Ooray Liquid Gold Portal and Streetwear Hero Backdrop" loading="eager" />
+    </div>
   </section>
 
-  <!-- Animated Liquid Yellow Drip Divider -->
+  <!-- Living Liquid Yellow Drip Divider -->
   <div class="drip-divider-wrap" aria-hidden="true">
     <svg class="drip-svg" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="liquidGold" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="liquidGoldHome" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#FFE853"/>
           <stop offset="65%" stop-color="#FFD400"/>
           <stop offset="100%" stop-color="#E09F00"/>
         </linearGradient>
       </defs>
-      <path d="M0,0 L1440,0 L1440,18 L0,18 Z" fill="url(#liquidGold)"/>
-      <path class="drip-drop-slow" d="M120,16 C120,16 132,88 112,88 C92,88 104,16 104,16 Z" fill="url(#liquidGold)"/>
-      <path class="drip-drop-delayed" d="M460,16 C460,16 476,104 452,104 C428,104 444,16 444,16 Z" fill="url(#liquidGold)"/>
-      <path class="drip-drop-slow" d="M890,16 C890,16 908,112 882,112 C856,112 874,16 874,16 Z" fill="url(#liquidGold)"/>
-      <path class="drip-drop-delayed" d="M1265,16 C1265,16 1280,84 1258,84 C1236,84 1250,16 1250,16 Z" fill="url(#liquidGold)"/>
+      <path d="M0,0 L1440,0 L1440,18 L0,18 Z" fill="url(#liquidGoldHome)"/>
+      <path class="drip-drop-slow" d="M210,16 C210,16 224,92 204,92 C184,92 194,16 194,16 Z" fill="url(#liquidGoldHome)"/>
+      <path class="drip-drop-delayed" d="M720,16 C720,16 736,110 712,110 C688,110 704,16 704,16 Z" fill="url(#liquidGoldHome)"/>
+      <path class="drip-drop-slow" d="M1220,16 C1220,16 1236,88 1214,88 C1192,88 1204,16 1204,16 Z" fill="url(#liquidGoldHome)"/>
     </svg>
   </div>
 
-  <!-- 2. Featured Short • Home Spotlight (Original Home Feature + Poetic Outsider Manifesto) -->
-  <section class="section-wrap">
-    <div class="editorial-split">
-      <div class="short-frame" style="max-width:340px; margin:0 auto;">
-        <iframe
-          src="https://www.youtube.com/embed/IS5vPw74Y4U"
-          title="Dripdripooray Christmas Punk Boxy Tees"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-      </div>
-
+  <!-- Home YouTube Shorts Showcase -->
+  <main class="section-wrap" style="padding-top:2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
       <div>
-        <span class="micro-label">02 • 04 // FEATURED SHORT • HOME SPOTLIGHT</span>
-        <h2 class="section-heading">Christmas Punk Boxy Tees</h2>
-        <p style="color:var(--text-muted); font-size:1.05rem;">
-          Streetwear lookbook spotlight featuring Christmas Punk boxy t-shirt designs and seasonal holiday drops. Pull up a chair past midnight—where beats hit heavier, stories bend into the unexplained, and the art speaks before anyone says a word.
-        </p>
-        <div style="margin-top:1.75rem; display:flex; gap:1rem; flex-wrap:wrap;">
-          <a href="store.html" class="btn-drip">Browse Boxy Tees</a>
-          <a href="https://youtube.com/shorts/IS5vPw74Y4U" target="_blank" rel="noopener" class="btn-wet-outline">Watch on YouTube &rarr;</a>
-        </div>
+        <span class="micro-label">IN THE FEED</span>
+        <h2 class="section-heading" style="margin-bottom:0;">Latest Shorts</h2>
       </div>
-    </div>
-  </section>
-
-  <!-- 3. Golden Radial Glow Sanctuary (Your 5 YouTube Shorts Showcase) -->
-  <section id="watch-shorts" class="golden-sanctuary-band">
-    <div style="max-width:1240px; margin:0 auto;">
-      <div style="text-align:center; max-width:680px; margin:0 auto;">
-        <span class="micro-label" style="color:var(--navy-abyss); background:rgba(255,255,255,0.45); padding:0.3rem 0.85rem; border-radius:999px;">03 • 04 // ON SCREEN NOW</span>
-        <h2 class="section-heading" style="margin-top:0.85rem; text-shadow:0 6px 24px rgba(3,7,17,0.65);">
-          Stories, sketches &amp; late-night transmissions.
-        </h2>
-        <p style="color:var(--text-main); font-size:1rem;">
-          Stream the latest shorts straight from <strong>@dripdripooray</strong>.
-        </p>
-      </div>
-
-      <div class="shorts-grid">
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/6EN65e3UYWI" title="Drip Drip Ooray Short 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/DIsywtQYRf8" title="Drip Drip Ooray Short 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/JBN__yOSOE8" title="Drip Drip Ooray Short 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/2SoT2qE1Io4" title="Drip Drip Ooray Short 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/cbPFW69hyWY" title="Drip Drip Ooray Short 5" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Store & Sister Brand Hub -->
-  <section class="section-wrap">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.5rem; margin-bottom:2.25rem;">
-      <div>
-        <span class="micro-label">04 • 04 // THE COLLECTIONS</span>
-        <h2 class="section-heading" style="margin-bottom:0;">Wearable art &amp; sister drops.</h2>
-      </div>
-      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="store.html" class="btn-drip">View All Products</a>
-        <a href="deeznuzz.html" class="btn-wet-outline">Visit Deeznuzz</a>
-      </div>
+      <a href="media.html" class="btn-wet-outline">All Media &rarr;</a>
     </div>
 
-    <div class="editorial-split">
-      <div class="wet-card">
-        <span class="micro-label">FLAGSHIP // DRIP DRIP OORAY</span>
-        <h3 style="font-size:2rem; margin:0.5rem 0 0.75rem;">Apocalypse of Christmas, Holly Jolly Roger &amp; Half Dead Bred</h3>
-        <p style="color:var(--text-muted); margin-bottom:1.5rem;">
-          Wearable lore and heavyweight boxy streetwear drops fulfilled direct via Printful.
-        </p>
-        <a href="store.html" class="btn-drip">Shop Drip Drip Ooray</a>
-      </div>
+    <section class="home-shorts-grid">
+      <article class="home-short-card">
+        <div class="short-frame">
+          <iframe src="https://www.youtube.com/embed/6eqPhBFmcmk" title="HalfDeadBred 1/3 Trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </article>
+      <article class="home-short-card">
+        <div class="short-frame">
+          <iframe src="https://www.youtube.com/embed/kvmvFVxtosw" title="Halfdeadbred 2/3 Trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </article>
+      <article class="home-short-card">
+        <div class="short-frame">
+          <iframe src="https://www.youtube.com/embed/Ye2qMbg7Zww" title="Drip Drip Ooray Short" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </article>
+      <article class="home-short-card">
+        <div class="short-frame">
+          <iframe src="https://www.youtube.com/embed/eYEGfa5iRbE" title="The Wat Hut Short" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </article>
+    </section>
+  </main>
 
-      <div class="wet-card">
-        <span class="micro-label">SISTER LABEL // DEEZNUZZ TEEZ BY DDO</span>
-        <h3 style="font-size:2rem; margin:0.5rem 0 0.75rem;">Urban Camo &amp; Crowned Squirrel Teez</h3>
-        <p style="color:var(--text-muted); margin-bottom:1.5rem;">
-          Bold urban camouflage squares and crowned squirrel acorn graphics fulfilled via Printify.
-        </p>
-        <a href="deeznuzz.html" class="btn-wet-outline">Explore Deeznuzz</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- New Footer (kept as requested + The Wat Hut link added cleanly) -->
+  <!-- Shared Wet-Glass Footer -->
   <footer class="site-footer">
     <a href="index.html" class="brand-mark" style="justify-content:center;">DRIP DRIP <span>OORAY</span></a>
     <div class="social-row">
