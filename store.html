@@ -3,15 +3,288 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Store | Drip Drip Ooray Streetwear &amp; Arcana</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Store | Drip Drip Ooray</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Store-specific `store.js` card, swatch & modal styling matched to Wet Navy & Liquid Gold */
+    .filter-bar {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 1.75rem;
+    }
+
+    .filter-btn {
+      padding: 0.58rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 212, 0, 0.28);
+      background: rgba(9, 20, 42, 0.72);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--navy-abyss);
+      border-color: var(--yellow-drip);
+      background: linear-gradient(180deg, #FFF078 0%, #FFD400 58%, #E0A800 100%);
+      box-shadow: 0 6px 18px rgba(255, 212, 0, 0.32);
+    }
+
+    .product-card {
+      background: var(--navy-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-wet);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 212, 0, 0.65);
+    }
+
+    .card-media {
+      background: #040915;
+      padding: 0.85rem;
+      border-bottom: 1px solid rgba(255, 212, 0, 0.14);
+    }
+
+    .card-media img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .swatch-btn,
+    .modal-color-btn {
+      padding: 0.36rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 212, 0, 0.28);
+      background: rgba(12, 27, 56, 0.8);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .swatch-btn:hover,
+    .swatch-btn.active,
+    .modal-color-btn:hover,
+    .modal-color-btn.active {
+      color: var(--navy-abyss);
+      border-color: var(--yellow-drip);
+      background: var(--yellow-drip);
+    }
+
+    .card-info {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .card-collection {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--yellow-drip);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+      margin: 0;
+    }
+
+    .card-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--yellow-bright);
+      margin-top: 0.25rem;
+    }
+
+    .details-btn,
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(255, 212, 0, 0.35);
+      background: rgba(12, 27, 56, 0.65);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .buy-btn {
+      background: linear-gradient(180deg, #FFF078 0%, #FFD400 58%, #E0A800 100%);
+      border-color: #FFE853;
+      color: var(--navy-abyss);
+      box-shadow: 0 8px 22px rgba(255, 212, 0, 0.3);
+    }
+
+    .buy-btn:hover {
+      box-shadow: 0 12px 28px rgba(255, 212, 0, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .store-banner-cta {
+      display: flex;
+      justify-content: center;
+      margin: 2.5rem 0;
+    }
+
+    /* Product Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 17, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #081226;
+      border: 1px solid var(--border-wet);
+      border-radius: 22px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(14, 30, 62, 0.9);
+      border: 1px solid var(--border-wet);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .stage-viewer {
+      background: #040915;
+      border: 1px solid var(--border-wet);
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      margin-bottom: 0.75rem;
+    }
+
+    .stage-viewer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-thumbs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .thumb-btn {
+      width: 58px;
+      height: 70px;
+      padding: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #040915;
+      cursor: pointer;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--yellow-drip);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+
+    .modal-details h2 {
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    .modal-details ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
 </head>
 <body>
 
+  <!-- Shared Wet-Glass Header -->
   <header class="site-header">
     <div class="nav-container">
       <a href="index.html" class="brand-mark">DRIP DRIP <span>OORAY</span></a>
@@ -27,16 +300,21 @@
     </div>
   </header>
 
+  <!-- Wet Navy & Liquid Gold Compact Hero -->
   <section class="hero-editorial compact-hero">
     <div class="hero-inner">
       <div>
-        <span class="micro-label">DRIP DRIP OORAY // OFFICIAL CATALOG</span>
-        <h1 class="hero-title">Wearable <em>Arcana</em> &amp; Street Cut.</h1>
+        <span class="micro-label">DRIP DRIP OORAY // OFFICIAL DROPS</span>
+        <h1 class="hero-title">Wearable <em>Lore</em> &amp; Boxy Streetwear.</h1>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a href="https://dripdripooray.printful.me/" target="_blank" rel="noopener" class="btn-drip">View All Products &rarr;</a>
+          <a href="deeznuzz.html" class="btn-wet-outline">DeezNuzz Teez</a>
+        </div>
       </div>
       <div class="hero-sub-card">
-        <span class="micro-label" style="margin-bottom:0.4rem;">300 DPI DTG // PRINTFUL FULFILLED</span>
+        <span class="micro-label" style="margin-bottom:0.4rem;">BLACK &amp; WHITE STREET MOCKUPS</span>
         <p style="margin:0; color:var(--text-main); font-size:0.95rem;">
-          Heavyweight boxy silhouettes featuring The Apocalypse of Christmas Enochian Tarot collection and original graphic drops.
+          Explore full product stories, toggle between available Black and White street mockups right on the page, and check every angle before ordering through Printful.
         </p>
       </div>
     </div>
@@ -59,46 +337,68 @@
     </svg>
   </div>
 
-  <main class="section-wrap">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
-      <div>
-        <span class="micro-label">LIMITED RELEASES</span>
-        <h2 class="section-heading" style="margin-bottom:0;">Featured Drops</h2>
-      </div>
-      <a href="deeznuzz.html" class="btn-wet-outline">Switch to Deeznuzz Label &rarr;</a>
+  <main class="section-wrap" style="padding-top:2.5rem;">
+    <!-- Exact Original Collection Filter Bar -->
+    <div id="filterBar" class="filter-bar">
+      <button type="button" class="filter-btn active" data-filter="all">All Drops</button>
+      <button type="button" class="filter-btn" data-filter="apocalypse">Apocalypse of Christmas</button>
+      <button type="button" class="filter-btn" data-filter="holly-jolly">Holly Jolly Roger</button>
+      <button type="button" class="filter-btn" data-filter="series">Half Dead Bred</button>
     </div>
 
-    <!-- Hooks directly into your existing store.js grid container -->
-    <div id="store-products" class="product-grid">
-      <!-- store.js will automatically populate your active model mockups & Printful links here -->
-    </div>
+    <!-- Exact Original Top Product Grid (populated by store.js) -->
+    <section id="productGridTop" class="product-grid"></section>
 
     <!-- Middle View All Products Button -->
-    <div class="cta-center-row">
-      <a href="https://dripdripooray.printful.me" target="_blank" rel="noopener" class="btn-drip">View All Drip Drip Ooray Products</a>
+    <div class="store-banner-cta">
+      <a class="btn-drip" href="https://dripdripooray.printful.me/" target="_blank" rel="noopener">View All Products on Printful &rarr;</a>
     </div>
 
+    <!-- Exact Original Bottom Product Grid (populated by store.js) -->
+    <section id="productGridBottom" class="product-grid"></section>
+
     <!-- Bottom View All Products Button -->
-    <div class="wet-card" style="text-align:center; padding:2.5rem 1.5rem; margin-top:3rem;">
-      <span class="micro-label">FULL STOREFRONT</span>
-      <h3 style="font-size:2.2rem; margin:0.5rem 0 0.75rem;">Browse every size, colorway &amp; arcana card</h3>
-      <p style="color:var(--text-muted); max-width:560px; margin:0 auto 1.5rem;">
-        Checkout securely through our official Printful quick-store with worldwide shipping.
-      </p>
-      <a href="https://dripdripooray.printful.me" target="_blank" rel="noopener" class="btn-drip">View All Products</a>
+    <div class="store-banner-cta">
+      <a class="btn-drip" href="https://dripdripooray.printful.me/" target="_blank" rel="noopener">View All Products on Printful &rarr;</a>
     </div>
   </main>
 
+  <!-- Exact Original Product Preview Modal (populated by store.js) -->
+  <div id="productModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close product preview">&times;</button>
+
+      <div>
+        <div id="stageViewer" class="stage-viewer"></div>
+        <div id="modalColorBar" style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;"></div>
+        <div id="stageThumbs" class="stage-thumbs"></div>
+      </div>
+
+      <div class="modal-details">
+        <span id="modalCollection" class="card-collection"></span>
+        <h2 id="modalTitle"></h2>
+        <div id="modalPrice" class="card-price"></div>
+        <p id="modalDesc" class="card-desc"></p>
+        <ul id="modalSpecs"></ul>
+        <div style="margin-top:0.5rem;">
+          <a id="modalBuyBtn" class="buy-btn" href="#" target="_blank" rel="noopener">Buy on Printful &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Wet-Glass Footer -->
   <footer class="site-footer">
     <a href="index.html" class="brand-mark" style="justify-content:center;">DRIP DRIP <span>OORAY</span></a>
     <div class="social-row">
       <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener">The Wat Hut</a>
       <a href="https://tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok</a>
       <a href="https://instagram.com/dripooray" target="_blank" rel="noopener">Instagram</a>
       <a href="https://threads.net/@dripooray" target="_blank" rel="noopener">Threads</a>
       <a href="https://soundcloud.com" target="_blank" rel="noopener">SoundCloud</a>
     </div>
-    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray Media &amp; Fashion. All rights reserved.</p>
+    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray &bull; The W.A.T.H.U.T. Podcast (What Are These Humans Up To). All rights reserved.</p>
   </footer>
 
   <script src="store.js"></script>
