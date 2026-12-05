@@ -4,14 +4,300 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The W.A.T.H.U.T. Podcast | Drip Drip Ooray</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 212, 0, 0.18);
+      padding-bottom: 0.65rem;
+      margin: 2.5rem 0 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .section-head span {
+      font-size: 0.85rem;
+      color: var(--yellow-drip);
+      font-weight: 600;
+    }
+
+    /* Single-Player Stage */
+    .stage-panel {
+      background: radial-gradient(circle at 50% 0%, rgba(255, 212, 0, 0.16) 0%, var(--navy-glass) 65%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-wet);
+      border-radius: 22px;
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .stage-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 520px;
+      background: #02050C;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.15rem;
+      border: 1px solid rgba(255, 212, 0, 0.25);
+    }
+
+    .stage-player.is-short {
+      aspect-ratio: 9 / 16;
+      max-width: 340px;
+      max-height: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stage-player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .stage-meta h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 0.35rem;
+      color: var(--text-main);
+    }
+
+    .stage-meta p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .pod-shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 3rem;
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.45rem;
+      margin-bottom: 3.25rem;
+    }
+
+    .pod-card {
+      background: var(--navy-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-wet);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pod-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 212, 0, 0.65);
+    }
+
+    .pod-card.active-card {
+      border-color: var(--yellow-drip);
+      box-shadow: 0 0 28px rgba(255, 212, 0, 0.28), 0 22px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .thumb-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #040915;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .thumb-btn.short-thumb {
+      aspect-ratio: 9 / 16;
+      max-height: 380px;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .pod-card:hover .thumb-btn img {
+      transform: scale(1.03);
+    }
+
+    .play-pill {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      background: rgba(3, 7, 17, 0.88);
+      color: var(--yellow-drip);
+      border: 1px solid rgba(255, 212, 0, 0.5);
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .card-body {
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .part-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--yellow-drip);
+    }
+
+    .card-body h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+      margin: 0;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .load-link {
+      background: none;
+      border: 0;
+      color: var(--yellow-drip);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .load-link:hover {
+      text-decoration: underline;
+      color: var(--yellow-bright);
+    }
+
+    .ext-link {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .ext-link:hover {
+      color: var(--yellow-drip);
+    }
+
+    .footer-banner {
+      background: var(--navy-glass);
+      backdrop-filter: blur(16px);
+      border: 1px dashed var(--border-wet);
+      border-radius: 20px;
+      padding: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-banner-copy h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      margin: 0 0 0.25rem;
+      color: var(--text-main);
+    }
+
+    .footer-banner-copy p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .ad-slot {
+      min-width: 240px;
+      max-width: 340px;
+      padding: 1rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(12, 27, 56, 0.72);
+      border: 1px solid var(--border-wet);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .ad-slot:hover {
+      border-color: var(--yellow-drip);
+    }
+
+    .ad-slot strong {
+      display: block;
+      color: var(--yellow-drip);
+      margin-bottom: 0.2rem;
+    }
+  </style>
 </head>
 <body>
 
+  <!-- Shared Wet-Glass Header -->
   <header class="site-header">
     <div class="nav-container">
       <a href="index.html" class="brand-mark">DRIP DRIP <span>OORAY</span></a>
@@ -27,16 +313,22 @@
     </div>
   </header>
 
+  <!-- Wet Navy & Liquid Gold Compact Hero -->
   <section class="hero-editorial compact-hero">
     <div class="hero-inner">
       <div>
-        <span class="micro-label">THE WAT HUT // AUDIO &amp; VIDEO TRANSMISSIONS</span>
-        <h1 class="hero-title">The <em>W.A.T.H.U.T.</em></h1>
+        <span class="micro-label">THE WAT HUT &#128726; // AKA W.A.T.H.U.T.</span>
+        <h1 class="hero-title">What Are These <em>Humans</em> Up To?</h1>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener" class="btn-drip">Subscribe on YouTube (@TheWatHut)</a>
+          <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">Drip Drip Ooray Channel</a>
+          <a href="store.html" class="btn-wet-outline">Explore the Store</a>
+        </div>
       </div>
       <div class="hero-sub-card">
-        <span class="micro-label" style="margin-bottom:0.4rem;">WHAT ARE THE HUMANS UP TO?</span>
+        <span class="micro-label" style="margin-bottom:0.4rem;">MONTAUK SECRETS &amp; WEIRD LORE</span>
         <p style="margin:0; color:var(--text-main); font-size:0.95rem;">
-          Late-night deep dives into unexplained sky sightings, ancient civilizations, folklore, tarot symbolism, and raw comedy.
+          Weird lore, Montauk secrets, remote viewing, genetics, and late-night observations from the outside looking in. Click any Short or Montauk episode below to load it into the single player on this page.
         </p>
       </div>
     </div>
@@ -59,43 +351,245 @@
     </svg>
   </div>
 
-  <section class="section-wrap">
-    <div class="editorial-split">
-      <div>
-        <span class="micro-label">ABOUT THE SHOW</span>
-        <h2 class="section-heading">Questions nobody asks before midnight.</h2>
-        <p style="color:var(--text-muted); font-size:1.05rem;">
-          Welcome to <strong>The Wat Hut</strong> (<em>What Are The Humans Up To</em>)—where fringe history, woodland canopy lights, forgotten voyages, and modern absurdities get unpacked without the stiff studio script.
-        </p>
-        <div style="margin-top:1.75rem; display:flex; gap:1rem; flex-wrap:wrap;">
-          <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-drip">Subscribe on YouTube</a>
-          <a href="https://soundcloud.com" target="_blank" rel="noopener" class="btn-wet-outline">Listen on SoundCloud</a>
+  <main class="section-wrap" style="padding-top:1.5rem;">
+    <div class="section-head">
+      <h2>Now Playing</h2>
+      <span>Single-player stage &bull; Only one video loads at a time</span>
+    </div>
+
+    <section class="stage-panel" aria-live="polite">
+      <div id="stagePlayer" class="stage-player">
+        <iframe
+          src="https://www.youtube.com/embed/doa-dJcv4vA"
+          title="Part 1/6: The Secret Lab Behind the Montauk Project"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <div class="stage-meta">
+        <div>
+          <h2 id="stageTitle">Part 1/6: The Secret Lab Behind the Montauk Project Nobody Talks About</h2>
+          <p id="stageDesc">Camp Hero, folding time like an unreadable road map, and meeting Subject J ("Auntie J Furry").</p>
+        </div>
+        <div class="stage-actions">
+          <a id="stageYouTubeLink" class="btn-drip" href="https://youtu.be/doa-dJcv4vA" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
         </div>
       </div>
+    </section>
 
-      <div class="wet-card" style="padding:2rem;">
-        <span class="micro-label" style="margin-bottom:0.75rem;">TOPIC ARCHIVE</span>
-        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.85rem; color:var(--text-main);">
-          <li><strong style="color:var(--yellow-drip);">01 //</strong> Unexplained Sky Sightings &amp; Woodland Canopy Lights</li>
-          <li><strong style="color:var(--yellow-drip);">02 //</strong> Ancient Voyages, Fringe History &amp; Solstice Lore</li>
-          <li><strong style="color:var(--yellow-drip);">03 //</strong> Tarot Archetypes, Enochian Symbolism &amp; Storytelling</li>
-          <li><strong style="color:var(--yellow-drip);">04 //</strong> Late-Night Philosophical Comedy &amp; Human Behavior</li>
-        </ul>
-      </div>
+    <div class="section-head">
+      <h2>Featured Shorts</h2>
+      <span>Tap to load into the player</span>
     </div>
-  </section>
+    <section class="pod-shorts-grid">
+      <article class="pod-card" data-video-id="u0-swL2__CE" data-is-short="true" data-url="https://youtube.com/shorts/u0-swL2__CE" data-title="Get Stuck in the Hut" data-desc="Step inside The W.A.T.H.U.T. studio setup and late-night vibe.">
+        <button type="button" class="thumb-btn short-thumb" aria-label="Play Get Stuck in the Hut">
+          <img src="https://i.ytimg.com/vi/u0-swL2__CE/hqdefault.jpg" alt="Get stuck in the hut thumbnail" loading="lazy" />
+          <span class="play-pill">&#9654; Play Short</span>
+        </button>
+        <div class="card-body">
+          <span class="part-badge">Short &bull; The Wat Hut</span>
+          <h3>Get Stuck in the Hut &#128726;</h3>
+          <p>Step inside The W.A.T.H.U.T. studio setup and late-night vibe.</p>
+          <div class="card-actions">
+            <button type="button" class="load-link">Load in Player</button>
+            <a class="ext-link" href="https://youtube.com/shorts/u0-swL2__CE" target="_blank" rel="noopener">YouTube &rarr;</a>
+          </div>
+        </div>
+      </article>
 
+      <article class="pod-card" data-video-id="K1X5kK3isGM" data-is-short="true" data-url="https://youtube.com/shorts/K1X5kK3isGM" data-title="Chromosome 7, Tricksters & Confetti Bullets" data-desc="Why cats know state secrets, TNRC18 vs. speech, and turning kinetic force into party favors.">
+        <button type="button" class="thumb-btn short-thumb" aria-label="Play Chromosome 7, Tricksters and Confetti Bullets">
+          <img src="https://i.ytimg.com/vi/K1X5kK3isGM/hqdefault.jpg" alt="What Are These Humans Up To Short thumbnail" loading="lazy" />
+          <span class="play-pill">&#9654; Play Short</span>
+        </button>
+        <div class="card-body">
+          <span class="part-badge">Short &bull; Sci-Fi &amp; Lore</span>
+          <h3>Chromosome 7, Tricksters &amp; Confetti Bullets</h3>
+          <p>Why cats know state secrets, TNRC18 vs. speech, and turning kinetic force into party favors.</p>
+          <div class="card-actions">
+            <button type="button" class="load-link">Load in Player</button>
+            <a class="ext-link" href="https://youtube.com/shorts/K1X5kK3isGM" target="_blank" rel="noopener">YouTube &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2>The Montauk Project Series (Parts 1&ndash;6)</h2>
+      <span>Tap any episode to switch the player</span>
+    </div>
+    <section class="episodes-grid">
+      <article class="pod-card active-card" data-video-id="doa-dJcv4vA" data-is-short="false" data-url="https://youtu.be/doa-dJcv4vA" data-title="Part 1/6: The Secret Lab Behind the Montauk Project Nobody Talks About" data-desc='Camp Hero, folding time like an unreadable road map, and meeting Subject J ("Auntie J Furry").'>
+        <button type="button" class="thumb-btn" aria-label="Play Part 1 of 6">
+          <img src="https://i.ytimg.com/vi/doa-dJcv4vA/hqdefault.jpg" alt="Part 1/6 thumbnail" loading="lazy" />
+          <span class="play-pill">&#9654; Play Part 1</span>
+        </button>
+        <div class="card-body">
+          <span class="part-badge">Part 1 of 6</span>
+          <h3>The Secret Lab Behind the Montauk Project Nobody Talks About</h3>
+          <p>Camp Hero, folding time like an unreadable road map, and meeting Subject J ("Auntie J Furry").</p>
+          <div class="card-actions">
+            <button type="button" class="load-link">Load in Player</button>
+            <a class="ext-link" href="https://youtu.be/doa-dJcv4vA" target="_blank" rel="noopener">YouTube &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pod-card" data-video-id="-WgRy5uJzZM" data-is-short="false" data-url="https://youtu.be/-WgRy5uJzZM" data-title="Part 2/6: Why People Connect MKUltra to the Montauk Project" data-desc='The temporal "yo-yo" collar, Biggity the Maine Coon kitten, and Eve waking up in containment.'>
+        <button type="button" class="thumb-btn" aria-label="Play Part 2 of 6">
+          <img src="https://i.ytimg.com/vi/-WgRy5uJzZM/hqdefault.jpg" alt="Part 2/6 thumbnail" loading="lazy" />
+          <span class="play-pill">&#9654; Play Part 2</span>
+        </button>
+        <div class="card-body">
+          <span class="part-badge">Part 2 of 6</span>
+          <h3>Why People Connect MKUltra to the Montauk Project</h3>
+          <p>The temporal "yo-yo" collar, Biggity the Maine Coon kitten, and Eve waking up in containment.</p>
+          <div class="card-actions">
+            <button type="button" class="load-link">Load in Player</button>
+            <a class="ext-link" href="https://youtu.be/-WgRy5uJzZM" target="_blank" rel="noopener">YouTube &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pod-card" data-video-id="xHFdnzddS6Q" data-is-short="false" data-url="https://youtu.be/xHFdnzddS6Q" data-title="Part 3/6: Remote Viewing and Montauk's Dark Secrets" data-desc="Liquefying steel doors, confetti bullets, a black triangle over Montauk Point, and landing in Nevada.">
+        <button type="button" class="thumb-btn" aria-label="Play Part 3 of 6">
+          <img src="https://i.ytimg.com/vi/xHFdnzddS6Q/hqdefault.jpg" alt="Part 3/6 thumbnail" loading="lazy" />
+          <span class="play-pill">&#9654; Play Part 3</span>
+        </button>
+        <div class="card-body">
+          <span class="part-badge">Part 3 of 6</span>
+          <h3>Remote Viewing &amp; Montauk's Dark Secrets</h3>
+          <p>Liquefying steel doors, confetti bullets, a black triangle over Montauk Point, and landing in Nevada.</p>
+          <div class="card-actions">
+            <button type="button" class="load-link">Load in Player</button>
+            <a class="ext-link" href="https://youtu.be/xHFdnzddS6Q" target="_blank" rel="noopener">YouTube &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pod-card" data-video-id="JBN__yOSOE8" data-is-short="false" data-url="https://youtu.be/JBN__yOSOE8" data-title="Part 4/6: The Empathy Weapon and The Genetic WiFi Blocker" data-desc="TNRC18 on Chromosome 7, firing the frontal-lobe bouncer, Hemi-Sync, and Stargate remote viewers.">
+        <button type="button" class="thumb-btn" aria-label="Play Part 4 of 6">
+          <img src="https://i.ytimg.com/vi/JBN__yOSOE8/hqdefault.jpg" alt="Part 4/6 thumbnail" loading="lazy" />
+          <span class="play-pill">&#9654; Play Part 4</span>
+        </button>
+        <div class="card-body">
+          <span class="part-badge">Part 4 of 6</span>
+          <h3>The Empathy Weapon &amp; The Genetic WiFi Blocker</h3>
+          <p>TNRC18 on Chromosome 7, firing the frontal-lobe bouncer, Hemi-Sync, and Stargate remote viewers.</p>
+          <div class="card-actions">
+            <button type="button" class="load-link">Load in Player</button>
+            <a class="ext-link" href="https://youtu.be/JBN__yOSOE8" target="_blank" rel="noopener">YouTube &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pod-card" data-video-id="UX_0KPwSk9U" data-is-short="false" data-url="https://youtu.be/UX_0KPwSk9U" data-title="Part 5/6: MKUltra, Stargate Project, and The Stranger Things Connection" data-desc="First Earth Battalion, Montauk lore vs. Hawkins, and hiding truth in plain sight with narrative immunity.">
+        <button type="button" class="thumb-btn" aria-label="Play Part 5 of 6">
+          <img src="https://i.ytimg.com/vi/UX_0KPwSk9U/hqdefault.jpg" alt="Part 5/6 thumbnail" loading="lazy" />
+          <span class="play-pill">&#9654; Play Part 5</span>
+        </button>
+        <div class="card-body">
+          <span class="part-badge">Part 5 of 6</span>
+          <h3>MKUltra, Stargate Project &amp; The Stranger Things Connection</h3>
+          <p>First Earth Battalion, Montauk lore vs. Hawkins, and hiding truth in plain sight with narrative immunity.</p>
+          <div class="card-actions">
+            <button type="button" class="load-link">Load in Player</button>
+            <a class="ext-link" href="https://youtu.be/UX_0KPwSk9U" target="_blank" rel="noopener">YouTube &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pod-card" data-video-id="HLu8dh8JTDA" data-is-short="false" data-url="https://youtu.be/HLu8dh8JTDA" data-title="Part 6/6: The Fear Barrier and What Are You Actually Afraid Of Finding In The Void?" data-desc="The Montauk Chair vs. natural intuition, Hope in Henderson, and kindness as the ultimate rebellion.">
+        <button type="button" class="thumb-btn" aria-label="Play Part 6 of 6">
+          <img src="https://i.ytimg.com/vi/HLu8dh8JTDA/hqdefault.jpg" alt="Part 6/6 thumbnail" loading="lazy" />
+          <span class="play-pill">&#9654; Play Part 6</span>
+        </button>
+        <div class="card-body">
+          <span class="part-badge">Part 6 of 6</span>
+          <h3>The Fear Barrier &amp; What Are You Actually Afraid Of Finding In The Void?</h3>
+          <p>The Montauk Chair vs. natural intuition, Hope in Henderson, and kindness as the ultimate rebellion.</p>
+          <div class="card-actions">
+            <button type="button" class="load-link">Load in Player</button>
+            <a class="ext-link" href="https://youtu.be/HLu8dh8JTDA" target="_blank" rel="noopener">YouTube &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="footer-banner">
+      <div class="footer-banner-copy">
+        <h3>More From the Universe</h3>
+        <p>Explore original tracks, animated lore, and limited drops across Drip Drip Ooray &amp; DeezNuzz.</p>
+      </div>
+      <a href="store.html" class="ad-slot">
+        <strong>Small Image Ad Slot</strong>
+        Drop your banner image here (e.g. <code>assets/banners/promo-ad.webp</code>) &rarr;
+      </a>
+    </section>
+  </main>
+
+  <!-- Shared Wet-Glass Footer -->
   <footer class="site-footer">
     <a href="index.html" class="brand-mark" style="justify-content:center;">DRIP DRIP <span>OORAY</span></a>
     <div class="social-row">
       <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener">The Wat Hut</a>
       <a href="https://tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok</a>
       <a href="https://instagram.com/dripooray" target="_blank" rel="noopener">Instagram</a>
       <a href="https://threads.net/@dripooray" target="_blank" rel="noopener">Threads</a>
       <a href="https://soundcloud.com" target="_blank" rel="noopener">SoundCloud</a>
     </div>
-    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray Media &amp; Fashion. All rights reserved.</p>
+    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray &bull; The W.A.T.H.U.T. Podcast (What Are These Humans Up To). All rights reserved.</p>
   </footer>
 
+  <script>
+    const stagePlayer = document.getElementById("stagePlayer");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageDesc = document.getElementById("stageDesc");
+    const stageYouTubeLink = document.getElementById("stageYouTubeLink");
+    const cards = document.querySelectorAll("[data-video-id]");
+
+    function loadIntoSinglePlayer(card, scrollToStage = false) {
+      const videoId = card.dataset.videoId;
+      const isShort = card.dataset.isShort === "true";
+      const title = card.dataset.title;
+      const desc = card.dataset.desc;
+      const url = card.dataset.url;
+
+      cards.forEach((c) => c.classList.remove("active-card"));
+      card.classList.add("active-card");
+
+      stagePlayer.classList.toggle("is-short", isShort);
+      stagePlayer.innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+          title="${title.replace(/"/g, "&quot;")}"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      `;
+
+      stageTitle.textContent = title;
+      stageDesc.textContent = desc;
+      stageYouTubeLink.href = url;
+
+      if (scrollToStage) {
+        stagePlayer.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    cards.forEach((card) => {
+      const thumbBtn = card.querySelector(".thumb-btn");
+      const loadBtn = card.querySelector(".load-link");
+
+      if (thumbBtn) {
+        thumbBtn.addEventListener("click", () => loadIntoSinglePlayer(card, true));
+      }
+      if (loadBtn) {
+        loadBtn.addEventListener("click", () => loadIntoSinglePlayer(card, true));
+      }
+    });
+  </script>
 </body>
 </html>
