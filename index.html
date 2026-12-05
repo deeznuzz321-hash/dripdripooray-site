@@ -74,6 +74,23 @@
       box-shadow: none;
     }
 
+    .home-short-card .video-frame-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 220px;
+      background: #040915;
+      border-bottom: 1px solid rgba(255, 212, 0, 0.16);
+    }
+
+    .home-short-card .video-frame-16x9 iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     .home-short-footer {
       padding: 0.95rem 1.15rem;
       display: flex;
@@ -150,59 +167,84 @@
     </svg>
   </div>
 
-  <!-- Balanced 5-Short Grid -->
+  <!-- Featured Home Videos (Exact 7 Links in Requested Order) -->
   <main class="section-wrap" style="padding-top:1.5rem;">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
       <div>
         <span class="micro-label">IN THE FEED</span>
-        <h2 class="section-heading" style="margin-bottom:0;">Latest Shorts</h2>
+        <h2 class="section-heading" style="margin-bottom:0;">Featured on Home</h2>
       </div>
       <a href="media.html" class="btn-wet-outline">All Media &rarr;</a>
     </div>
 
     <section class="home-shorts-grid">
+      <!-- 1 -->
       <article class="home-short-card">
         <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/6eqPhBFmcmk" title="HalfDeadBred 1/3 Trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/IS5vPw74Y4U" title="Home Video 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="home-short-footer">
-          <a class="watch-link" href="https://youtube.com/shorts/6eqPhBFmcmk?si=umZN7TBjnWA0NaC-" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          <a class="watch-link" href="https://youtube.com/shorts/IS5vPw74Y4U?si=bkAOvZkAMDmUTwVG" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
         </div>
       </article>
 
+      <!-- 2 -->
       <article class="home-short-card">
         <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/kvmvFVxtosw" title="Halfdeadbred 2/3 Trailer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/Ye2qMbg7Zww" title="Home Video 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="home-short-footer">
-          <a class="watch-link" href="https://youtube.com/shorts/kvmvFVxtosw?si=ZjDl_2pHkRJj2Wh2" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          <a class="watch-link" href="https://youtube.com/shorts/Ye2qMbg7Zww?si=mMsjNe0g41rbHUcz" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
         </div>
       </article>
 
+      <!-- 3 -->
       <article class="home-short-card">
         <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/Ye2qMbg7Zww" title="Drip Drip Ooray Short" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/tTNvHGWSHk0" title="Home Video 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="home-short-footer">
-          <a class="watch-link" href="https://youtube.com/shorts/Ye2qMbg7Zww?si=YA3cOl4di0JuotPv" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          <a class="watch-link" href="https://youtube.com/shorts/tTNvHGWSHk0?si=T-3EjiRSHfdjSJWF" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
         </div>
       </article>
 
+      <!-- 4 -->
       <article class="home-short-card">
         <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/eYEGfa5iRbE" title="The Wat Hut Short" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/6EN65e3UYWI" title="Home Video 4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="home-short-footer">
-          <a class="watch-link" href="https://youtube.com/shorts/eYEGfa5iRbE" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          <a class="watch-link" href="https://youtube.com/shorts/6EN65e3UYWI?si=jPObOJcAFIgF3bw2" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
         </div>
       </article>
 
+      <!-- 5 (Standard YouTube video) -->
       <article class="home-short-card">
-        <div class="short-frame">
-          <iframe src="https://www.youtube.com/embed/kehx_se4aIg" title="Drip Drip Ooray Short 5" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="video-frame-16x9">
+          <iframe src="https://www.youtube.com/embed/JBN__yOSOE8" title="Home Video 5" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div class="home-short-footer">
-          <a class="watch-link" href="https://youtube.com/shorts/kehx_se4aIg?si=slE2ZEyfP5IH_Gzc" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          <a class="watch-link" href="https://youtu.be/JBN__yOSOE8?si=7LvMNRIt-oM5iEuW" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="home-short-card">
+        <div class="short-frame">
+          <iframe src="https://www.youtube.com/embed/kehx_se4aIg" title="Home Video 6" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="home-short-footer">
+          <a class="watch-link" href="https://youtube.com/shorts/kehx_se4aIg?si=OisIaDX4KRi5Cza9" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="home-short-card">
+        <div class="short-frame">
+          <iframe src="https://www.youtube.com/embed/2SoT2qE1Io4" title="Home Video 7" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="home-short-footer">
+          <a class="watch-link" href="https://youtube.com/shorts/2SoT2qE1Io4?si=a5kNLoTXMhdL7T3g" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
         </div>
       </article>
     </section>
