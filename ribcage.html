@@ -111,16 +111,19 @@
       margin-top: 1.35rem;
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
     .product-showcase-grid {
       display: grid;
       grid-template-columns: minmax(280px, 460px) 1fr;
-      gap: 2rem;
+      gap: 1.5rem;
+      min-width: 0;
       align-items: center;
       margin-top: 2rem;
     }
 
     @media (max-width: 860px) {
-      .product-showcase-grid {
+      *, *::before, *::after { box-sizing: border-box; }
+    .product-showcase-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -139,6 +142,7 @@
       display: block;
     }
 
+    .mockup-showcase-frame, .spec-stack, .spec-box { min-width: 0; max-width: 100%; }
     .spec-stack {
       display: flex;
       flex-direction: column;
@@ -276,7 +280,7 @@
 
     <section class="product-showcase-grid">
       <div class="mockup-showcase-frame">
-        <img src="ribcage_lit_boxy_tee_mockup.webp" alt="The Ribcage Lit Christmas Punk Boxy Tee worn on street steps alongside White and Black flat mockups" loading="lazy" />
+        <img src="5533.jpg" alt="The Ribcage Lit Christmas Punk Boxy Tee worn on street steps alongside White and Black flat mockups" loading="lazy" />
       </div>
 
       <div class="spec-stack">
