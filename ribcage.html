@@ -10,48 +10,43 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .campaign-stage {
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    .campaign-hero-grid {
       max-width: 1240px;
       margin: 2rem auto 0;
       padding: 0 1.25rem;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: minmax(280px, 440px) 1fr;
       gap: 1.75rem;
       align-items: start;
+      min-width: 0;
     }
 
     @media (max-width: 900px) {
-      .campaign-stage {
+      .campaign-hero-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .campaign-video-card {
+    .mockup-showcase-frame {
       background: var(--navy-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 212, 0, 0.42);
       border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      max-width: 380px;
+      max-width: 440px;
       width: 100%;
       margin: 0 auto;
+      min-width: 0;
     }
 
-    .campaign-video-card .short-frame {
-      border-radius: 0;
-      border: 0;
-      border-bottom: 1px solid rgba(255, 212, 0, 0.18);
-      box-shadow: none;
-    }
-
-    .campaign-video-footer {
-      padding: 0.95rem 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
+    .mockup-showcase-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .campaign-copy-card {
@@ -62,6 +57,8 @@
       border-radius: 22px;
       padding: 2rem;
       box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .campaign-copy-card h1 {
@@ -111,42 +108,56 @@
       margin-top: 1.35rem;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    .product-showcase-grid {
+    .reel-and-specs-grid {
       display: grid;
-      grid-template-columns: minmax(280px, 460px) 1fr;
-      gap: 1.5rem;
-      min-width: 0;
-      align-items: center;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      gap: 1.75rem;
+      align-items: start;
       margin-top: 2rem;
+      min-width: 0;
     }
 
     @media (max-width: 860px) {
-      *, *::before, *::after { box-sizing: border-box; }
-    .product-showcase-grid {
+      .reel-and-specs-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .mockup-showcase-frame {
+    .campaign-video-card {
       background: var(--navy-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-wet);
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65);
-    }
-
-    .mockup-showcase-frame img {
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      max-width: 360px;
       width: 100%;
-      height: auto;
-      display: block;
+      margin: 0 auto;
+      min-width: 0;
     }
 
-    .mockup-showcase-frame, .spec-stack, .spec-box { min-width: 0; max-width: 100%; }
+    .campaign-video-card .short-frame {
+      border-radius: 0;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 212, 0, 0.18);
+      box-shadow: none;
+    }
+
+    .campaign-video-footer {
+      padding: 0.95rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     .spec-stack {
       display: flex;
       flex-direction: column;
       gap: 1.15rem;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .spec-box {
@@ -157,6 +168,8 @@
       border-radius: 20px;
       padding: 1.5rem;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .spec-box h2, .spec-box h3 {
@@ -205,26 +218,14 @@
     </div>
   </header>
 
-  <!-- Top Campaign Stage: YouTube Short + Holly Jolly Roger Drop Pitch -->
-  <section class="campaign-stage">
-    <!-- Top YouTube Short -->
-    <div class="campaign-video-card">
-      <div class="short-frame">
-        <iframe
-          src="https://www.youtube.com/embed/Hw2ap66oFdg"
-          title="The Ribcage Lit — Christmas Punk Boxy Tee Short"
-          loading="eager"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen></iframe>
-      </div>
-      <div class="campaign-video-footer">
-        <span class="micro-label" style="margin:0;">CAMPAIGN REEL</span>
-        <a href="https://youtube.com/shorts/Hw2ap66oFdg?si=g884VUkT7455EwtW" target="_blank" rel="noopener" style="font-size:0.84rem; font-weight:700; color:var(--yellow-drip); text-decoration:none;">Watch on YouTube &rarr;</a>
-      </div>
+  <!-- Top Stage: Image First + Holly Jolly Roger Drop Pitch & Direct CTA -->
+  <section class="campaign-hero-grid">
+    <!-- 1. Product Lookbook Image First -->
+    <div class="mockup-showcase-frame">
+      <img src="5533.jpg" alt="The Ribcage Lit Christmas Punk Boxy Tee worn on street steps alongside White and Black flat mockups" loading="eager" />
     </div>
 
-    <!-- Campaign Manifesto & Direct Buy CTA -->
+    <!-- 2. Campaign Pitch & Direct Buy CTA -->
     <div class="campaign-copy-card">
       <span class="micro-label">&#127876; HOLLY JOLLY ROGER DROP // #NOWISNEVERFOREVER</span>
       <h1>The Ribcage Lit &#129489;&zwj;&#127876; &mdash; <em>Christmas Punk</em> Boxy Tee</h1>
@@ -268,21 +269,35 @@
     </svg>
   </div>
 
-  <!-- Lookbook Mockup & Philosophy Section -->
+  <!-- Lower Section: Campaign Reel + Philosophy & Cut Specs -->
   <main class="section-wrap" style="padding-top:2rem;">
     <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
       <div>
-        <span class="micro-label">LOOKBOOK &amp; GARMENT DETAILS</span>
-        <h2 class="section-heading" style="margin-bottom:0;">White &amp; Black Colorways</h2>
+        <span class="micro-label">CAMPAIGN REEL &amp; GARMENT DETAILS</span>
+        <h2 class="section-heading" style="margin-bottom:0;">See It in Motion</h2>
       </div>
       <a href="https://dripdripooray.printful.me/product/unisex-crew-neck-boxy-t-shirt" target="_blank" rel="noopener" class="btn-drip">Order Direct ($14.00+) &rarr;</a>
     </div>
 
-    <section class="product-showcase-grid">
-      <div class="mockup-showcase-frame">
-        <img src="5533.jpg" alt="The Ribcage Lit Christmas Punk Boxy Tee worn on street steps alongside White and Black flat mockups" loading="lazy" />
+    <section class="reel-and-specs-grid">
+      <!-- Campaign YouTube Short -->
+      <div class="campaign-video-card">
+        <div class="short-frame">
+          <iframe
+            src="https://www.youtube.com/embed/Hw2ap66oFdg"
+            title="The Ribcage Lit — Christmas Punk Boxy Tee Short"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <div class="campaign-video-footer">
+          <span class="micro-label" style="margin:0;">CAMPAIGN REEL</span>
+          <a href="https://youtube.com/shorts/Hw2ap66oFdg?si=g884VUkT7455EwtW" target="_blank" rel="noopener" style="font-size:0.84rem; font-weight:700; color:var(--yellow-drip); text-decoration:none;">Watch on YouTube &rarr;</a>
+        </div>
       </div>
 
+      <!-- Philosophy & Specs -->
       <div class="spec-stack">
         <div class="spec-box">
           <span class="micro-label">01 // THE PHILOSOPHY</span>
