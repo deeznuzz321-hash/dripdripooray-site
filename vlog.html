@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vlog &amp; Shorts | Drip Drip Ooray</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --navy-deep: #060d1a;
+      --navy-card: #0c182e;
+      --navy-glass: rgba(6, 13, 26, 0.85);
+      --gold: #f5c518;
+      --gold-glow: rgba(245, 197, 24, 0.28);
+      --text-main: #f4f6fa;
+      --text-muted: #9aa8c2;
+      --border-subtle: rgba(245, 197, 24, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--navy-deep);
+      background-image: radial-gradient(circle at 50% 0%, #112447 0%, var(--navy-deep) 65%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Sticky Wet-Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--gold);
+    }
+
+    .pill-deeznuzz {
+      background: var(--gold);
+      color: var(--navy-deep) !important;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 14px var(--gold-glow);
+    }
+
+    .pill-deeznuzz:hover {
+      background: #ffe066;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .motto-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .intro-card {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      padding: 1.4rem 1.75rem;
+      background: rgba(12, 24, 46, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro-card p {
+      color: var(--text-main);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .intro-card em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      background: var(--navy-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    /* Sections & Grids */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 4rem;
+    }
+
+    .section-heading {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 2rem 0 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-heading span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* 16:9 Widescreen Grid */
+    .wide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* 9:16 Vertical Shorts Grid */
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .video-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .embed-wrap {
+      position: relative;
+      width: 100%;
+      background: #030710;
+    }
+
+    .embed-wrap.wide {
+      aspect-ratio: 16 / 9;
+    }
+
+    .embed-wrap.vertical {
+      aspect-ratio: 9 / 16;
+    }
+
+    .embed-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Lite Thumbnail Facade (Fast Loading) */
+    .yt-facade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .yt-facade::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 13, 26, 0.7), rgba(6, 13, 26, 0.15));
+    }
+
+    .play-badge {
+      position: relative;
+      z-index: 2;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      box-shadow: 0 0 22px var(--gold-glow);
+      transition: transform 0.2s ease;
+    }
+
+    .yt-facade:hover .play-badge {
+      transform: scale(1.1);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">Drip Drip Ooray</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="music.html">Music</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="vlog.html" class="active">Vlog</a></li>
+          <li><a href="podcast.html">Podcast</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="https://deeznuzz.com" class="pill-deeznuzz" target="_blank" rel="noopener">Deeznuzz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="motto-tag">Now Is Never Forever</div>
+    <h1>Drip Drip Ooray Vlog</h1>
+    <div class="intro-card">
+      <p>
+        We are all spinning on a giant mossy rock hurtling through infinite space, so you might as well step outside and touch some grass while the lease is still active. This is my field log—just a human hanging out in nature, trading screen glare for sunlight, cracking jokes with the trees, and soaking up every weird, golden minute on Earth. <em>Now is never forever</em>—so breathe deep, laugh loud, and enjoy the scenery while we’re here.
+      </p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Drops (46)</button>
+      <button class="filter-btn" data-filter="shorts">Shorts (43)</button>
+      <button class="filter-btn" data-filter="wide">Widescreen Cuts (3)</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Vertical Shorts Section First -->
+    <div id="shorts-section">
+      <h2 class="section-heading">The Shorts Feed <span>9:16</span></h2>
+      <div class="shorts-grid" id="shorts-grid"></div>
+    </div>
+
+    <!-- Widescreen Section -->
+    <div id="wide-section">
+      <h2 class="section-heading">Featured Cuts <span>16:9</span></h2>
+      <div class="wide-grid" id="wide-grid"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>NOW IS NEVER FOREVER</strong> &bull; &copy; 2026 Drip Drip Ooray. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Priority top 5 Shorts + deduplicated archive
+    const shortVideos = [
+      "yK52_6JiROo", "WFty1oL-7BQ", "nSfc9vJ4Zfc", "IDdLPRW_to8", "icWEd_rq520",
+      "cnjSm3vhOjc", "cVmP3IKhj2w", "2qgYG-j9rQ4", "ke9a8b1gSMo", "D890nOj6DV4",
+      "Pj_y0mjWb6k", "05xD3NJRCto", "2ggYG-j9rQ4", "c0EpRQrPDQ",  "EMgaBLMFdIc",
+      "TW2M5qp-4Tw", "KIVFr65w6EI", "AdXqRQiMT6A", "Hb_ZomVrCUY", "3mMjWssAsTo",
+      "zRfdFG0kuH0", "gxrGYmbTQQ",  "EvEdyTThzNg", "OEbUnNsvV24", "syKepUEDaww",
+      "UKNWT_VftJU", "Fwfl_52Eecg", "HX43YN8e7WI", "eqdqya6MfDc", "3adAv5u2CXU",
+      "CJqEXJjfOk0", "6nDDPPPHi-I", "vM8Zkas82mo", "muHDBGTYVdU", "-wYpQOYFSuU",
+      "cFXucGea7f8", "VzXK-wTWm0k", "MiCexOPx_4E", "nplQW09h-Cs", "oyxiVyCFNrw",
+      "4v2CH3G1FFw", "GFoDAq39MSs", "ywY1L8KnFuU", "MfjGPygJ4cU", "XcSNkubLVVU"
+    ];
+
+    // Deduplicated Widescreen Videos
+    const wideVideos = [
+      "EKojzLiMBAI",
+      "P2D-pItMPMA",
+      "Wn1GIWN7z9c"
+    ];
+
+    // Ensure strict uniqueness in case of duplicates
+    const uniqueShorts = [...new Set(shortVideos)];
+    const uniqueWide = [...new Set(wideVideos)];
+
+    // Update button counts dynamically
+    document.querySelector('[data-filter="all"]').textContent = `All Drops (${uniqueShorts.length + uniqueWide.length})`;
+    document.querySelector('[data-filter="shorts"]').textContent = `Shorts (${uniqueShorts.length})`;
+    document.querySelector('[data-filter="wide"]').textContent = `Widescreen Cuts (${uniqueWide.length})`;
+
+    function buildCard(id, type) {
+      const card = document.createElement("div");
+      card.className = "video-card";
+
+      const wrap = document.createElement("div");
+      wrap.className = `embed-wrap ${type}`;
+
+      const facade = document.createElement("div");
+      facade.className = "yt-facade";
+      facade.style.backgroundImage = `url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')`;
+      facade.setAttribute("aria-label", "Play video");
+      facade.innerHTML = `<div class="play-badge">&#9654;</div>`;
+
+      facade.addEventListener("click", () => {
+        wrap.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0"
+            title="Drip Drip Ooray Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        `;
+      });
+
+      wrap.appendChild(facade);
+      card.appendChild(wrap);
+      return card;
+    }
+
+    const wideGrid = document.getElementById("wide-grid");
+    const shortsGrid = document.getElementById("shorts-grid");
+
+    uniqueShorts.forEach(id => shortsGrid.appendChild(buildCard(id, "vertical")));
+    uniqueWide.forEach(id => wideGrid.appendChild(buildCard(id, "wide")));
+
+    // Filter Tab Logic
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const wideSection = document.getElementById("wide-section");
+    const shortsSection = document.getElementById("shorts-section");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const mode = btn.dataset.filter;
+        if (mode === "all") {
+          wideSection.classList.remove("hidden");
+          shortsSection.classList.remove("hidden");
+        } else if (mode === "shorts") {
+          wideSection.classList.add("hidden");
+          shortsSection.classList.remove("hidden");
+        } else if (mode === "wide") {
+          wideSection.classList.remove("hidden");
+          shortsSection.classList.add("hidden");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
