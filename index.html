@@ -10,6 +10,59 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
+    .home-hero-banner {
+      max-width: 1240px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .home-hero-frame {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 212, 0, 0.35);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      background: #040915;
+    }
+
+    .home-hero-frame img {
+      display: block;
+      width: 100%;
+      height: clamp(280px, 52vw, 580px);
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .home-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(4, 9, 21, 0.78) 0%, rgba(4, 9, 21, 0.25) 45%, rgba(4, 9, 21, 0.1) 100%),
+                  linear-gradient(180deg, rgba(4, 9, 21, 0) 55%, rgba(4, 9, 21, 0.86) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+    }
+
+    .home-hero-overlay .hero-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--yellow-drip, #FFD400);
+      margin-bottom: 0.45rem;
+    }
+
+    .home-hero-overlay .hero-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 1rem;
+      max-width: 520px;
+      line-height: 1.15;
+    }
+
     .home-intro-section {
       max-width: 1240px;
       margin: 2rem auto 0;
@@ -192,6 +245,21 @@
       </nav>
     </div>
   </header>
+
+  <!-- Hero Banner -->
+  <section class="home-hero-banner">
+    <div class="home-hero-frame">
+      <img src="hero.jpg" alt="Drip Drip Ooray — Liquid Gold &amp; Wet Navy Hero" />
+      <div class="home-hero-overlay">
+        <span class="hero-tag">DRIP DRIP OORAY // NOW IS NEVER FOREVER</span>
+        <p class="hero-sub">Stealth, Sound, Streetwear &amp; Cosmic Lore.</p>
+        <div class="home-nav-actions" style="margin-top:0;">
+          <a href="store.html" class="btn-drip">Shop the Store</a>
+          <a href="camotoez.html" class="btn-wet-outline">CamoToez</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Funny, Poetic, Inspirational SEO Intro + Website Overview -->
   <section class="home-intro-section">
