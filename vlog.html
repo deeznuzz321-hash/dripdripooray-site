@@ -1,458 +1,362 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vlog &amp; Shorts | Drip Drip Ooray</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>Vlog &amp; Field Notes | Drip Drip Ooray</title>
+  <meta name="description" content="Drip Drip Ooray Vlog Archive — 55 raw vlogs, Florida wildlife encounters, BaddJuu martial arts, dance clips, and late-night stories." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy-deep: #060d1a;
-      --navy-card: #0c182e;
-      --navy-glass: rgba(6, 13, 26, 0.85);
-      --gold: #f5c518;
-      --gold-glow: rgba(245, 197, 24, 0.28);
-      --text-main: #f4f6fa;
-      --text-muted: #9aa8c2;
-      --border-subtle: rgba(245, 197, 24, 0.22);
+      --wet-navy: #060d1b;
+      --navy-card: #0c172c;
+      --navy-elevated: #12213d;
+      --liquid-gold: #d4af37;
+      --liquid-gold-bright: #f5d061;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      background-color: var(--navy-deep);
-      background-image: radial-gradient(circle at 50% 0%, #112447 0%, var(--navy-deep) 65%);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wet-navy);
+      color: #f1f5f9;
+      overflow-x: hidden;
     }
-
-    /* Sticky Wet-Glass Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: var(--navy-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 55%, #b8891b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+    .navy-panel {
+      background: linear-gradient(180deg, rgba(12, 23, 44, 0.96) 0%, rgba(8, 16, 32, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.2);
     }
-
-    .brand {
-      font-size: 1.25rem;
+    .filter-pill.active {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 100%);
+      color: #060d1b;
+      border-color: #f5d061;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      text-decoration: none;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.25rem;
-    }
-
-    nav a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: var(--gold);
-    }
-
-    .pill-deeznuzz {
-      background: var(--gold);
-      color: var(--navy-deep) !important;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      box-shadow: 0 0 14px var(--gold-glow);
-    }
-
-    .pill-deeznuzz:hover {
-      background: #ffe066;
-    }
-
-    /* Hero Section */
-    .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 2rem;
-      text-align: center;
-    }
-
-    .motto-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      margin-bottom: 0.6rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .intro-card {
-      max-width: 720px;
-      margin: 0 auto 2rem;
-      padding: 1.4rem 1.75rem;
-      background: rgba(12, 24, 46, 0.75);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .intro-card p {
-      color: var(--text-main);
-      font-size: 1.05rem;
-      line-height: 1.75;
-    }
-
-    .intro-card em {
-      color: var(--gold);
-      font-style: italic;
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      justify-content: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-
-    .filter-btn {
-      background: var(--navy-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      padding: 0.5rem 1.2rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: var(--gold);
-      color: var(--navy-deep);
-      border-color: var(--gold);
-      box-shadow: 0 0 16px var(--gold-glow);
-    }
-
-    /* Sections & Grids */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem 4rem;
-    }
-
-    .section-heading {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin: 2rem 0 1.25rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .section-heading span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* 16:9 Widescreen Grid */
-    .wide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    /* 9:16 Vertical Shorts Grid */
-    .shorts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .video-card {
-      background: var(--navy-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-
-    .embed-wrap {
-      position: relative;
-      width: 100%;
-      background: #030710;
-    }
-
-    .embed-wrap.wide {
-      aspect-ratio: 16 / 9;
-    }
-
-    .embed-wrap.vertical {
-      aspect-ratio: 9 / 16;
-    }
-
-    .embed-wrap iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Lite Thumbnail Facade (Fast Loading) */
-    .yt-facade {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .yt-facade::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(6, 13, 26, 0.7), rgba(6, 13, 26, 0.15));
-    }
-
-    .play-badge {
-      position: relative;
-      z-index: 2;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--navy-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      font-weight: 900;
-      box-shadow: 0 0 22px var(--gold-glow);
-      transition: transform 0.2s ease;
-    }
-
-    .yt-facade:hover .play-badge {
-      transform: scale(1.1);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      border-top: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    footer strong {
-      color: var(--gold);
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
 
-  <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand">Drip Drip Ooray</a>
-      <nav>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="store.html">Store</a></li>
-          <li><a href="music.html">Music</a></li>
-          <li><a href="media.html">Media</a></li>
-          <li><a href="vlog.html" class="active">Vlog</a></li>
-          <li><a href="podcast.html">Podcast</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="https://deeznuzz.com" class="pill-deeznuzz" target="_blank" rel="noopener">Deeznuzz</a></li>
-        </ul>
+  <!-- Shared Drip Drip Ooray Navigation -->
+  <header class="sticky top-0 z-40 border-b border-amber-400/20 bg-[#060d1b]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-2.5 text-left">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-amber-400/40 bg-[#0c172c] text-sm font-black tracking-tighter text-amber-300">DD</span>
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-[0.2em] text-amber-300/90">Drip Drip Ooray</span>
+          <span class="block text-sm font-extrabold tracking-tight text-white">VLOG &amp; FIELD NOTES</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-4 text-sm font-medium text-slate-300 md:flex lg:gap-5">
+        <a href="index.html" class="transition hover:text-amber-300">Home</a>
+        <a href="store.html" class="transition hover:text-amber-300">Store</a>
+        <a href="music.html" class="transition hover:text-amber-300">Music</a>
+        <a href="media.html" class="transition hover:text-amber-300">Media</a>
+        <a href="podcast.html" class="transition hover:text-amber-300">Podcast</a>
+        <a href="about.html" class="transition hover:text-amber-300">About</a>
+        <a href="deeznuzz.html" class="rounded-full border border-amber-400/35 bg-[#0c172c] px-3 py-1 text-xs font-bold text-amber-300 transition hover:border-amber-300">Deeznuzz</a>
+        <a href="camotoez.html" class="transition hover:text-amber-300">Camotoez</a>
+        <a href="vlog.html" class="font-bold text-amber-300 underline decoration-amber-400/70 underline-offset-4">Vlog</a>
       </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="inline-flex items-center justify-center rounded-lg border border-amber-400/30 bg-[#0c172c] p-2 text-amber-300 md:hidden">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-amber-400/15 bg-[#0a1428] px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium text-slate-200">
+        <a href="index.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Home</a>
+        <a href="store.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Store</a>
+        <a href="music.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Music</a>
+        <a href="media.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Media</a>
+        <a href="podcast.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Podcast</a>
+        <a href="about.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">About</a>
+        <a href="deeznuzz.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Deeznuzz</a>
+        <a href="camotoez.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Camotoez</a>
+        <a href="vlog.html" class="mobile-nav-link rounded-lg bg-[#12213d] px-3 py-2 font-bold text-amber-300">Vlog</a>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="motto-tag">Now Is Never Forever</div>
-    <h1>Drip Drip Ooray Vlog</h1>
-    <div class="intro-card">
-      <p>
-        We are all spinning on a giant mossy rock hurtling through infinite space, so you might as well step outside and touch some grass while the lease is still active. This is my field log—just a human hanging out in nature, trading screen glare for sunlight, cracking jokes with the trees, and soaking up every weird, golden minute on Earth. <em>Now is never forever</em>—so breathe deep, laugh loud, and enjoy the scenery while we’re here.
-      </p>
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+
+    <!-- Hero Banner -->
+    <section class="navy-panel rounded-3xl p-6 sm:p-10">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-300">
+            Dripdripooray.com // Vlog Archive
+          </span>
+          <h1 class="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">
+            <span class="gold-gradient-text">A Little Hood &amp; A Little Hippie</span>
+          </h1>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            Ten years of raw vlogs, Florida wildlife encounters, BaddJuu martial arts, spontaneous dancing, and late-night stories. Tap any video card to play inline or open it directly on YouTube.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="store.html" class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-[#060d1b] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-amber-300 transition hover:border-amber-300 hover:bg-[#12213d]">
+            <span>Visit Merch Store</span>
+            <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="mt-8 flex flex-col gap-4 border-t border-amber-400/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter vlogs by category">
+          <button type="button" class="filter-pill active rounded-full border border-slate-700 bg-[#060d1b] px-4 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-400/60" data-filter="all">All (<span id="count-all">55</span>)</button>
+          <button type="button" class="filter-pill rounded-full border border-slate-700 bg-[#060d1b] px-4 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-400/60" data-filter="stories">Stories &amp; Lore</button>
+          <button type="button" class="filter-pill rounded-full border border-slate-700 bg-[#060d1b] px-4 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-400/60" data-filter="nature">Wildlife &amp; Nature</button>
+          <button type="button" class="filter-pill rounded-full border border-slate-700 bg-[#060d1b] px-4 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-400/60" data-filter="baddjuu">BaddJuu &amp; Dance</button>
+          <button type="button" class="filter-pill rounded-full border border-slate-700 bg-[#060d1b] px-4 py-1.5 text-xs font-bold text-slate-300 transition hover:border-amber-400/60" data-filter="archives">More Clips</button>
+        </div>
+
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+          <input
+            id="vlog-search"
+            type="search"
+            placeholder="Search captions..."
+            class="w-full rounded-full border border-slate-700 bg-[#060d1b] py-2 pl-9 pr-4 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Vlog Grid -->
+    <section id="vlog-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="navy-panel mt-8 hidden rounded-3xl p-10 text-center">
+      <p class="text-base font-bold text-white">No vlogs match that filter or search.</p>
+      <button id="reset-filters" type="button" class="mt-4 rounded-full bg-amber-400 px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-950">Show All Vlogs</button>
     </div>
 
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All Drops (46)</button>
-      <button class="filter-btn" data-filter="shorts">Shorts (43)</button>
-      <button class="filter-btn" data-filter="wide">Widescreen Cuts (3)</button>
-    </div>
-  </section>
-
-  <main class="container">
-    <!-- Vertical Shorts Section First -->
-    <div id="shorts-section">
-      <h2 class="section-heading">The Shorts Feed <span>9:16</span></h2>
-      <div class="shorts-grid" id="shorts-grid"></div>
-    </div>
-
-    <!-- Widescreen Section -->
-    <div id="wide-section">
-      <h2 class="section-heading">Featured Cuts <span>16:9</span></h2>
-      <div class="wide-grid" id="wide-grid"></div>
-    </div>
   </main>
 
-  <footer>
-    <p><strong>NOW IS NEVER FOREVER</strong> &bull; &copy; 2026 Drip Drip Ooray. All rights reserved.</p>
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-amber-400/20 bg-[#050a15] py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:px-6">
+      <div>
+        <span class="font-bold text-amber-300">DRIP DRIP OORAY</span> · <span class="text-slate-200">Now is never forever.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">YouTube</a>
+        <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">The Wat Hut</a>
+        <a href="https://tiktok.com/@errolwaine" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">TikTok</a>
+        <a href="https://instagram.com/dripooray" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">Instagram</a>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // Priority top 5 Shorts + deduplicated archive
-    const shortVideos = [
-      "yK52_6JiROo", "WFty1oL-7BQ", "nSfc9vJ4Zfc", "IDdLPRW_to8", "icWEd_rq520",
-      "cnjSm3vhOjc", "cVmP3IKhj2w", "2qgYG-j9rQ4", "ke9a8b1gSMo", "D890nOj6DV4",
-      "Pj_y0mjWb6k", "05xD3NJRCto", "2ggYG-j9rQ4", "c0EpRQrPDQ",  "EMgaBLMFdIc",
-      "TW2M5qp-4Tw", "KIVFr65w6EI", "AdXqRQiMT6A", "Hb_ZomVrCUY", "3mMjWssAsTo",
-      "zRfdFG0kuH0", "gxrGYmbTQQ",  "EvEdyTThzNg", "OEbUnNsvV24", "syKepUEDaww",
-      "UKNWT_VftJU", "Fwfl_52Eecg", "HX43YN8e7WI", "eqdqya6MfDc", "3adAv5u2CXU",
-      "CJqEXJjfOk0", "6nDDPPPHi-I", "vM8Zkas82mo", "muHDBGTYVdU", "-wYpQOYFSuU",
-      "cFXucGea7f8", "VzXK-wTWm0k", "MiCexOPx_4E", "nplQW09h-Cs", "oyxiVyCFNrw",
-      "4v2CH3G1FFw", "GFoDAq39MSs", "ywY1L8KnFuU", "MfjGPygJ4cU", "XcSNkubLVVU"
-    ];
+    (function () {
+      var VLOGS = [
+        { id: "cVmP3IKhj2w", url: "https://youtube.com/shorts/cVmP3IKhj2w?si=h6XsxDz52VbDKhRK", type: "short", cat: "stories", label: "Post-Coma Epiphany", caption: "In 2014 I woke up in a hospital bed with tubes all the way down my throat after being in a coma for three days. This is what it taught me. This life is all about you, so stay and play. Might as well right. I mean if you already don’t mind losing your life, then you literally have nothing left to lose and that is quite advantageous in a fit of irony. Now you can do whatever you want." },
+        { id: "cnjSm3vhOjc", url: "https://youtube.com/shorts/cnjSm3vhOjc?si=_3oYYv0tzOzrHiwP", type: "short", cat: "baddjuu", label: "Meet BaddJuu", caption: "Allow me to introduce you to one of my favorite Jinns, BaddJuu which is short for Bad Juju who isn’t evil or even bad for that much, People just often fear what they fail to understand and grow to hate what they cannot conquer. Anywho, Sometimes I get bored and so out comes the bowstaff, escrima sticks and nunchucks lol What’s your non fire arm weapon of choice? Let me know in the comments. I want to know." },
+        { id: "ke9a8b1gSMo", url: "https://youtube.com/shorts/ke9a8b1gSMo?si=ab-sz-UnaquDNpFn", type: "short", cat: "baddjuu", label: "Dance Cheat Code", caption: "Dancing makes me happy and that’s my main cheat code for my past self which kind of goes back to the post coma epiphany. I would advise to always dance if the music comes on. Have fun. Life is short. #TeamYou" },
+        { id: "P2D-pItMPMA", url: "https://youtu.be/P2D-pItMPMA?si=y9ENwOgOtkbEJrvM", type: "wide", cat: "baddjuu", label: "Return of BaddJuu", caption: "This is actually the official return of BaddJuu. No nunchucks this time, Just the bo staff. My childhood favorite. Donatello." },
+        { id: "2ggYG-j9rQ4", url: "https://youtube.com/shorts/2ggYG-j9rQ4?si=JnKFCCEWLzRZnFg9", type: "short", cat: "nature", label: "Unbothered Raccoon", caption: "An unbothered raccoon just wondering around. Which is fine I guess since they’re Diurnal, I think what it’s called. Let me know in the comments." },
+        { id: "WFty1oL-7BQ", url: "https://youtube.com/shorts/WFty1oL-7BQ?si=_MIF3UYb_oKwhoN-", type: "short", cat: "stories", label: "Birthday Morning Story", caption: "This was a fun morning. It was my birthday and apparently I walked in front of one of two flock cameras that are twenty feet apart for some reason around the corner and I was vlogging as I always do but twice someone fitting my description was reported to be waiving a gun. This is the second time that week which if you notice that the two incidents happened directly across the street from each other. Also why in the first video, I was kind of surrounded. O well lol." },
+        { id: "D890nOj6DV4", url: "https://youtube.com/shorts/D890nOj6DV4?si=byytxpxZkSG7BESi", type: "short", cat: "nature", label: "Two Barred Owls", caption: "This day I was lucky enough to come across not one but TWO owls. Barred owls I think that's what they’re called. I have maybe ten owl videos maybe, some in the day and some in the night." },
+        { id: "Pj_y0mjWb6k", url: "https://youtube.com/shorts/Pj_y0mjWb6k?si=X8yGIjzkZIbxX-du", type: "short", cat: "nature", label: "Polk County Gator", caption: "An adorable alligator just chillin’ as one does. I think I made it a little nervous lol Welcome to Polk County Florida Y'all. And yes, Bacardi and Natty Daddy is definitely assisting me on my adventures, naturally. Turn up." },
+        { id: "05xD3NJRCto", url: "https://youtube.com/shorts/05xD3NJRCto?si=_Y4nywfi64cCGbbx", type: "short", cat: "stories", label: "Midnight Woods & Green Eyes", caption: "Me walking by the woods at midnight while listening to a UFO podcast and I seen what looked like green eyes floating maybe about 20 feet into the woods from the sidewalk. Now what kind of paranormal investigator would I be if I passed that up. However I did break my own rule which is, if ever caught up in your own personal horror movie. Do yourself a favor and leave the light off unless you really got a hankering for some good ol fashion face to face nightmare fuel and lo and behold, I was not disappointed. Comment if you knew what it was going to be. I wasn't expecting that." },
+        { id: "Wn1GIWN7z9c", url: "https://youtu.be/Wn1GIWN7z9c?si=hlv6aGsZRljUFO25", type: "wide", cat: "baddjuu", label: "Jersey Club Afro Beats", caption: "Just dancing to some jersey club style afro beats. It cheers me up." },
+        { id: "c0EpR_QrPDQ", url: "https://youtube.com/shorts/c0EpR_QrPDQ?si=uCszqz-IrJDI16SS", type: "short", cat: "archives", label: "Vlog Clip #11", caption: "" },
+        { id: "EMgaBLMFdIc", url: "https://youtube.com/shorts/EMgaBLMFdIc?si=1qjy-gnm2BRVyTIr", type: "short", cat: "archives", label: "Vlog Clip #12", caption: "" },
+        { id: "TW2M5qp-4Tw", url: "https://youtube.com/shorts/TW2M5qp-4Tw?si=ARiuYTaonUBo_tmv", type: "short", cat: "nature", label: "Indialantic Dolphriends", caption: "My Dolphriends over at the Indialantic River and Lagoon near Melbourne Florida. I miss them. Especially “KissyAir”." },
+        { id: "KIVFr65w6EI", url: "https://youtube.com/shorts/KIVFr65w6EI?si=ZSA2cH8UaQ2UkgzL", type: "short", cat: "stories", label: "Still Love That Song", caption: "I still love that song despite Nicki and I calling it quits and going our separate ways and I wish her the best. It was fun while it lasted right?" },
+        { id: "Hb_ZomVrCUY", url: "https://youtube.com/shorts/Hb_ZomVrCUY?si=ztrYpVzv9JDmWsS_", type: "short", cat: "stories", label: "Glass Half Empty or Full", caption: "Is the glass half empty or is it half full. I knocked that timeless mind bind one morning before breakfast LOL let me know what you all think in the comments. It helps the channel a ton and I appreciate that." },
+        { id: "3mMjWssAsTo", url: "https://youtube.com/shorts/3mMjWssAsTo?si=MSDeyxOO-1ThPURc", type: "short", cat: "archives", label: "Vlog Clip #16", caption: "" },
+        { id: "zRfdFG0kuH0", url: "https://youtube.com/shorts/zRfdFG0kuH0?si=HX-ELk9InG4Atfp5", type: "short", cat: "stories", label: "Gots to Be More Careful", caption: "Gots to be more careful. Nobody makes it alive anyways, right?" },
+        { id: "_gxrGYmbTQQ", url: "https://youtube.com/shorts/_gxrGYmbTQQ?si=2LvoFiosk3gL870M", type: "short", cat: "archives", label: "Vlog Clip #18", caption: "" },
+        { id: "EvEdyTThzNg", url: "https://youtube.com/shorts/EvEdyTThzNg?si=lbQwfezlM09OwNtE", type: "short", cat: "archives", label: "Vlog Clip #19", caption: "" },
+        { id: "OEbUnNsvV24", url: "https://youtube.com/shorts/OEbUnNsvV24?si=epq4zPKFRUl24ZKq", type: "short", cat: "stories", label: "R.I.P. Crispers", caption: "R.i.p. Crispers You will be greatly missed." },
+        { id: "syKepUEDaww", url: "https://youtube.com/shorts/syKepUEDaww?si=3UPDzVJOCwPf7G3V", type: "short", cat: "nature", label: "Spidey Senses", caption: "Crazy how I called that right? Spidey senses." },
+        { id: "UKNwT_VftJU", url: "https://youtube.com/shorts/UKNwT_VftJU?si=8jJbMGExScvLXEGF", type: "short", cat: "nature", label: "Waving Spider", caption: "That spider came right out and waved at me and you all seen it." },
+        { id: "EMgaBLMFdIc", url: "https://youtube.com/shorts/EMgaBLMFdIc?si=gmcNL8h76PQmmX_t", type: "short", cat: "nature", label: "Lizard Rescue", caption: "I saved a lizard because I’m a hero. It was absolutely terrified. Look at the heart beat." },
+        { id: "FwfI_52Eecg", url: "https://youtube.com/shorts/FwfI_52Eecg?si=ST993_U_gOyxJoqS", type: "short", cat: "nature", label: "Singing to Dolphins", caption: "Another clip of the dolphins in case you couldn’t tell what song I was singing. I guess you can call it that. The dolphins liked it I imagine but it’s “Rozes” by Chainsmokers." },
+        { id: "HX43YN8e7WI", url: "https://youtube.com/shorts/HX43YN8e7WI?si=rluue3vuiOeQNUpb", type: "short", cat: "nature", label: "Night Owl", caption: "Another owl, this time at night." },
+        { id: "eqdqya6MfDc", url: "https://youtube.com/shorts/eqdqya6MfDc?si=De5SIwAXIPrg9ab0", type: "short", cat: "nature", label: "Reptilian Guard Fight", caption: "A pretty epic fight between the reptilian guard." },
+        { id: "3adAv5u2CXU", url: "https://youtube.com/shorts/3adAv5u2CXU?si=5Q02BmMtRpr4tGqr", type: "short", cat: "nature", label: "The Reptilian Guard", caption: "And now you know why I call them the reptilian guard." },
+        { id: "CJqEXJjfOk0", url: "https://youtube.com/shorts/CJqEXJjfOk0?si=xs9eJgIPJo3Wjqeo", type: "short", cat: "nature", label: "Missing Falcon?", caption: "Is anyone missing a falcon?" },
+        { id: "6nDDPPPHi-I", url: "https://youtube.com/shorts/6nDDPPPHi-I?si=txdtENYmFbVmC1Xi", type: "short", cat: "nature", label: "Meet the Whoodinis", caption: "Meet the Whoodinis, my seasonal neighbors." },
+        { id: "vM8Zkas82mo", url: "https://youtube.com/shorts/vM8Zkas82mo?si=6i2lGXMCGng5Slql", type: "short", cat: "stories", label: "Fourth of July Boom", caption: "Funny enough this happened on the fourth of July. I had just came outside and heard a boom that made the day's TNT appear to whisper. Party in the U.S.A." },
+        { id: "muHDBGTYVdU", url: "https://youtube.com/shorts/muHDBGTYVdU?si=jOQzBCEYyRqS8XWC", type: "short", cat: "nature", label: "Fast Little Buddy", caption: "Little buddy is fast. The flies don’t even really stand a chance, probably doesn't help that I lure the flies with beer." },
+        { id: "-wYpQOYFSuU", url: "https://youtube.com/shorts/-wYpQOYFSuU?si=4RfJoZEDxLdZNzqQ", type: "short", cat: "stories", label: "Open Road Vibes", caption: "The closest I will ever get to operating a motor vehicle on the open road and I think you know why. I’m okay with that though." },
+        { id: "cFXucGea7f8", url: "https://youtube.com/shorts/cFXucGea7f8?si=cLt2n7tFBvFplAWI", type: "short", cat: "baddjuu", label: "The Last Dragon", caption: "So apparently I am the last dragon. Pretty cool indeed." },
+        { id: "VzXK-wTWm0k", url: "https://youtube.com/shorts/VzXK-wTWm0k?si=Fo6O4uKqEYkksM3F", type: "short", cat: "stories", label: "Halloweenie Spooky Season", caption: "When I get bored and it’s already Halloweenie spooky season." },
+        { id: "MiCexOPx_4E", url: "https://youtube.com/shorts/MiCexOPx_4E?si=F8jeab1GbqlXfyF8", type: "short", cat: "stories", label: "Tips For Hunting Monsters", caption: "It’s actually called “Tips For Hunting Monsters.” S/o to MoonManifesta and Froggy in the land down unda mate." },
+        { id: "mIIrYZg8Ai4", url: "https://youtube.com/shorts/mIIrYZg8Ai4?si=QThUE3q8Y4geB4fX", type: "short", cat: "stories", label: "#BeLikeBeethoven", caption: "People call me crazy but It doesn’t bother me too much. #BeLikeBeethoven My friends." },
+        { id: "nplQW09h-Cs", url: "https://youtube.com/shorts/nplQW09h-Cs?si=h9WO2TYqMLF9eTna", type: "short", cat: "baddjuu", label: "Rain Dance", caption: "Rain dance, How could I not?" },
+        { id: "oyxiVyCFNrw", url: "https://youtube.com/shorts/oyxiVyCFNrw?si=BRel1buewYsLCq8O", type: "short", cat: "nature", label: "Mystery Apparition", caption: "Anybody have any clue what kind of abomination might this apparition be exactly?" },
+        { id: "4v2CH3G1FFw", url: "https://youtube.com/shorts/4v2CH3G1FFw?si=WJaGXYcrjz5PwMck", type: "short", cat: "nature", label: "Lightning Storm", caption: "I really do love a good lightning storm. Don’t you?" },
+        { id: "GFoDAq39MSs", url: "https://youtube.com/shorts/GFoDAq39MSs?si=KCGppPOsOShHPbIl", type: "short", cat: "nature", label: "FeralAero Rescue", caption: "One day I was walking to the beach and I heard what sounded like what I can only describe as a bird scream. FeralAero to the rescue. Not all heroes wear capes, some just wear Chuck Taylors." },
+        { id: "ywY1L8KnFuU", url: "https://youtube.com/shorts/ywY1L8KnFuU?si=9F9Ps9Ld3mx9I-7x", type: "short", cat: "stories", label: "Language Game", caption: "This is a fun language game I made up. I don’t have anyone to play it with though unfortunately." },
+        { id: "nSfc9vJ4Zfc", url: "https://youtube.com/shorts/nSfc9vJ4Zfc?si=CbBoLEYXKEHC-NWZ", type: "short", cat: "nature", label: "Cicada in the Woods", caption: "I was just chillin’ and enjoying some herbs in the woods and a cicada joined me. Felt comfortable enough with me to grow some wings or maybe it was the chronic. I was honored either way." },
+        { id: "IDdLPRW_to8", url: "https://youtube.com/shorts/IDdLPRW_to8?si=FVWHssQHmk4YA4bg", type: "short", cat: "nature", label: "Lake Hollingsworth Dinosaurs", caption: "More dinosaurs doing their thing over at the world famous Lake Hollingsworth." },
+        { id: "p52vPh2ZBeE", url: "https://youtube.com/shorts/p52vPh2ZBeE?si=q_uOqAdkF4NewVZ4", type: "short", cat: "archives", label: "Vlog Clip #44", caption: "" },
+        { id: "iVx1CBqoqww", url: "https://youtube.com/shorts/iVx1CBqoqww?si=OaGSjcJFmnriLkuo", type: "short", cat: "archives", label: "Vlog Clip #45", caption: "" },
+        { id: "icWEd_rq520", url: "https://youtube.com/shorts/icWEd_rq520?si=7_r-f0gdbHYoEtjN", type: "short", cat: "nature", label: "Momma Possum & Kids", caption: "A Momma possum just pulled up with all her bad ass kids. Just kidding, they’re all very sweet." },
+        { id: "MfjGPygJ4cU", url: "https://youtube.com/shorts/MfjGPygJ4cU?si=eT74NUA1DdanUjwx", type: "short", cat: "nature", label: "Wild Hogs", caption: "First time I’ve seen wild hogs around these parts. My dad would have had a freezer full of pork by night's end. I’m not that gangster at all. I’m good on the murdering of things. Not really my thing." },
+        { id: "XcSNkubLVVU", url: "https://youtube.com/shorts/XcSNkubLVVU?si=Wpy_kNN93iY2P_hL", type: "short", cat: "nature", label: "Fear the Mothman!", caption: "Whoever said Mothman was a sand hill crane needs to pass me their dutchy on the left hand side. Fear the mothman!" },
+        { id: "itlkrOBNXNM", url: "https://youtube.com/shorts/itlkrOBNXNM?si=adDWDhl2ey-ejuTL", type: "short", cat: "archives", label: "Vlog Clip #49", caption: "" },
+        { id: "akcW3HJ-D7A", url: "https://youtube.com/shorts/akcW3HJ-D7A?si=ruc1pkwRuJzYKokI", type: "short", cat: "archives", label: "Vlog Clip #50", caption: "" },
+        { id: "IhF7VE0qNBs", url: "https://youtube.com/shorts/IhF7VE0qNBs?si=DiWwK7_-4Xc941PV", type: "short", cat: "nature", label: "Otter Sighting", caption: "First and only time I've ever came across an otter. Nice." },
+        { id: "PdIKNIupj48", url: "https://youtube.com/shorts/PdIKNIupj48?si=J1USx2noaDLvJ_fN", type: "short", cat: "archives", label: "Vlog Clip #52", caption: "" },
+        { id: "X0JE8arH-Kc", url: "https://youtube.com/shorts/X0JE8arH-Kc?si=IT9lrAgB8V3fwdyN", type: "short", cat: "archives", label: "Vlog Clip #53", caption: "" },
+        { id: "yHg6EeTwRlo", url: "https://youtube.com/shorts/yHg6EeTwRlo?si=8KCAEBjd8HyzXgUf", type: "short", cat: "nature", label: "The Cicada Killer", caption: "Now we seen the cicada, this is the cicada killer I found in the same area and after I noticed it dive bombing its burrow, I just stuck my phone at the entrance to see what it would do. And there you have it folks. Until next time, Like share, comment, subscribe, Stop at one of our merch stores and grab some of that. I design them all myself. Y'all take care and be kind to one another, especially yourself. Peace." },
+        { id: "mIIrYZg8Ai4", url: "https://youtube.com/shorts/mIIrYZg8Ai4?si=oCUvhZ2y4SkeVfHa", type: "short", cat: "stories", label: "Little Hood & Little Hippie", caption: "I have a lot more nature vids I been collecting on different YouTube accounts over the past ten years. I’m a little hood and a little hippie. That’s my truth." }
+      ];
 
-    // Deduplicated Widescreen Videos
-    const wideVideos = [
-      "EKojzLiMBAI",
-      "P2D-pItMPMA",
-      "Wn1GIWN7z9c"
-    ];
+      var grid = document.getElementById('vlog-grid');
+      var emptyState = document.getElementById('empty-state');
+      var searchInput = document.getElementById('vlog-search');
+      var resetBtn = document.getElementById('reset-filters');
+      var activeFilter = 'all';
+      var searchQuery = '';
 
-    // Ensure strict uniqueness in case of duplicates
-    const uniqueShorts = [...new Set(shortVideos)];
-    const uniqueWide = [...new Set(wideVideos)];
+      // Mobile menu
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
 
-    // Update button counts dynamically
-    document.querySelector('[data-filter="all"]').textContent = `All Drops (${uniqueShorts.length + uniqueWide.length})`;
-    document.querySelector('[data-filter="shorts"]').textContent = `Shorts (${uniqueShorts.length})`;
-    document.querySelector('[data-filter="wide"]').textContent = `Widescreen Cuts (${uniqueWide.length})`;
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
 
-    function buildCard(id, type) {
-      const card = document.createElement("div");
-      card.className = "video-card";
+      function renderGrid() {
+        if (!grid) return;
+        var filtered = VLOGS.filter(function (v) {
+          var matchesCat = activeFilter === 'all' || v.cat === activeFilter;
+          var q = searchQuery.trim().toLowerCase();
+          var matchesText = !q || v.caption.toLowerCase().indexOf(q) !== -1 || v.label.toLowerCase().indexOf(q) !== -1;
+          return matchesCat && matchesText;
+        });
 
-      const wrap = document.createElement("div");
-      wrap.className = `embed-wrap ${type}`;
-
-      const facade = document.createElement("div");
-      facade.className = "yt-facade";
-      facade.style.backgroundImage = `url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')`;
-      facade.setAttribute("aria-label", "Play video");
-      facade.innerHTML = `<div class="play-badge">&#9654;</div>`;
-
-      facade.addEventListener("click", () => {
-        wrap.innerHTML = `
-          <iframe
-            src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0"
-            title="Drip Drip Ooray Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        `;
-      });
-
-      wrap.appendChild(facade);
-      card.appendChild(wrap);
-      return card;
-    }
-
-    const wideGrid = document.getElementById("wide-grid");
-    const shortsGrid = document.getElementById("shorts-grid");
-
-    uniqueShorts.forEach(id => shortsGrid.appendChild(buildCard(id, "vertical")));
-    uniqueWide.forEach(id => wideGrid.appendChild(buildCard(id, "wide")));
-
-    // Filter Tab Logic
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const wideSection = document.getElementById("wide-section");
-    const shortsSection = document.getElementById("shorts-section");
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        const mode = btn.dataset.filter;
-        if (mode === "all") {
-          wideSection.classList.remove("hidden");
-          shortsSection.classList.remove("hidden");
-        } else if (mode === "shorts") {
-          wideSection.classList.add("hidden");
-          shortsSection.classList.remove("hidden");
-        } else if (mode === "wide") {
-          wideSection.classList.remove("hidden");
-          shortsSection.classList.add("hidden");
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          if (emptyState) emptyState.classList.remove('hidden');
+          return;
         }
+        if (emptyState) emptyState.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(function (v) {
+          var aspectClass = v.type === 'wide' ? 'aspect-video' : 'aspect-[9/16] max-h-[420px]';
+          var thumbUrl = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+          var captionHtml = v.caption
+            ? '<p class="mt-2 text-sm leading-relaxed text-slate-300">' + escapeHtml(v.caption) + '</p>'
+            : '<p class="mt-2 text-xs italic text-slate-500">From the Drip Drip Ooray video vault.</p>';
+
+          return (
+            '<article class="navy-panel flex flex-col justify-between overflow-hidden rounded-3xl p-4 transition hover:border-amber-400/50">' +
+              '<div>' +
+                '<div class="video-slot relative w-full overflow-hidden rounded-2xl border border-amber-400/20 bg-black ' + aspectClass + '" data-video-id="' + v.id + '" data-title="' + escapeHtml(v.label) + '">' +
+                  '<button type="button" class="play-trigger group relative flex h-full w-full items-center justify-center bg-slate-950 text-left">' +
+                    '<img src="' + thumbUrl + '" alt="' + escapeHtml(v.label) + '" loading="lazy" class="h-full w-full object-cover opacity-85 transition duration-300 group-hover:scale-105 group-hover:opacity-100" />' +
+                    '<span class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></span>' +
+                    '<span class="absolute flex h-14 w-14 items-center justify-center rounded-full bg-amber-400 text-slate-950 shadow-xl transition group-hover:scale-110">' +
+                      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>' +
+                    '</span>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="mt-4 px-1">' +
+                  '<span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-400">' + escapeHtml(v.label) + '</span>' +
+                  captionHtml +
+                '</div>' +
+              '</div>' +
+              '<div class="mt-4 flex items-center justify-between border-t border-amber-400/15 px-1 pt-3 text-xs">' +
+                '<button type="button" class="inline-play-btn font-bold text-slate-300 hover:text-amber-300">Play Inline</button>' +
+                '<a href="' + v.url + '" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-300 hover:underline">Watch on YouTube &rarr;</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      // Event delegation for click-to-play iframe swap
+      if (grid) {
+        grid.addEventListener('click', function (e) {
+          var trigger = e.target.closest('.play-trigger') || e.target.closest('.inline-play-btn');
+          if (!trigger) return;
+          var card = trigger.closest('article');
+          if (!card) return;
+          var slot = card.querySelector('.video-slot');
+          if (!slot || slot.querySelector('iframe')) return;
+          var vid = slot.getAttribute('data-video-id');
+          var title = slot.getAttribute('data-title') || 'Vlog video';
+          slot.innerHTML =
+            '<iframe class="h-full w-full border-0" src="https://www.youtube.com/embed/' +
+            vid +
+            '?autoplay=1" title="' +
+            escapeHtml(title) +
+            '" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        });
+      }
+
+      document.querySelectorAll('.filter-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-pill').forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          renderGrid();
+        });
       });
-    });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          searchQuery = searchInput.value || '';
+          renderGrid();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          activeFilter = 'all';
+          searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          document.querySelectorAll('.filter-pill').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+          });
+          renderGrid();
+        });
+      }
+
+      var countAll = document.getElementById('count-all');
+      if (countAll) countAll.textContent = String(VLOGS.length);
+      renderGrid();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    })();
   </script>
 </body>
 </html>
