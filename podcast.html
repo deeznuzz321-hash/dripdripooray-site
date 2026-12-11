@@ -1,629 +1,304 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The W.A.T.H.U.T. Podcast | Drip Drip Ooray</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="shortcut icon" href="favicon.ico" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="The W.A.T.H.U.T. Podcast (What Are These Humans Up To?) — Official theme song and the origin story of The Montauk Mutations &amp; Rat Cat Racket." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      border-bottom: 1px solid rgba(255, 212, 0, 0.18);
-      padding-bottom: 0.65rem;
-      margin: 2.5rem 0 1.35rem;
-      flex-wrap: wrap;
+    :root {
+      --wet-navy: #060d1b;
+      --navy-card: #0c172c;
+      --navy-elevated: #12213d;
+      --liquid-gold: #d4af37;
+      --liquid-gold-bright: #f5d061;
     }
-
-    .section-head h2 {
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wet-navy);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .serif-display {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2rem;
-      font-weight: 600;
-      margin: 0;
-      color: var(--text-main);
     }
-
-    .section-head span {
-      font-size: 0.85rem;
-      color: var(--yellow-drip);
-      font-weight: 600;
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 55%, #b8891b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
-    /* Single-Player Stage */
-    .stage-panel {
-      background: radial-gradient(circle at 50% 0%, rgba(255, 212, 0, 0.16) 0%, var(--navy-glass) 65%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-wet);
-      border-radius: 22px;
-      padding: 1.5rem;
-      margin-bottom: 3rem;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    .gold-btn {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 100%);
+      color: #060d1b;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-
-    .stage-player {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 520px;
-      background: #02050C;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 1.15rem;
-      border: 1px solid rgba(255, 212, 0, 0.25);
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px -6px rgba(212, 175, 55, 0.45);
+      filter: brightness(1.05);
     }
-
-    .stage-player.is-short {
-      aspect-ratio: 9 / 16;
-      max-width: 340px;
-      max-height: 540px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .stage-player iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .stage-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .stage-meta h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.65rem;
-      font-weight: 600;
-      line-height: 1.25;
-      margin: 0 0 0.35rem;
-      color: var(--text-main);
-    }
-
-    .stage-meta p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .pod-shorts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.35rem;
-      margin-bottom: 3rem;
-    }
-
-    .episodes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.45rem;
-      margin-bottom: 2rem;
-    }
-
-    .pod-card {
-      background: var(--navy-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-wet);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .pod-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 212, 0, 0.65);
-    }
-
-    .pod-card.active-card {
-      border-color: var(--yellow-drip);
-      box-shadow: 0 0 28px rgba(255, 212, 0, 0.28), 0 22px 48px rgba(0, 0, 0, 0.65);
-    }
-
-    .thumb-btn {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #040915;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      overflow: hidden;
-      text-align: left;
-    }
-
-    .thumb-btn.short-thumb {
-      aspect-ratio: 9 / 16;
-      max-height: 380px;
-    }
-
-    .thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .pod-card:hover .thumb-btn img {
-      transform: scale(1.03);
-    }
-
-    .play-pill {
-      position: absolute;
-      bottom: 0.75rem;
-      right: 0.75rem;
-      background: rgba(3, 7, 17, 0.88);
-      color: var(--yellow-drip);
-      border: 1px solid rgba(255, 212, 0, 0.5);
-      padding: 0.32rem 0.78rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      backdrop-filter: blur(8px);
-    }
-
-    .card-body {
-      padding: 1.25rem 1.35rem 1.35rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      flex: 1;
-    }
-
-    .part-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--yellow-drip);
-    }
-
-    .card-body h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.4rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--text-main);
-      margin: 0;
-    }
-
-    .card-body p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      flex: 1;
-      margin: 0;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-top: 0.5rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .load-link {
-      background: none;
-      border: 0;
-      color: var(--yellow-drip);
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .load-link:hover {
-      text-decoration: underline;
-      color: var(--yellow-bright);
-    }
-
-    .ext-link {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    .ext-link:hover {
-      color: var(--yellow-drip);
-    }
-      .pod-ad-interstitial {
-      background: radial-gradient(circle at 15% 50%, rgba(255, 212, 0, 0.2) 0%, var(--navy-glass) 72%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 212, 0, 0.42);
-      border-radius: 22px;
-      padding: 1.45rem 1.6rem;
-      margin: 2rem 0;
-      display: grid;
-      grid-template-columns: 1.35fr auto;
-      gap: 1.25rem;
-      align-items: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    @media (max-width: 780px) {
-      .pod-ad-interstitial {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .pod-ad-tags {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--yellow-bright);
-      margin: 0 0 0.45rem;
-    }
-
-    .pod-ad-copy {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-main);
-      line-height: 1.5;
-    }
-
-    .pod-ad-media {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .pod-ad-thumb {
-      width: 128px;
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 212, 0, 0.35);
-      display: block;
+    .navy-panel {
+      background: linear-gradient(180deg, rgba(12, 23, 44, 0.96) 0%, rgba(8, 16, 32, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.2);
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
 
-  <!-- Shared Wet-Glass Header -->
-  <header class="site-header">
-    <div class="nav-container">
-      <a href="index.html" class="brand-mark">DRIP DRIP <span>OORAY</span></a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="store.html">Store</a>
-        <a href="music.html">Music</a>
-        <a href="media.html">Media</a>
-        <a href="vlog.html">Vlog</a>
-        <a href="podcast.html" class="active">Podcast</a>
-        <a href="about.html">About</a>
-        <a href="deeznuzz.html" class="nav-deeznuzz-pill">Deeznuzz</a>
+  <!-- Shared Drip Drip Ooray Navigation -->
+  <header class="sticky top-0 z-40 border-b border-amber-400/20 bg-[#060d1b]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="index.html" class="flex items-center gap-2.5 text-left">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-amber-400/40 bg-[#0c172c] text-sm font-black tracking-tighter text-amber-300">DD</span>
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-[0.2em] text-amber-300/90">Drip Drip Ooray</span>
+          <span class="block text-sm font-extrabold tracking-tight text-white">THE W.A.T.H.U.T. PODCAST</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden items-center gap-4 text-sm font-medium text-slate-300 md:flex lg:gap-5">
+        <a href="index.html" class="transition hover:text-amber-300">Home</a>
+        <a href="store.html" class="transition hover:text-amber-300">Store</a>
+        <a href="music.html" class="transition hover:text-amber-300">Music</a>
+        <a href="media.html" class="transition hover:text-amber-300">Media</a>
+        <a href="podcast.html" class="font-bold text-amber-300 underline decoration-amber-400/70 underline-offset-4">Podcast</a>
+        <a href="about.html" class="transition hover:text-amber-300">About</a>
+        <a href="deeznuzz.html" class="rounded-full border border-amber-400/35 bg-[#0c172c] px-3 py-1 text-xs font-bold text-amber-300 transition hover:border-amber-300">Deeznuzz</a>
+        <a href="camotoez.html" class="transition hover:text-amber-300">Camotoez</a>
+        <a href="vlog.html" class="transition hover:text-amber-300">Vlog</a>
       </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="inline-flex items-center justify-center rounded-lg border border-amber-400/30 bg-[#0c172c] p-2 text-amber-300 md:hidden">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-amber-400/15 bg-[#0a1428] px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium text-slate-200">
+        <a href="index.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Home</a>
+        <a href="store.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Store</a>
+        <a href="music.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Music</a>
+        <a href="media.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Media</a>
+        <a href="podcast.html" class="mobile-nav-link rounded-lg bg-[#12213d] px-3 py-2 font-bold text-amber-300">Podcast</a>
+        <a href="about.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">About</a>
+        <a href="deeznuzz.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Deeznuzz</a>
+        <a href="camotoez.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Camotoez</a>
+        <a href="vlog.html" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-[#12213d] hover:text-amber-300">Vlog</a>
+      </div>
     </div>
   </header>
 
-  <!-- Wet Navy & Liquid Gold Compact Hero -->
-  <section class="hero-editorial compact-hero">
-    <div class="hero-inner">
-      <div>
-        <span class="micro-label">THE WAT HUT &#128726; // AKA W.A.T.H.U.T.</span>
-        <h1 class="hero-title">What Are These <em>Humans</em> Up To?</h1>
-        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
-          <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener" class="btn-drip">Subscribe on YouTube (@TheWatHut)</a>
-          <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener" class="btn-wet-outline">Drip Drip Ooray Channel</a>
-          <a href="store.html" class="btn-wet-outline">Explore the Store</a>
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+
+    <!-- TOP: Official Theme Song Video -->
+    <section class="navy-panel rounded-3xl p-6 sm:p-10">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-amber-400/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-amber-300">
+            Official Theme Song
+          </span>
+          <h1 class="serif-display mt-4 text-4xl font-bold leading-tight text-white sm:text-5xl">
+            <span class="gold-gradient-text">What Are These Humans Up To?</span>
+          </h1>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+            Tune into <em>The W.A.T.H.U.T. Podcast</em> (<em>RatCat Racket: Deep Due Due on the Poddy</em>)—where two Montauk escapees trade dark humor while exploring conspiracy facts, cosmic intervention, and the mysteries of our existence.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a href="https://youtube.com/shorts/I4c29aYp3_g?si=vBx7chDUp-0qwDJr" target="_blank" rel="noopener noreferrer" class="gold-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-extrabold uppercase tracking-wider">
+              <span>Watch Theme Song on YouTube</span>
+              <i data-lucide="play" class="h-4 w-4"></i>
+            </a>
+            <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-[#060d1b] px-5 py-3 text-xs font-bold uppercase tracking-wider text-amber-300 transition hover:border-amber-300">
+              <span>@thewathut Channel</span>
+              <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="mx-auto w-full max-w-[290px] overflow-hidden rounded-2xl border border-amber-400/30 bg-black shadow-2xl">
+            <div class="aspect-[9/16] w-full">
+              <iframe
+                class="h-full w-full border-0"
+                src="https://www.youtube.com/embed/I4c29aYp3_g"
+                title="What Are These Humans Up To? Official Theme Song"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+          <div class="mt-2.5 text-center text-xs text-slate-400">
+            <a href="https://youtube.com/shorts/I4c29aYp3_g?si=vBx7chDUp-0qwDJr" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-300 hover:underline">Open in YouTube &rarr;</a>
+          </div>
         </div>
       </div>
-      <div class="hero-sub-card">
-        <span class="micro-label" style="margin-bottom:0.4rem;">MONTAUK SECRETS &amp; WEIRD LORE</span>
-        <p style="margin:0; color:var(--text-main); font-size:0.95rem;">
-          Weird lore, Montauk secrets, remote viewing, genetics, and late-night observations from the outside looking in. Click any Short or Montauk episode below to load it into the single player on this page.
+    </section>
+
+    <!-- STORY: The Montauk Mutations -->
+    <article class="navy-panel mt-10 rounded-3xl p-6 sm:p-10 lg:p-12">
+      <div class="border-b border-amber-400/20 pb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">The Origin Story Behind the Podcast</span>
+        <h2 class="serif-display mt-2 text-3xl font-bold text-white sm:text-5xl">The Montauk Mutations</h2>
+        <p class="mt-3 text-sm italic text-amber-200/90 sm:text-base">
+          A fictional short story with elements of conspiracy facts that were once considered to be tin foil hat theories. Here is the origin story of the Montauk Mutations and Rat Cat Racket hosts, woven with the threads of conspiracy, comedy, and cosmic intervention.
         </p>
       </div>
-    </div>
-  </section>
 
-  <!-- Living Liquid Yellow Drip Divider -->
-  <div class="drip-divider-wrap" aria-hidden="true">
-    <svg class="drip-svg" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="liquidGoldPod" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFE853"/>
-          <stop offset="65%" stop-color="#FFD400"/>
-          <stop offset="100%" stop-color="#E09F00"/>
-        </linearGradient>
-      </defs>
-      <path d="M0,0 L1440,0 L1440,18 L0,18 Z" fill="url(#liquidGoldPod)"/>
-      <path class="drip-drop-slow" d="M190,16 C190,16 204,96 184,96 C164,96 174,16 174,16 Z" fill="url(#liquidGoldPod)"/>
-      <path class="drip-drop-delayed" d="M700,16 C700,16 716,108 692,108 C668,108 684,16 684,16 Z" fill="url(#liquidGoldPod)"/>
-      <path class="drip-drop-slow" d="M1210,16 C1210,16 1226,84 1204,84 C1182,84 1194,16 1194,16 Z" fill="url(#liquidGoldPod)"/>
-    </svg>
-  </div>
+      <div class="mt-8 space-y-5 text-base leading-relaxed text-slate-200 sm:text-[17px] sm:leading-8">
+        <p>
+          In the subterranean spaces of Camp Hero, beneath the delightful gloom that accompanies most nights in Montauk, New York, time didn’t just fly; it rolled and stretched, and occasionally folded like a roadmap that no one could read. It was the early 1980s and for the residents of Level Yellow 4 BRAVO13, it was a fluorescent white eternity of flickering halogens and scientific research that most would prefer to be secret.
+        </p>
 
-  <main class="section-wrap" style="padding-top:1.5rem;">
-    <div class="section-head">
-      <h2>Now Playing</h2>
-      <span>Single-player stage &bull; Only one video loads at a time</span>
-    </div>
+        <p>
+          Here sat Subject J, an albino long hair cavy most commonly known as a guinea pig and she had the fur colored like a cloud and the soul of a fun loving noir detective. She was of an original breed from Cusco, Peru fifty kilometers from a settlement as ancient as her lineage where the breeding began....
+        </p>
 
-    <section class="stage-panel" aria-live="polite">
-      <div id="stagePlayer" class="stage-player">
-        <iframe
-          src="https://www.youtube.com/embed/doa-dJcv4vA"
-          title="Part 1/6: The Secret Lab Behind the Montauk Project"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
+        <p>
+          Machu Pichu. To the lab coats, she was a data point for longevity; to herself, she was “Auntie J. Furry,” a name she adopted by because “Subject J” sounded too much like a tax form. She occasionally answered to “Jeff,” mostly because the head researcher mumbled, and “J. Furry” (which was what was often said during examinations) sounded hilariously like “Jeffrey” to her ears and so his assistant started calling her that.
+        </p>
+
+        <p>
+          Thanks to the anti-aging serum coursing through her tiny veins, she possessed the physical bounce of a pup but the internal monologue of a chain-smoking bingo veteran whose eyes witnessed the highs and lows of a thousand lives. Her brother wasn't so lucky. The humans haven't quite figured out a fountain of youth formula for their species nor have they found a way to successfully travel back and forth through space-time yet, but they're trying very hard and the machine they built to pursue the latter sent her brother somewhere while he wore a special collar with a timer they called the yo yo—which was basically the return ticket back to this place and time. Unfortunately, the meat mess that returned was no longer her brother, and naturally the scientist would study the remains, and in these remains appeared to be cells that weren't aging as if still traveling between time, similar to what Einstein called spooky action at a distance. The serum is a result of an extraction made from that discovery, but still has no effect on humans.
+        </p>
+
+        <p>
+          Beside her cage sat a gentle giant. Benjimint “Big Kitty” Biggety. A Maine Coon kitten who was eighty-five percent friendly fluff and fifteen percent f a f o. With one eye the color of honey sitting in the setting sun and the other eye the color of mint Jell-O—the favorite cafeteria dessert of the head scientist. Biggety was being bred for studies involving chemical enhancements for remote viewers and ultimately telekinesis like the movie <em>"The Men Who Stared At Goats."</em> Weird thing about that project was, even if you could unalive an innocent animal by using mind over matter psychic powers, what does that say about the one who has that power willing to delete the innocent for validation—but I digress. The scientist found out that the best potential to even begin to observe progress required documenting certain effects on the eyes of the cat, which mostly involved him staring at random images and then the white walls until he fell asleep as brainwaves were monitored. He wasn't just any cat. Members of his bloodline have been a part of this research community for a few generations before there was a D in DARPA and was actually a descendant of the original "Acoustic Kitty," which some say was actually a successful mission as far as mind control to the point of collapsing a creature's sense of self-preservation in the event of being exposed to be an agent of espionage goes.
+        </p>
+
+        <p>
+          The rat and cat were traditional enemies by nature’s decree. Circumstances provoked otherwise. That night, instead of being amongst all the other non-human subjects, they were just "chillin'" against the wire mesh, back to back, sharing warmth in silent solidarity. The Rat and The Cat. A furry paradox in a cage inside a concrete box inside a steel box under another concrete box that was surrounded by a fence inside of another fence.
+        </p>
+
+        <p class="font-semibold text-amber-300">
+          Then came what changed everything.
+        </p>
+
+        <p>
+          Down the corridor, the hippy janitor named Earl left a brownie out when some emergency happened that apparently only he could remedy during his lunch break. It was a dense, chocolatey brick, smelling of Earth and a scent of a skunk for some reason. In the cell down the hall, Eve began to stir.
+        </p>
+
+        <p>
+          Eve was not from around here. She was an Extraterrestrial Biological Entity, or an E.B.E., and for a few more moments, a prisoner of gravity and blind government ambition. She had been weak, fading like a radio signal in a storm. But as the aroma of the brownie meandered throughout the air—a smell that screamed of sustenance—something primitive within her snapped. She reached out with her spirit like a tendril, snatched the crumbly cube consisting of chocolate, some assortment of herbs and just what she thought..... what she needed. Some fungus—the contents of the brownie contained something similar to what her race have been treating themselves to since before the beginning of their time. She ate it.
+        </p>
+
+        <p>
+          This wasn’t more than spinach to Popeye; it was more like plasma power to a supernova.
+        </p>
+
+        <p>
+          Eve’s physiology rejected the weakness. Her skin shifted hues like a mood ring—violet, indigo, blazing white as it attempted to recalibrate to match her surroundings. She stood, fully in control of mind, body, and spirit. The lock on her door didn’t break; it simply decided it would rather be a liquid.
+        </p>
+
+        <div class="my-8 border-t border-amber-400/20 pt-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Part 2 of 2</span>
+        </div>
+
+        <p>
+          She came down the hallway. She might as well have been a ghost navigating the inner realm of hell. She paused. She saw Subject J and Biggety. She saw the guinea pig grooming the kitten’s ears. It was an act of defiance against the world's cruelty. <em>"Adorable, perhaps there's hope for this world after all,"</em> she thought.
+        </p>
+
+        <p>
+          Eve peeled the doors off the hinges with the casual grace of a snack addict opening a bag of chips.
+        </p>
+
+        <p>
+          Subject J's periwinkle ruby eyes only witnessed the destruction but not the actual cause due to Eve's skin cloaking to the point of near invisibility, then watched the cage doors open by themselves and sighed, <em>"Great. First the weirdos in lab coats constantly snooping in on her private life, then there's the poking.... and the prodding and now.... poltergeist???"</em>
+        </p>
+
+        <p>
+          Biggety, on the other hand, just stared.
+        </p>
+
+        <p>
+          She grabbed each one. The sensation was a murmur of static charge throughout their bodies. As they moved through the facility, not running, but... drifting across air. Three modified bullets designed specifically for this target fired from a single pistol only to cascade as an evaporating cloud to the ground as dust in a confetti-like fashion, and now the party was over. A wave of warmth passed through every guard that attempted to engage, resulting in the guards forgetting why they were angry and suddenly remembering they needed to call their mothers.
+        </p>
+
+        <p>
+          The trio burst out of a secret bunker exit and onto the cliffs of Montauk Point. Eve looked as if she was singing, but nothing could be heard over the crashing of the Atlantic below, which soon came to look more of a cauldron. The crashing turned to a churning summoned by a silent song from this siren of the stars far beyond the North Atlantic sky.
+        </p>
+
+        <p>
+          And then, the ocean told a secret. A black triangle, half a mile on each side, blooped out the deep. The arrowhead in perpetual delivery was silent, sleek, and terrifyingly beautiful. This was the last clear memory: the smell of sea salt, the hum of impossible engines, and Eve’s telepathic whisper: <em>“Be free, little ones. Perhaps with Hope, we will meet again. My true name translated into Earth English is 'LunaSea'.”</em> The minds of J and Big responded with <em>"Are you sure? Lunacy usually refers to being crazy, deranged and messed up in the head in general.... kind of like the cat and I feel right now."</em> She informed the two that her name translated to "Luna Sea" because she was born at sea and beneath three full moons. And with a dim flash of an emerald hue, and a noise one would have to assume to be an alien chuckle, she was gone.
+        </p>
+
+        <p>
+          The trip was a blur of lights and disjointed time. When consciousness returned, the air was no longer wet and salty. It was dry, but cool, smelled of sagebrush and every light in the sky was available for any and every eye to see.
+        </p>
+
+        <p>
+          They were tumbled gently onto the red dirt just outside Henderson, Nevada. The irony was thick enough to chew; they had been transported from the webs of Montauk right to the backyard of the one and only Groom Lake. From the metaphoric frying pan that was actually closer to a flying saucer in reality and directly into the fire that calls the Nevada desert home.
+        </p>
+
+        <p>
+          Biggety shook his head in disbelief, his mismatched eyes wide, looked at the guinea pig, opened his mouth to meow, and instead, vocals so deep, it was almost as if Barry White was throwing his voice from behind a cactus.
+        </p>
+
+        <p>
+          <em>“I am reasonably certain,”</em> Biggety said, licking his paw, <em>“that we are no longer in New York.”</em>
+        </p>
+
+        <p>
+          Subject J stood on her hind legs, sniffing the dry desert air. The alien craft had done more than transport them; it had rewired their vocal cords, expanded their consciousness, or perhaps just tuned them into the frequency of the most absurd reality.
+        </p>
+
+        <p>
+          <em>“Kitty,”</em> she squeaked, her voice raspy and unbothered, <em>“if we don’t find shelter soon...."</em> Her new voice drifted as her tiny rodent's hand reached back, feeling as close to her tail as she could. <em>"Also, did we just get probed? I feel like we got probed. Don't ask how I know.”</em> she frowned playfully.
+        </p>
+
+        <p>
+          They were lost but they were free. It wasn’t long before a nice old lady attracted to the desert by a shooting star this very night. It reminded her of childhood. It reminded her of her father and the days she and her mother would drop her father off at the airport, only one day he never came home. He had a heart attack at work, but this explanation never felt right with her, though they would always come here to stargaze and show her Antares and the Scorpius constellation. She was a Halloween baby—who thought she was hallucinating from the wrong medication on the wrong day, but decided she was just tired. She saw the pair and knew what was to be done. She didn't know how these two were out here of all times and dates, but they were to leave with her. She scooped them up. She gave them a home. They watched her, never revealing what they could do, and everything was perfect as far as the woman was concerned. The two had never seen humans act this way. Her name was Hope. This one was actually decent and they were fascinated by her and watching her every move with a mix of curiosity and admiration. They also watched her use the computer and the microphone, WiFi password, the internet. The lady did volunteer work at the community center every day. When she was away is when they would play, just like the old saying in a way.
+        </p>
+
+        <p>
+          And thus, <strong>The Rat Cat Racket</strong> was born. A guinea pig and kitten making noise thought to be impossible. Two escapees of the unbelievable while being the very manifestation of unbelievable, trading dark humor as they explore, investigate and speculate on the mysteries of our existence on their podcast <em>"RatCat Racket: Deep Due Due on the Poddy"</em>. Most people just assume they're just really good A.I. generated videos. No one knows the truth because that wouldn't be safe. That's exactly what makes them the best candidates for a conspiracy theory show—because they were conspiracy facts, proving that even if you start in the dark, you can end up a star.
+        </p>
       </div>
-      <div class="stage-meta">
-        <div>
-          <h2 id="stageTitle">Part 1/6: The Secret Lab Behind the Montauk Project Nobody Talks About</h2>
-          <p id="stageDesc">Camp Hero, folding time like an unreadable road map, and meeting Subject J ("Auntie J Furry").</p>
-        </div>
-        <div class="stage-actions">
-          <a id="stageYouTubeLink" class="btn-drip" href="https://youtu.be/doa-dJcv4vA" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
-        </div>
-      </div>
-    </section>
+    </article>
 
-    <div class="section-head">
-      <h2>Featured Shorts</h2>
-      <span>Tap to load into the player</span>
-    </div>
-    <section class="pod-shorts-grid">
-      <article class="pod-card" data-video-id="u0-swL2__CE" data-is-short="true" data-url="https://youtube.com/shorts/u0-swL2__CE" data-title="Get Stuck in the Hut" data-desc="Step inside The W.A.T.H.U.T. studio setup and late-night vibe.">
-        <button type="button" class="thumb-btn short-thumb" aria-label="Play Get Stuck in the Hut">
-          <img src="https://i.ytimg.com/vi/u0-swL2__CE/hqdefault.jpg" alt="Get stuck in the hut thumbnail" loading="lazy" />
-          <span class="play-pill">&#9654; Play Short</span>
-        </button>
-        <div class="card-body">
-          <span class="part-badge">Short &bull; The Wat Hut</span>
-          <h3>Get Stuck in the Hut &#128726;</h3>
-          <p>Step inside The W.A.T.H.U.T. studio setup and late-night vibe.</p>
-          <div class="card-actions">
-            <button type="button" class="load-link">Load in Player</button>
-            <a class="ext-link" href="https://youtube.com/shorts/u0-swL2__CE" target="_blank" rel="noopener">YouTube &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pod-card" data-video-id="K1X5kK3isGM" data-is-short="true" data-url="https://youtube.com/shorts/K1X5kK3isGM" data-title="Chromosome 7, Tricksters & Confetti Bullets" data-desc="Why cats know state secrets, TNRC18 vs. speech, and turning kinetic force into party favors.">
-        <button type="button" class="thumb-btn short-thumb" aria-label="Play Chromosome 7, Tricksters and Confetti Bullets">
-          <img src="https://i.ytimg.com/vi/K1X5kK3isGM/hqdefault.jpg" alt="What Are These Humans Up To Short thumbnail" loading="lazy" />
-          <span class="play-pill">&#9654; Play Short</span>
-        </button>
-        <div class="card-body">
-          <span class="part-badge">Short &bull; Sci-Fi &amp; Lore</span>
-          <h3>Chromosome 7, Tricksters &amp; Confetti Bullets</h3>
-          <p>Why cats know state secrets, TNRC18 vs. speech, and turning kinetic force into party favors.</p>
-          <div class="card-actions">
-            <button type="button" class="load-link">Load in Player</button>
-            <a class="ext-link" href="https://youtube.com/shorts/K1X5kK3isGM" target="_blank" rel="noopener">YouTube &rarr;</a>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <aside class="pod-ad-interstitial" aria-label="Fun Bonus Clip 1">
-      <div>
-        <span class="micro-label">BONUS HUT TRANSMISSION // UNSCRIPTED</span>
-        <p class="pod-ad-tags">#realdeal #notaiassisted #baddjuu #akabadjuju</p>
-        <p class="pod-ad-copy">Raw, unfiltered, and straight from the hut—no synthetic shortcuts, just pure juice and real deal energy.</p>
-      </div>
-      <div class="pod-ad-media">
-        <img class="pod-ad-thumb" src="https://i.ytimg.com/vi/DZzxbRqlhDM/hqdefault.jpg" alt="Real Deal Bad Juju Short preview" loading="lazy" />
-        <a class="btn-drip" href="https://youtube.com/shorts/DZzxbRqlhDM?si=M54xbbNAryvuB0y4" target="_blank" rel="noopener">Watch Short &rarr;</a>
-      </div>
-    </aside>
-
-    <div class="section-head">
-      <h2>The Montauk Project Series (Parts 1&ndash;6)</h2>
-      <span>Tap any episode to switch the player</span>
-    </div>
-    <section class="episodes-grid">
-      <article class="pod-card active-card" data-video-id="doa-dJcv4vA" data-is-short="false" data-url="https://youtu.be/doa-dJcv4vA" data-title="Part 1/6: The Secret Lab Behind the Montauk Project Nobody Talks About" data-desc='Camp Hero, folding time like an unreadable road map, and meeting Subject J ("Auntie J Furry").'>
-        <button type="button" class="thumb-btn" aria-label="Play Part 1 of 6">
-          <img src="https://i.ytimg.com/vi/doa-dJcv4vA/hqdefault.jpg" alt="Part 1/6 thumbnail" loading="lazy" />
-          <span class="play-pill">&#9654; Play Part 1</span>
-        </button>
-        <div class="card-body">
-          <span class="part-badge">Part 1 of 6</span>
-          <h3>The Secret Lab Behind the Montauk Project Nobody Talks About</h3>
-          <p>Camp Hero, folding time like an unreadable road map, and meeting Subject J ("Auntie J Furry").</p>
-          <div class="show-notes-box" style="margin-top:0.85rem; padding-top:0.85rem; border-top:1px solid rgba(255,212,0,0.16); font-size:0.88rem; color:var(--text-muted); line-height:1.55;">
-            <p style="margin:0 0 0.6rem; color:var(--text-main);"><strong>The Secret Lab &amp; Auntie J Furry</strong> — <em>The Insane Truth Behind The Montauk Project &#129327;</em></p>
-            <p style="margin:0 0 0.55rem;">What really happened at Montauk? In this first clip, we explore the alleged secret laboratory, hidden experiments, and the origins of one of the most controversial conspiracy theories ever discussed. Was there a covert operation taking place behind closed doors, or is the Montauk story something even stranger? &#127897;&#65039; From The W.A.T.H.U.T Podcast.</p>
-            <p style="margin:0 0 0.55rem;">What if the wildest government conspiracy theories were actually just hiding the real truth? &#128563; We’re deep-diving into Camp Hero, Montauk, where time literally folded like a road map no one could read. But the craziest part of Level Yellow 4? Meeting Subject J—an immortal guinea pig with the soul of a chain-smoking bingo veteran. You can’t make this up. But we did lol. This is based on a fictional story intertwined with reality.</p>
-            <p style="margin:0 0 0.45rem; color:var(--yellow-drip); font-size:0.8rem;">#MontaukProject #ConspiracyTheory #SecretLabs #MKUltra #HiddenHistory #PodcastClips #Mystery #GovernmentSecrets</p>
-            <p style="margin:0; font-size:0.78rem; color:var(--text-muted);">Note: The Montauk Project includes both documented historical events and highly controversial claims that have never been independently verified. This episode examines the stories, theories, and evidence surrounding the phenomenon.</p>
-          </div>
-          <div class="card-actions">
-            <button type="button" class="load-link">Load in Player</button>
-            <a class="ext-link" href="https://youtu.be/doa-dJcv4vA" target="_blank" rel="noopener">YouTube &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pod-card" data-video-id="-WgRy5uJzZM" data-is-short="false" data-url="https://youtu.be/-WgRy5uJzZM" data-title="Part 2/6: Why People Connect MKUltra to the Montauk Project" data-desc='The temporal "yo-yo" collar, Biggity the Maine Coon kitten, and Eve waking up in containment.'>
-        <button type="button" class="thumb-btn" aria-label="Play Part 2 of 6">
-          <img src="https://i.ytimg.com/vi/-WgRy5uJzZM/hqdefault.jpg" alt="Part 2/6 thumbnail" loading="lazy" />
-          <span class="play-pill">&#9654; Play Part 2</span>
-        </button>
-        <div class="card-body">
-          <span class="part-badge">Part 2 of 6</span>
-          <h3>Why People Connect MKUltra to the Montauk Project</h3>
-          <p>The temporal "yo-yo" collar, Biggity the Maine Coon kitten, and Eve waking up in containment.</p>
-          <div class="card-actions">
-            <button type="button" class="load-link">Load in Player</button>
-            <a class="ext-link" href="https://youtu.be/-WgRy5uJzZM" target="_blank" rel="noopener">YouTube &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pod-card" data-video-id="xHFdnzddS6Q" data-is-short="false" data-url="https://youtu.be/xHFdnzddS6Q" data-title="Part 3/6: Remote Viewing and Montauk's Dark Secrets" data-desc="Liquefying steel doors, confetti bullets, a black triangle over Montauk Point, and landing in Nevada.">
-        <button type="button" class="thumb-btn" aria-label="Play Part 3 of 6">
-          <img src="https://i.ytimg.com/vi/xHFdnzddS6Q/hqdefault.jpg" alt="Part 3/6 thumbnail" loading="lazy" />
-          <span class="play-pill">&#9654; Play Part 3</span>
-        </button>
-        <div class="card-body">
-          <span class="part-badge">Part 3 of 6</span>
-          <h3>Remote Viewing &amp; Montauk's Dark Secrets</h3>
-          <p>Liquefying steel doors, confetti bullets, a black triangle over Montauk Point, and landing in Nevada.</p>
-          <div class="card-actions">
-            <button type="button" class="load-link">Load in Player</button>
-            <a class="ext-link" href="https://youtu.be/xHFdnzddS6Q" target="_blank" rel="noopener">YouTube &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <aside class="pod-ad-interstitial" style="grid-column: 1 / -1;" aria-label="Fun Bonus Clip 2">
-        <div>
-          <span class="micro-label">MID-SERIES JUJU BREAK // #BADJUU</span>
-          <p class="pod-ad-tags">#realdeal #notaiassisted #baddjuu #akabadjuju</p>
-          <p class="pod-ad-copy">Taking a quick breather from the Montauk lab—pure human energy, zero artificial autopilot, and heavy ju-ju.</p>
-        </div>
-        <div class="pod-ad-media">
-          <img class="pod-ad-thumb" src="https://i.ytimg.com/vi/P2D-pItMPMA/hqdefault.jpg" alt="Bad Juju clip preview" loading="lazy" />
-          <a class="btn-wet-outline" href="https://youtu.be/P2D-pItMPMA?si=JKybPvoZQmPlKMl3" target="_blank" rel="noopener">Watch Clip &rarr;</a>
-        </div>
-      </aside>
-
-      <article class="pod-card" data-video-id="JBN__yOSOE8" data-is-short="false" data-url="https://youtu.be/JBN__yOSOE8" data-title="Part 4/6: The Empathy Weapon and The Genetic WiFi Blocker" data-desc="TNRC18 on Chromosome 7, firing the frontal-lobe bouncer, Hemi-Sync, and Stargate remote viewers.">
-        <button type="button" class="thumb-btn" aria-label="Play Part 4 of 6">
-          <img src="https://i.ytimg.com/vi/JBN__yOSOE8/hqdefault.jpg" alt="Part 4/6 thumbnail" loading="lazy" />
-          <span class="play-pill">&#9654; Play Part 4</span>
-        </button>
-        <div class="card-body">
-          <span class="part-badge">Part 4 of 6</span>
-          <h3>The Empathy Weapon &amp; The Genetic WiFi Blocker</h3>
-          <p>TNRC18 on Chromosome 7, firing the frontal-lobe bouncer, Hemi-Sync, and Stargate remote viewers.</p>
-          <div class="card-actions">
-            <button type="button" class="load-link">Load in Player</button>
-            <a class="ext-link" href="https://youtu.be/JBN__yOSOE8" target="_blank" rel="noopener">YouTube &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pod-card" data-video-id="UX_0KPwSk9U" data-is-short="false" data-url="https://youtu.be/UX_0KPwSk9U" data-title="Part 5/6: MKUltra, Stargate Project, and The Stranger Things Connection" data-desc="First Earth Battalion, Montauk lore vs. Hawkins, and hiding truth in plain sight with narrative immunity.">
-        <button type="button" class="thumb-btn" aria-label="Play Part 5 of 6">
-          <img src="https://i.ytimg.com/vi/UX_0KPwSk9U/hqdefault.jpg" alt="Part 5/6 thumbnail" loading="lazy" />
-          <span class="play-pill">&#9654; Play Part 5</span>
-        </button>
-        <div class="card-body">
-          <span class="part-badge">Part 5 of 6</span>
-          <h3>MKUltra, Stargate Project &amp; The Stranger Things Connection</h3>
-          <p>First Earth Battalion, Montauk lore vs. Hawkins, and hiding truth in plain sight with narrative immunity.</p>
-          <div class="card-actions">
-            <button type="button" class="load-link">Load in Player</button>
-            <a class="ext-link" href="https://youtu.be/UX_0KPwSk9U" target="_blank" rel="noopener">YouTube &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="pod-card" data-video-id="HLu8dh8JTDA" data-is-short="false" data-url="https://youtu.be/HLu8dh8JTDA" data-title="Part 6/6: The Fear Barrier and What Are You Actually Afraid Of Finding In The Void?" data-desc="The Montauk Chair vs. natural intuition, Hope in Henderson, and kindness as the ultimate rebellion.">
-        <button type="button" class="thumb-btn" aria-label="Play Part 6 of 6">
-          <img src="https://i.ytimg.com/vi/HLu8dh8JTDA/hqdefault.jpg" alt="Part 6/6 thumbnail" loading="lazy" />
-          <span class="play-pill">&#9654; Play Part 6</span>
-        </button>
-        <div class="card-body">
-          <span class="part-badge">Part 6 of 6</span>
-          <h3>The Fear Barrier &amp; What Are You Actually Afraid Of Finding In The Void?</h3>
-          <p>The Montauk Chair vs. natural intuition, Hope in Henderson, and kindness as the ultimate rebellion.</p>
-          <div class="card-actions">
-            <button type="button" class="load-link">Load in Player</button>
-            <a class="ext-link" href="https://youtu.be/HLu8dh8JTDA" target="_blank" rel="noopener">YouTube &rarr;</a>
-          </div>
-        </div>
-      </article>
-      <aside class="pod-ad-interstitial" style="grid-column: 1 / -1;" aria-label="Fun Bonus Clip 3">
-        <div>
-          <span class="micro-label">CLOSING SIGNAL // AKA BAD JUJU</span>
-          <p class="pod-ad-tags">#realdeal #notaiassisted #baddjuu #akabadjuju</p>
-          <p class="pod-ad-copy">Same signal, fresh angle—#realdeal, #notaiassisted, #baddjuu, #akabadjuju keeping the weirdness alive.</p>
-        </div>
-        <div class="pod-ad-media">
-          <img class="pod-ad-thumb" src="https://i.ytimg.com/vi/P2D-pItMPMA/hqdefault.jpg" alt="AKA Bad Juju clip preview" loading="lazy" />
-          <a class="btn-drip" href="https://youtu.be/P2D-pItMPMA?si=W1267fTb2C1Ei0iR" target="_blank" rel="noopener">Watch Clip &rarr;</a>
-        </div>
-      </aside>
-
-    </section>
   </main>
 
-  <!-- Shared Wet-Glass Footer -->
-  <footer class="site-footer">
-    <a href="index.html" class="brand-mark" style="justify-content:center;">DRIP DRIP <span>OORAY</span></a>
-    <div class="social-row">
-      <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener">The Wat Hut</a>
-      <a href="https://tiktok.com/@errolwaine" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://instagram.com/dripooray" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://threads.net/@dripooray" target="_blank" rel="noopener">Threads</a>
-      <a href="https://soundcloud.com" target="_blank" rel="noopener">SoundCloud</a>
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-amber-400/20 bg-[#050a15] py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-400 sm:flex-row sm:px-6">
+      <div>
+        <span class="font-bold text-amber-300">THE W.A.T.H.U.T. PODCAST</span> · <span class="text-slate-200">Dripdripooray.com</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="https://youtube.com/@thewathut" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">YouTube (@thewathut)</a>
+        <a href="https://youtube.com/@dripdripooray" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">Drip Drip Ooray</a>
+        <a href="https://tiktok.com/@errolwaine" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">TikTok</a>
+        <a href="https://instagram.com/dripooray" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">Instagram</a>
+      </div>
     </div>
-    <p style="font-size:0.82rem; margin:0;">&copy; 2026 Drip Drip Ooray &bull; The W.A.T.H.U.T. Podcast (What Are These Humans Up To). All rights reserved.</p>
   </footer>
 
   <script>
-    const stagePlayer = document.getElementById("stagePlayer");
-    const stageTitle = document.getElementById("stageTitle");
-    const stageDesc = document.getElementById("stageDesc");
-    const stageYouTubeLink = document.getElementById("stageYouTubeLink");
-    const cards = document.querySelectorAll("[data-video-id]");
-
-    function loadIntoSinglePlayer(card, scrollToStage = false) {
-      const videoId = card.dataset.videoId;
-      const isShort = card.dataset.isShort === "true";
-      const title = card.dataset.title;
-      const desc = card.dataset.desc;
-      const url = card.dataset.url;
-
-      cards.forEach((c) => c.classList.remove("active-card"));
-      card.classList.add("active-card");
-
-      stagePlayer.classList.toggle("is-short", isShort);
-      stagePlayer.innerHTML = `
-        <iframe
-          src="https://www.youtube.com/embed/${videoId}?autoplay=1"
-          title="${title.replace(/"/g, "&quot;")}"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
-      `;
-
-      stageTitle.textContent = title;
-      stageDesc.textContent = desc;
-      stageYouTubeLink.href = url;
-
-      if (scrollToStage) {
-        stagePlayer.scrollIntoView({ behavior: "smooth", block: "center" });
+    (function () {
+      if (window.lucide) {
+        window.lucide.createIcons();
       }
-    }
-
-    cards.forEach((card) => {
-      const thumbBtn = card.querySelector(".thumb-btn");
-      const loadBtn = card.querySelector(".load-link");
-
-      if (thumbBtn) {
-        thumbBtn.addEventListener("click", () => loadIntoSinglePlayer(card, true));
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+          });
+        });
       }
-      if (loadBtn) {
-        loadBtn.addEventListener("click", () => loadIntoSinglePlayer(card, true));
-      }
-    });
+    })();
   </script>
 </body>
 </html>
